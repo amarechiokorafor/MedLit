@@ -80,7 +80,7 @@ confirmation. That file has its own setup notes at the top.
 
 `chapter.html` is the second page on the site. It shares `styles.css` with
 `index.html` — one stylesheet, one cache buster, so **bump `?v=` in BOTH files
-together** whenever the stylesheet changes. Its own rules are section 22.
+together** whenever the stylesheet changes. Its own rules are section 23.
 
 **Four form links are not live yet.** Each is a `.pending` chip, which is a
 `<span>` and not a link, so nobody is sent to a 404. Search `chapter.html` for
@@ -108,6 +108,54 @@ Two notes worth keeping:
 
 If the starter kit lands as a file in this repository rather than a Drive
 link, put it at `assets/chapter/medlit-chapter-starter-kit.pdf`.
+
+## The other two links that are not live yet
+
+Two more `.pending` chips sit on `index.html`, for the same reason: a button
+that goes nowhere costs more trust than a line admitting it does not exist.
+Both carry the real `<a>` commented out beside them, so putting one live is
+deleting the `<span>` and uncommenting the link.
+
+| Where | What | Search for |
+|---|---|---|
+| "What's coming up" (`#events`) | Registration for the January 12 panel | `PASTE THE REGISTRATION LINK HERE` |
+| Volunteer (`#volunteer`) | Ambassadors sign-up, Jayden's form | `PASTE THE FORM LINK HERE` |
+
+## The events section
+
+`#events` does **not** hide anything by itself. A past date is still a true
+thing that happened, but it should not sit at the top looking like the next
+one — move an event out once it stops being useful. If the list empties,
+comment out the whole section rather than leaving a heading over nothing.
+
+The January 12 entry names a real person, **Dr. Teresa Wagner of UNT Health**.
+That name, title and organisation are as MedLit supplied them and have **not**
+been checked against the university's own directory: UNT Health Science Center
+has moved to `unthealth.edu`, and its people search renders in JavaScript, so
+nothing could be read off it. Confirm the spelling and her preferred title
+with her before relying on it.
+
+## In the news
+
+`#press` holds one article, as a single card rather than a grid with holes in
+it. When a second piece lands, make the `<a class="press__item">` an `<li>`
+inside a `<ul class="press__list">`; the card styles carry over.
+
+**The headline is reproduced word for word**, including its length and the
+fact that it names one person. That is the outlet's editorial choice, not
+ours to tidy. A headline is a quote, like the testimonials.
+
+The article is dated, and it says 948 guides and eight partners — true the day
+it ran, not true now. Leave it. A dated article is allowed to be a snapshot;
+do not "correct" it to match the counts at the top of the page.
+
+## Who we are
+
+`#team` lists **all four as co-founders**, which is MedLit's own call. The Katy
+News article calls Amarechi Okorafor "founder" and the other three
+"co-founders". A reader who follows the press link will see the difference, so
+it is written down in the markup rather than left looking like a mistake. The
+same four names are in the JSON-LD `founder` array — change both together.
 
 ## Installed skills
 

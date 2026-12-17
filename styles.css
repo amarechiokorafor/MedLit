@@ -58,8 +58,9 @@
    19. Photography slots
    20. Facts, actions
    21. Footer
-   22. Start a chapter — chapter.html
    22. Responsive
+   23. Start a chapter — chapter.html
+   24. In the news, what's coming up, who we are
    ========================================================================== */
 
 /* ---------- 1. Fonts ------------------------------------------------------
@@ -1742,7 +1743,7 @@ img.pcard__logo, .pdetail__logo {
   .hero__photo { object-position: 62% 30%; }
 }
 
-/* ---------- 22. Start a chapter — chapter.html ---------------------------
+/* ---------- 23. Start a chapter — chapter.html ---------------------------
    The only rules on this stylesheet that the front page never uses. They are
    here rather than in a second stylesheet so that the tokens, the type scale
    and the two faces cannot drift between the two pages — there is one
@@ -1835,3 +1836,70 @@ img.pcard__logo, .pdetail__logo {
   width: .5rem; height: .5rem;
   border-radius: 50%; background: var(--amber);
 }
+
+
+/* ---------- 24. In the news, what's coming up, who we are ----------------
+   Three small sections that arrived together and share one idea: each is a
+   short list of dated, checkable facts, so none of them gets a frame of its
+   own. They lean on what is already here — .read for the measure, .facts for
+   the team, .pending for a link that does not exist yet — and add only the
+   few rules those primitives cannot cover.
+
+   No new colour, no new face, and no decorative bar (rule 3). The only
+   emphasis available to a card here is the hairline, the hover, and space.
+   -------------------------------------------------------------------------- */
+
+/* The press card is one link that behaves like the partner cards: a whole
+   block is the target, not a word inside a sentence. Grid rather than flow,
+   so the meta line, the headline and the "read" line keep their own rhythm
+   when the headline wraps to four lines on a phone — and this one does. */
+.press__item {
+  display: grid; gap: .7rem;
+  margin-top: 1.6rem; padding: 1.5rem clamp(1.1rem, 3vw, 1.8rem);
+  border: 1px solid var(--rule); border-radius: var(--r);
+  background: var(--stock);
+  color: inherit; text-decoration: none;
+  transition: border-color .25s var(--ease), transform .25s var(--ease);
+}
+.press__item:hover { border-color: var(--rule-firm); transform: translateY(-2px); }
+.press__item:focus-visible { transform: none; }
+
+.press__meta {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .8rem;
+  font-size: .9rem; color: var(--ink-2);
+}
+/* The outlet carries the weight, not the date: you recognise the masthead
+   first and check when it ran second. */
+.press__outlet { font-weight: 700; color: var(--ink); }
+/* No tabular-nums here: these dates read as prose, and the fixed digit
+   width opens a gap before the comma ("December 3 , 2026"). */
+.press__when { color: var(--ink-2); }
+
+/* Set in the heading face, because it IS a headline — but a step down from
+   an h2, since the section's own heading outranks it. */
+.press__head {
+  font-family: var(--display);
+  font-size: clamp(1.15rem, .95rem + .8vw, 1.5rem);
+  font-weight: 700; line-height: 1.22; letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.press__more { font-size: .95rem; font-weight: 600; color: var(--navy); }
+.press__item:hover .press__more { text-decoration: underline; }
+
+/* An event is a date first and a description second, so the date sits above
+   the heading rather than buried in the paragraph. */
+.events__list { margin-top: 1.6rem; display: grid; gap: 2.2rem; list-style: none; }
+.events__list > li { border-top: 1px solid var(--rule); padding-top: 1.3rem; }
+
+.events__when {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .9rem;
+  font-size: .95rem; font-weight: 700; color: var(--ink);
+}
+.events__time { font-weight: 400; color: var(--ink-2); }
+.events__list h3 { margin-top: .5rem; }
+.events__list p + p, .events__list h3 + p { margin-top: .6rem; }
+.events__act { margin-top: 1.1rem; }
+
+/* The team block borrows .volunteer__grid wholesale, so all it needs is the
+   same top margin the volunteer column gets on its lede. */
+.team__say > .volunteer__lede { margin-top: 1.15rem; }

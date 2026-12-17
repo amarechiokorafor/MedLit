@@ -58,7 +58,7 @@
        index.html itself can't be versioned this way — that one is the
        browser's own cache, cleared by a hard reload (Cmd/Ctrl + Shift + R)
        or by opening the URL with ?anything on the end. -->
-  <link rel="stylesheet" href="styles.css?v=40">
+  <link rel="stylesheet" href="styles.css?v=41">
 
   <!-- Motion is opt-in, and this is the opt-in. The stylesheet only hides a
        block before revealing it when `js` is present, so if this script never
@@ -81,6 +81,12 @@
     "url": "https://medliterate.org/",
     "logo": "https://medliterate.org/assets/medlit-logo.png",
     "email": "medliterateofficial@gmail.com",
+  "founder": [
+    { "@type": "Person", "name": "Amarechi Okorafor" },
+    { "@type": "Person", "name": "Prachi Padhy" },
+    { "@type": "Person", "name": "Jayden Lin" },
+    { "@type": "Person", "name": "Jefferson Le" }
+  ],
     "sameAs": [
       "https://www.instagram.com/med.literate/",
       "https://www.tiktok.com/@med.literate"
@@ -1952,6 +1958,41 @@
     </section>
 
     <!-- ============================================================
+         IN THE NEWS
+         One article, so this is a single card on a narrow measure, not a
+         three-up grid with two holes in it. When a second piece lands,
+         turn the <a> into an <li> inside a <ul class="press__list"> and
+         the card styles carry over unchanged.
+
+         THE HEADLINE IS THEIRS, WORD FOR WORD. It is long and it names
+         one person; both are the outlet's editorial choice, not ours to
+         tidy. A headline is a quote. If it has to be shortened one day,
+         it gets an ellipsis, never a silent rewrite.
+
+         Note for whoever updates the numbers next: this article says 948
+         guides and eight partners, which was true the day it ran and is
+         not true now. That is fine — it is dated, and a dated article is
+         allowed to be a snapshot. Do NOT "correct" the headline or the
+         blurb to match the counts above.
+         ============================================================ -->
+    <section class="press" id="press" aria-labelledby="press-h">
+      <div class="read" data-reveal>
+        <h2 id="press-h">In the news.</h2>
+        <a class="press__item"
+           href="https://thekatynews.com/2026/12/03/bridgeland-high-school-senior-writes-free-health-guides-to-help-families-read-prescriptions-and-lab-results/"
+           data-goatcounter-click="press-katy-news">
+          <span class="press__meta">
+            <span class="press__outlet">The Katy News</span>
+            <time class="press__when" datetime="2026-12-03">December 3, 2026</time>
+          </span>
+          <span class="press__head">Bridgeland High School Senior Writes Free Health
+            Guides to Help Families Read Prescriptions and Lab Results</span>
+          <span class="press__more">Read the article <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
          THE WORKSHOPS — two columns, and the first photograph slot.
          ============================================================ -->
     <section class="workshops" id="workshops" aria-labelledby="workshops-h">
@@ -2000,6 +2041,53 @@
         </figure>
         -->
 
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WHAT'S COMING UP — dated things people can turn up to.
+
+         THIS SECTION GOES STALE BY ITSELF. Nothing here hides a past
+         event, because a date in the past is still a true thing that
+         happened; move it out when it stops being useful, do not let it
+         sit at the top pretending to be next. If the list ever empties,
+         comment the whole section out rather than leaving a heading over
+         nothing.
+
+         The speaker's name, title and organisation are as MedLit gave
+         them. They have NOT been checked against UNT Health's own
+         directory — their site moved to unthealth.edu and its people
+         search renders in JavaScript, so nothing could be read off it.
+         Confirm the spelling and her preferred title with her before
+         this goes anywhere public.
+         ============================================================ -->
+    <section class="events" id="events" aria-labelledby="events-h">
+      <div class="read" data-reveal>
+        <h2 id="events-h">What&rsquo;s coming up.</h2>
+        <ul class="events__list" role="list">
+          <li>
+            <p class="events__when">
+              <time datetime="2027-01-12T18:00:00-06:00">Tuesday, January 12, 2027</time>
+              <span class="events__time">6:00&ndash;7:00 PM Central</span>
+            </p>
+            <h3>A virtual panel on health literacy</h3>
+            <p>
+              An hour online with Dr. Teresa Wagner of UNT Health, on why medical
+              paperwork is so hard to read and what actually helps. Co-hosted with
+              MedSearchr. Free, and open to anyone.
+            </p>
+            <!-- PASTE THE REGISTRATION LINK HERE. Delete the <span> below and
+                 uncomment the <a>:
+            <a class="action action--solid" href="PASTE_PANEL_REGISTRATION_URL"
+               data-goatcounter-click="panel-register">
+              Register for the panel
+            </a>
+            -->
+            <p class="events__act">
+              <span class="pending">Registration link &mdash; coming soon</span>
+            </p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -2073,6 +2161,42 @@
       </div>
     </section>
 
+
+    <!-- ============================================================
+         WHO WE ARE — the four co-founders.
+
+         ALL FOUR ARE LISTED AS CO-FOUNDERS, which is MedLit's own call.
+         The Katy News article calls Amarechi "founder" and the other
+         three "co-founders"; MedLit asked for all four to read the same
+         way here. That is a difference a careful reader can spot, so it
+         is written down rather than left to look like a mistake.
+
+         The roles come from that article. If someone's role changes,
+         change it here — do not add a second line about what they used
+         to do. Four people, four lines.
+         ============================================================ -->
+    <section class="team" id="team" aria-labelledby="team-h">
+      <div class="wide volunteer__grid" data-reveal>
+
+        <div class="team__say">
+          <h2 id="team-h">Who we are.</h2>
+          <p class="volunteer__lede">
+            Four students. MedLit started in May 2026, and the guides, the
+            translations and the deliveries are all work the four of us do
+            around school.
+          </p>
+        </div>
+
+        <dl class="facts facts--wide">
+          <div><dt>Amarechi Okorafor</dt><dd>Co-founder. Runs MedLit, and ran the first workshop.</dd></div>
+          <div><dt>Prachi Padhy</dt><dd>Co-founder. Designs the guides.</dd></div>
+          <div><dt>Jayden Lin</dt><dd>Co-founder. Coordinates volunteers.</dd></div>
+          <div><dt>Jefferson Le</dt><dd>Co-founder. Builds and runs this site.</dd></div>
+        </dl>
+
+      </div>
+    </section>
+
     <!-- ============================================================
          VOLUNTEER
          Volunteer form. This same link appears twice: here and in the
@@ -2106,6 +2230,19 @@
           <p class="volunteer__hours">
             Want to run MedLit in your city?
             <a href="chapter.html" data-goatcounter-click="chapter-from-volunteer">Start a chapter</a>.
+          </p>
+          <!-- AMBASSADORS. The form does not exist yet — Jayden is making
+               it. Until it does this is a dashed chip, not a live link, for
+               the same reason the chapter page uses one: a button that goes
+               nowhere costs more trust than a line saying "not yet".
+
+               PASTE THE FORM LINK HERE. Delete the <span> and uncomment:
+               <a href="PASTE_AMBASSADOR_FORM_URL"
+                  data-goatcounter-click="ambassadors">Sign up to be an Ambassador</a>.
+          -->
+          <p class="volunteer__hours">
+            Want to be a MedLit Ambassador?
+            <span class="pending">Sign-up form &mdash; coming soon</span>
           </p>
         </div>
 
