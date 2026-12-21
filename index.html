@@ -7,7 +7,7 @@
        in og:description; repeating it in the tab title only makes the tab
        harder to pick out of a row of twenty. -->
   <title>MedLit</title>
-  <meta name="description" content="MedLit is a student-led nonprofit that makes health information understandable. Free workshops and free plain-language guides.">
+  <meta name="description" content="MedLit is a student-led organization that makes health information understandable. Free workshops and free plain-language guides.">
 
   <!-- Favicon: the vertical lockup, squared off. -->
   <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -20,14 +20,24 @@
        so it always matches the page.
        If the site ever moves, the four URLs below change with it.
        ============================================================ -->
-  <link rel="canonical" href="https://amarechiokorafor.github.io/MedLit/">
+  <!-- medliterate.org is the address people are given; the github.io URL is
+       where GitHub Pages happens to serve it from. These four told search
+       engines and every link preview the opposite, so pasting the .org into
+       a DM or an email showed a card headed amarechiokorafor.github.io.
+
+       NO CNAME FILE HERE ON PURPOSE. The domain is pointed at this site from
+       outside the repository (it answers from Cloudflare), and adding a
+       CNAME makes GitHub Pages claim the domain too. If those two disagree
+       the live site goes down, so whoever owns that DNS should make that
+       change, not this file. -->
+  <link rel="canonical" href="https://medliterate.org/">
   <meta name="theme-color" content="#f4a838">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MedLit">
   <meta property="og:title" content="MedLit">
-  <meta property="og:description" content="A student-led nonprofit that makes health information understandable. Free workshops and free plain-language guides.">
-  <meta property="og:url" content="https://amarechiokorafor.github.io/MedLit/">
-  <meta property="og:image" content="https://amarechiokorafor.github.io/MedLit/assets/og-image.jpg">
+  <meta property="og:description" content="A student-led organization that makes health information understandable. Free workshops and free plain-language guides.">
+  <meta property="og:url" content="https://medliterate.org/">
+  <meta property="og:image" content="https://medliterate.org/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Understanding your own health shouldn't be a privilege. Free workshops and free plain-language guides.">
@@ -48,7 +58,7 @@
        index.html itself can't be versioned this way — that one is the
        browser's own cache, cleared by a hard reload (Cmd/Ctrl + Shift + R)
        or by opening the URL with ?anything on the end. -->
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="styles.css?v=41">
 
   <!-- Motion is opt-in, and this is the opt-in. The stylesheet only hides a
        block before revealing it when `js` is present, so if this script never
@@ -64,13 +74,19 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "NGO",
+    "@type": "Organization",
     "name": "MedLit",
     "slogan": "health made understandable.",
-    "description": "A student-led nonprofit that makes health information understandable. Free workshops and free plain-language guides to prescription labels, lab results, and insurance letters.",
-    "url": "https://amarechiokorafor.github.io/MedLit/",
-    "logo": "https://amarechiokorafor.github.io/MedLit/assets/medlit-logo.png",
+    "description": "A student-led organization that makes health information understandable. Free workshops and free plain-language guides to prescription labels and lab results.",
+    "url": "https://medliterate.org/",
+    "logo": "https://medliterate.org/assets/medlit-logo.png",
     "email": "medliterateofficial@gmail.com",
+  "founder": [
+    { "@type": "Person", "name": "Amarechi Okorafor" },
+    { "@type": "Person", "name": "Prachi Padhy" },
+    { "@type": "Person", "name": "Jayden Lin" },
+    { "@type": "Person", "name": "Jefferson Le" }
+  ],
     "sameAs": [
       "https://www.instagram.com/med.literate/",
       "https://www.tiktok.com/@med.literate"
@@ -149,6 +165,10 @@
           <li><a href="#partners">Partners</a></li>
           <li><a href="#workshops">Workshops</a></li>
           <li><a href="#host">Host a workshop</a></li>
+          <!-- The only item in here that leaves the page. It is last on
+               purpose: it is the biggest ask on the site and the smallest
+               audience for it. -->
+          <li><a href="chapter.html">Start a chapter</a></li>
         </ul>
       </nav>
 
@@ -212,7 +232,7 @@
     <section class="intro" aria-label="About MedLit">
       <div class="wide intro__inner">
         <p class="intro__text">
-          MedLit is a student-led nonprofit that makes health information
+          MedLit is a student-led organization that makes health information
           understandable. We take the documents people are handed at the
           pharmacy, the lab, and the insurance office, and put them in plain
           language through <span class="intro__hl">free workshops</span> and
@@ -489,7 +509,7 @@
                      data-goatcounter-click="guide-open-lab-en">How Do I Read a Lab Report?</a></h3>
               <p class="guide__blurb">
                 Your lab report has a structure. Patient details, test name, result,
-                units, reference range, flags — one piece at a time.
+                units, reference range, flags. One piece at a time.
               </p>
               <dl class="facts">
                 <div><dt>Format</dt><dd>PDF, 1 page</dd></div>
@@ -605,11 +625,11 @@
              of the "Our impact" rows above so the two can never drift. -->
         <ul class="where__stats" role="list" data-reveal>
           <li>
-            <p class="where__n" data-count="partners">7</p>
+            <p class="where__n" data-count="partners">8</p>
             <p class="where__label">Partner organizations</p>
           </li>
           <li>
-            <p class="where__n" data-count="guides">798</p>
+            <p class="where__n" data-count="guides">948</p>
             <p class="where__label">Guides handed out through them</p>
           </li>
           <li>
@@ -652,73 +672,211 @@
 
         <div class="ribbon__view">
           <div class="ribbon__track">
-            <ul class="ribbon__set" role="list">
+          <ul class="ribbon__set" role="list">
             <li>
-              <img class="ribbon__logo" src="assets/logos/cy-fair-helping-hands.png" alt=""
-                   width="246" height="140" loading="lazy">
-              Cy-Fair Helping Hands
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-cyfair">
+                <img class="ribbon__logo" src="assets/logos/cy-fair-helping-hands.png" alt=""
+                     width="246" height="140" loading="lazy">
+                Cy-Fair Helping Hands
+              </button>
             </li>
             <li>
-              <img class="ribbon__logo" src="assets/logos/mesa-outreach.png" alt=""
-                   width="160" height="140" loading="lazy">
-              MESA Outreach
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-mesa">
+                <img class="ribbon__logo" src="assets/logos/mesa-outreach.png" alt=""
+                     width="160" height="140" loading="lazy">
+                MESA Outreach
+              </button>
             </li>
             <li>
-              <img class="ribbon__logo" src="assets/logos/abbas-house.png" alt=""
-                   width="140" height="140" loading="lazy">
-              Abba&rsquo;s House
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-abbas">
+                <img class="ribbon__logo" src="assets/logos/abbas-house.png" alt=""
+                     width="140" height="140" loading="lazy">
+                Abba&rsquo;s House
+              </button>
             </li>
             <li>
-              <img class="ribbon__logo" src="assets/logos/team-tomball.png" alt=""
-                   width="102" height="140" loading="lazy">
-              Tomball Emergency Assistance Ministries
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-team">
+                <img class="ribbon__logo" src="assets/logos/team-tomball.png" alt=""
+                     width="102" height="140" loading="lazy">
+                Tomball Emergency Assistance Ministries
+              </button>
             </li>
             <li>
-              <img class="ribbon__logo" src="assets/logos/fort-bend-seniors.png" alt=""
-                   width="420" height="101" loading="lazy">
-              Fort Bend Seniors Meals on Wheels
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-fortbend">
+                <img class="ribbon__logo" src="assets/logos/fort-bend-seniors.png" alt=""
+                     width="420" height="101" loading="lazy">
+                Fort Bend Seniors Meals on Wheels
+              </button>
             </li>
-            <li>St. Elizabeth Ann Seton Catholic Church</li>
             <li>
-              <img class="ribbon__logo" src="assets/logos/park-creek.png" alt=""
-                   width="343" height="140" loading="lazy">
-              Park Creek Active Living
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-seton">
+                St. Elizabeth Ann Seton Catholic Church
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-parkcreek">
+                <img class="ribbon__logo" src="assets/logos/park-creek.png" alt=""
+                     width="343" height="140" loading="lazy">
+                Park Creek Active Living
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-trini">
+                Trini Mendenhall Community Center
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-stanthonys">
+                St. Anthony&rsquo;s Bread Food Pantry
+              </button>
             </li>
             </ul>
-            <ul class="ribbon__set" role="list">
+          <ul class="ribbon__set" role="list">
             <li>
-              <img class="ribbon__logo" src="assets/logos/cy-fair-helping-hands.png" alt=""
-                   width="246" height="140" loading="lazy">
-              Cy-Fair Helping Hands
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-cyfair">
+                <img class="ribbon__logo" src="assets/logos/cy-fair-helping-hands.png" alt=""
+                     width="246" height="140" loading="lazy">
+                Cy-Fair Helping Hands
+              </button>
             </li>
             <li>
-              <img class="ribbon__logo" src="assets/logos/mesa-outreach.png" alt=""
-                   width="160" height="140" loading="lazy">
-              MESA Outreach
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-mesa">
+                <img class="ribbon__logo" src="assets/logos/mesa-outreach.png" alt=""
+                     width="160" height="140" loading="lazy">
+                MESA Outreach
+              </button>
             </li>
             <li>
-              <img class="ribbon__logo" src="assets/logos/abbas-house.png" alt=""
-                   width="140" height="140" loading="lazy">
-              Abba&rsquo;s House
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-abbas">
+                <img class="ribbon__logo" src="assets/logos/abbas-house.png" alt=""
+                     width="140" height="140" loading="lazy">
+                Abba&rsquo;s House
+              </button>
             </li>
             <li>
-              <img class="ribbon__logo" src="assets/logos/team-tomball.png" alt=""
-                   width="102" height="140" loading="lazy">
-              Tomball Emergency Assistance Ministries
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-team">
+                <img class="ribbon__logo" src="assets/logos/team-tomball.png" alt=""
+                     width="102" height="140" loading="lazy">
+                Tomball Emergency Assistance Ministries
+              </button>
             </li>
             <li>
-              <img class="ribbon__logo" src="assets/logos/fort-bend-seniors.png" alt=""
-                   width="420" height="101" loading="lazy">
-              Fort Bend Seniors Meals on Wheels
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-fortbend">
+                <img class="ribbon__logo" src="assets/logos/fort-bend-seniors.png" alt=""
+                     width="420" height="101" loading="lazy">
+                Fort Bend Seniors Meals on Wheels
+              </button>
             </li>
-            <li>St. Elizabeth Ann Seton Catholic Church</li>
             <li>
-              <img class="ribbon__logo" src="assets/logos/park-creek.png" alt=""
-                   width="343" height="140" loading="lazy">
-              Park Creek Active Living
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-seton">
+                St. Elizabeth Ann Seton Catholic Church
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-parkcreek">
+                <img class="ribbon__logo" src="assets/logos/park-creek.png" alt=""
+                     width="343" height="140" loading="lazy">
+                Park Creek Active Living
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-trini">
+                Trini Mendenhall Community Center
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-stanthonys">
+                St. Anthony&rsquo;s Bread Food Pantry
+              </button>
             </li>
             </ul>
-          </div>
+          <ul class="ribbon__set" role="list">
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-cyfair">
+                <img class="ribbon__logo" src="assets/logos/cy-fair-helping-hands.png" alt=""
+                     width="246" height="140" loading="lazy">
+                Cy-Fair Helping Hands
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-mesa">
+                <img class="ribbon__logo" src="assets/logos/mesa-outreach.png" alt=""
+                     width="160" height="140" loading="lazy">
+                MESA Outreach
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-abbas">
+                <img class="ribbon__logo" src="assets/logos/abbas-house.png" alt=""
+                     width="140" height="140" loading="lazy">
+                Abba&rsquo;s House
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-team">
+                <img class="ribbon__logo" src="assets/logos/team-tomball.png" alt=""
+                     width="102" height="140" loading="lazy">
+                Tomball Emergency Assistance Ministries
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-fortbend">
+                <img class="ribbon__logo" src="assets/logos/fort-bend-seniors.png" alt=""
+                     width="420" height="101" loading="lazy">
+                Fort Bend Seniors Meals on Wheels
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-seton">
+                St. Elizabeth Ann Seton Catholic Church
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-parkcreek">
+                <img class="ribbon__logo" src="assets/logos/park-creek.png" alt=""
+                     width="343" height="140" loading="lazy">
+                Park Creek Active Living
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-trini">
+                Trini Mendenhall Community Center
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-stanthonys">
+                St. Anthony&rsquo;s Bread Food Pantry
+              </button>
+            </li>
+            </ul>
+                  </div>
         </div>
 
         <button class="ribbon__arrow ribbon__arrow--next" type="button" tabindex="-1" hidden>
@@ -804,6 +962,34 @@
                    width="343" height="140" loading="lazy">
               <span class="pcard__name">Park Creek Active Living</span>
               <span class="pcard__city">Cypress, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <li class="partner">
+            <!-- NO LOGO: a Harris County Precinct 3 facility rather than an
+                 organisation with its own branding — the precinct's site
+                 lists it by name and address and carries no logo for it. If
+                 one turns up, drop in
+                 <img class="pcard__logo" src="assets/logos/….png" alt=""
+                      width="" height="" loading="lazy">
+                 in place of this span and nothing else changes. -->
+            <a class="pcard" href="#p-trini" data-opens="p-trini">
+              <span class="pcard__logo" aria-hidden="true">TMC</span>
+              <span class="pcard__name">Trini Mendenhall Community Center</span>
+              <span class="pcard__city">Houston, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <li class="partner">
+            <a class="pcard" href="#p-stanthonys" data-opens="p-stanthonys">
+              <!-- Initials, same as Trini and St. Elizabeth Ann Seton: no
+                   public logo to use, and a redrawn one would be ours, not
+                   theirs. -->
+              <span class="pcard__logo" aria-hidden="true">SAB</span>
+              <span class="pcard__name">St. Anthony&rsquo;s Bread Food Pantry</span>
+              <span class="pcard__city">The Woodlands, TX</span>
               <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
             </a>
           </li>
@@ -1342,7 +1528,7 @@
 
           <div class="pdetail__block">
             <h4>Who they serve</h4>
-            <p>Parishioners and neighbours at parish events, in several languages.</p>
+            <p>Parishioners and neighbors at parish events, in several languages.</p>
           </div>
           <!-- ADDRESS GOES HERE for St. Elizabeth Ann Seton Catholic Church, once it is known. Nothing is
                published rather than something wrong: an address is the one
@@ -1404,7 +1590,7 @@
           <img class="pdetail__logo" src="assets/logos/park-creek.png" alt=""
                width="343" height="140" loading="lazy">
 
-          <p class="pdetail__kind">Senior living community</p>
+          <p class="pdetail__kind">Independent living retirement community</p>
           <h3 class="pdetail__name" id="h-parkcreek">Park Creek Active Living</h3>
           <p class="pdetail__city">Cypress, TX</p>
 
@@ -1426,24 +1612,38 @@
             </ul>
           </div>
 
+          <!-- Every sentence here comes from Park Creek's own site. It had
+               been carrying Fort Bend Seniors' "About" text, which described
+               a meals programme two counties away. If this needs updating,
+               parkcreekactiveliving.com is the only source to take it from —
+               not a listings directory, which is where the wrong kind of
+               detail gets in. Deliberately NOT claimed, because the operator
+               does not state it: a minimum age, a 55+ rule, income limits,
+               the number of units, or any assisted-living licence. -->
           <div class="pdetail__block">
             <h4>About</h4>
-            <p>A senior living community in Cypress.</p>
+            <p>A maintenance-free retirement community on Huffmeister Road, with
+               apartments from studios to two bedrooms. Mowing, landscaping,
+               repairs and housekeeping are covered, and there is all-day
+               dining, a fitness center, a salon and a wellness program on
+               site.</p>
           </div>
 
           <div class="pdetail__block">
             <h4>Who they serve</h4>
-            <p>Residents of the community.</p>
+            <p>Older adults living independently. Personal care providers are
+               available on site for residents who come to need them, and the
+               community also takes short-term respite stays after an illness,
+               an injury or a hospital visit.</p>
           </div>
-          <!-- ADDRESS GOES HERE for Park Creek Active Living, once it is known. Nothing is
-               published rather than something wrong: an address is the one
-               field where being wrong puts a person outside the wrong
-               building. Write it as:
+
+          <!-- Taken from the operator's own site, same standard as Trini
+               Mendenhall below: an address is the one field where being
+               wrong puts a person outside the wrong building. -->
           <div class="pdetail__block">
             <h4>Where they are</h4>
-            <p class="pdetail__addr">000 Example St.<br>City, TX 00000</p>
+            <p class="pdetail__addr">16718 Huffmeister Road<br>Cypress, TX 77429</p>
           </div>
-               -->
 
           <div class="pdetail__block">
             <h4>Find them</h4>
@@ -1473,6 +1673,101 @@
           </div>
         </div>
 
+        <div class="pdetail" id="p-trini" aria-labelledby="h-trini">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <p class="pdetail__kind">County community center</p>
+          <h3 class="pdetail__name" id="h-trini">Trini Mendenhall Community Center</h3>
+          <p class="pdetail__city">Houston, TX</p>
+
+          <!-- THE IMPACT BOX LEADS. Its totals are summed by the script from
+               the dated distributions below, so it cannot claim something
+               those rows do not. -->
+          <div class="impact">
+            <p class="impact__n" data-sum="total">150</p>
+            <p class="impact__u">guides handed out, over
+               <span data-sum="drops">1</span>
+               distribution</p>
+            <ul class="impact__langs" role="list">
+              <li>
+                <span class="key__code">EN</span>
+                <span class="impact__ln">50</span>
+                <span class="impact__lw">English</span>
+              </li>
+              <li>
+                <span class="key__code">ES</span>
+                <span class="impact__ln">50</span>
+                <span class="impact__lw">Spanish</span>
+              </li>
+              <li>
+                <span class="key__code">TR</span>
+                <span class="impact__ln">50</span>
+                <span class="impact__lw">Turkish</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>One of eight community centers run by Harris County Precinct 3,
+               open to the public six days a week.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Neighbors across west Houston.</p>
+          </div>
+
+          <!-- The only address on this page taken from the operator's own
+               site rather than a third-party directory. -->
+          <div class="pdetail__block">
+            <h4>Where they are</h4>
+            <p class="pdetail__addr">1414 Wirt Road<br>Houston, TX 77055</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://www.pct3.com/Explore/Community-Centers">pct3.com</a></p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>When we have been</h4>
+            <ul class="drops" role="list">
+                <li>
+                  <p class="drop__when"><time datetime="2026-10-29">October 29, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">150</p>
+                    <p class="drop__unit">guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">50</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">ES</span>
+                      <p class="tally__part">50</p>
+                      <span class="key__lang">Spanish</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">TR</span>
+                      <p class="tally__part">50</p>
+                      <span class="key__lang">Turkish</span>
+                    </span>
+                  </div>
+                </li>
+            </ul>
+          </div>
+        </div>
+
         </div>
 
           <div class="pdetail__block">
@@ -1492,6 +1787,72 @@
           <div class="pdetail__block">
             <h4>Find them</h4>
             <p class="pdetail__link"><a href="https://www.fortbendseniors.org/">fortbendseniors.org</a></p>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             ST. ANTHONY'S BREAD FOOD PANTRY — the thinnest card on this
+             page, and knowingly so. Three things here are not yet known and
+             are NOT to be filled in from a directory or a guess:
+
+               - WHAT THEY ARE beyond a food pantry in The Woodlands. Every
+                 other card's "About" comes from the operator's own site.
+               - WHO THEY SERVE and WHERE THEY ARE. An address is the one
+                 field where being wrong puts a person outside the wrong
+                 building, so there is none rather than an approximate one.
+               - THE LANGUAGE SPLIT of the 1,000. Every other distribution
+                 on this page breaks down by language; this one cannot yet,
+                 so it carries a total alone. check_numbers skips a row with
+                 no parts, which is why this passes — not because the split
+                 does not matter.
+
+             THE DATE BELOW IS AN ASSUMPTION: "just mailed", taken as the day
+             it was reported, 4 December 2026. If the box went out on another
+             day, change it — it is the only invented fact on this page.
+
+             AND THE WORD IS "mailed", NOT "handed out". A thousand guides in
+             a box in The Woodlands have not reached anybody yet. The strip
+             above counts them because that was the call made; this row says
+             what actually happened, so the two cannot quietly become the
+             same claim.
+             ============================================================ -->
+        <div class="pdetail" id="p-stanthonys" aria-labelledby="h-stanthonys">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <p class="pdetail__kind">Food pantry</p>
+          <h3 class="pdetail__name" id="h-stanthonys">St. Anthony&rsquo;s Bread Food Pantry</h3>
+          <p class="pdetail__city">The Woodlands, TX</p>
+
+          <div class="impact">
+            <p class="impact__n" data-sum="total">1,000</p>
+            <p class="impact__u">guides mailed, in
+               <span data-sum="drops">1</span>
+               shipment</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>A food pantry in The Woodlands.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>What we have sent</h4>
+            <ul class="drops" role="list">
+                <li>
+                  <p class="drop__when"><time datetime="2026-12-04">December 4, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">1,000</p>
+                    <p class="drop__unit">guides mailed</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                </li>
+            </ul>
           </div>
         </div>
 
@@ -1557,9 +1918,77 @@
             </p>
           </li>
 
+          <li class="quote">
+            <blockquote>
+              <p>&ldquo;The MedLit health guides have been a wonderful addition to our
+                food pantry. We love being able to offer our families more than just
+                food by sharing helpful information they can use at home to make
+                healthier choices. These guides are an easy, practical way to support
+                the families we serve and remind them that we care about their overall
+                well-being, not just putting food on the table.&rdquo;</p>
+            </blockquote>
+            <p class="quote__who">
+              <span class="quote__name">Jennifer Adkins</span>
+              <span class="quote__role">MESA-Outreach, Inc.</span>
+            </p>
+          </li>
+
+          <li class="quote">
+            <blockquote>
+              <!-- "pamphlets" and "first aid station" are her words. Do not
+                   swap in "guides" to match the rest of the page. -->
+              <p>&ldquo;We distributed several of your pamphlets at our fall festival&rsquo;s
+                first aid station, and they were a fantastic resource for our community.
+                When we reached out requesting materials in English, Spanish, and
+                Vietnamese, you did not hesitate to supply everything we asked for.
+                Your prompt support and inclusive resources were deeply appreciated,
+                and we hope to continue partnering with MedLit for our future workshops
+                and events.&rdquo;</p>
+            </blockquote>
+            <p class="quote__who">
+              <span class="quote__name">Marian Salway, BSN</span>
+              <span class="quote__role">SEAS Parish Nursing Ministry</span>
+            </p>
+          </li>
+
           <!-- ADD NEW TESTIMONIALS HERE -->
 
         </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         IN THE NEWS
+         One article, so this is a single card on a narrow measure, not a
+         three-up grid with two holes in it. When a second piece lands,
+         turn the <a> into an <li> inside a <ul class="press__list"> and
+         the card styles carry over unchanged.
+
+         THE HEADLINE IS THEIRS, WORD FOR WORD. It is long and it names
+         one person; both are the outlet's editorial choice, not ours to
+         tidy. A headline is a quote. If it has to be shortened one day,
+         it gets an ellipsis, never a silent rewrite.
+
+         Note for whoever updates the numbers next: this article says 948
+         guides and eight partners, which was true the day it ran and is
+         not true now. That is fine — it is dated, and a dated article is
+         allowed to be a snapshot. Do NOT "correct" the headline or the
+         blurb to match the counts above.
+         ============================================================ -->
+    <section class="press" id="press" aria-labelledby="press-h">
+      <div class="read" data-reveal>
+        <h2 id="press-h">In the news.</h2>
+        <a class="press__item"
+           href="https://thekatynews.com/2026/12/03/bridgeland-high-school-senior-writes-free-health-guides-to-help-families-read-prescriptions-and-lab-results/"
+           data-goatcounter-click="press-katy-news">
+          <span class="press__meta">
+            <span class="press__outlet">The Katy News</span>
+            <time class="press__when" datetime="2026-12-03">December 3, 2026</time>
+          </span>
+          <span class="press__head">Bridgeland High School Senior Writes Free Health
+            Guides to Help Families Read Prescriptions and Lab Results</span>
+          <span class="press__more">Read the article <span aria-hidden="true">&rarr;</span></span>
+        </a>
       </div>
     </section>
 
@@ -1573,15 +2002,15 @@
           <h2 id="workshops-h">So we teach people to read them.</h2>
           <p class="workshops__lede">
             30 to 45-minute interactive sessions at senior communities, libraries,
-            and food pantries, covering how to read prescription labels, lab
-            results, and insurance letters.
+            and food pantries, covering how to read prescription labels and lab
+            results.
           </p>
         </div>
 
         <dl class="facts facts--wide">
           <div><dt>How long</dt><dd>30 to 45 minutes, interactive.</dd></div>
           <div><dt>Where</dt><dd>Senior communities, libraries, food pantries, community organizations.</dd></div>
-          <div><dt>What we cover</dt><dd>Prescription labels, lab results, insurance letters.</dd></div>
+          <div><dt>What we cover</dt><dd>Prescription labels, lab results.</dd></div>
           <div><dt>What we bring</dt><dd>The materials and the facilitators.</dd></div>
           <div><dt>What you bring</dt><dd>The room and the people.</dd></div>
           <div><dt>Cost</dt><dd><strong>Free. Always.</strong></dd></div>
@@ -1616,6 +2045,53 @@
     </section>
 
     <!-- ============================================================
+         WHAT'S COMING UP — dated things people can turn up to.
+
+         THIS SECTION GOES STALE BY ITSELF. Nothing here hides a past
+         event, because a date in the past is still a true thing that
+         happened; move it out when it stops being useful, do not let it
+         sit at the top pretending to be next. If the list ever empties,
+         comment the whole section out rather than leaving a heading over
+         nothing.
+
+         The speaker's name, title and organisation are as MedLit gave
+         them. They have NOT been checked against UNT Health's own
+         directory — their site moved to unthealth.edu and its people
+         search renders in JavaScript, so nothing could be read off it.
+         Confirm the spelling and her preferred title with her before
+         this goes anywhere public.
+         ============================================================ -->
+    <section class="events" id="events" aria-labelledby="events-h">
+      <div class="read" data-reveal>
+        <h2 id="events-h">What&rsquo;s coming up.</h2>
+        <ul class="events__list" role="list">
+          <li>
+            <p class="events__when">
+              <time datetime="2027-01-12T18:00:00-06:00">Tuesday, January 12, 2027</time>
+              <span class="events__time">6:00&ndash;7:00 PM Central</span>
+            </p>
+            <h3>A virtual panel on health literacy</h3>
+            <p>
+              An hour online with Dr. Teresa Wagner of UNT Health, on why medical
+              paperwork is so hard to read and what actually helps. Co-hosted with
+              MedSearchr. Free, and open to anyone.
+            </p>
+            <!-- PASTE THE REGISTRATION LINK HERE. Delete the <span> below and
+                 uncomment the <a>:
+            <a class="action action--solid" href="PASTE_PANEL_REGISTRATION_URL"
+               data-goatcounter-click="panel-register">
+              Register for the panel
+            </a>
+            -->
+            <p class="events__act">
+              <span class="pending">Registration link &mdash; coming soon</span>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
          HOW WE CHECK IT — deliberately quiet and narrow, right after the
          widest section. Two claims we can stand behind, each carrying the
          callout disc: the same mark the printed guide uses to point at
@@ -1636,11 +2112,12 @@
           </li>
           <li>
             <span class="callout" aria-hidden="true">02</span>
-            <h3>Checked at every workshop</h3>
+            <h3>We plan to check understanding at every workshop</h3>
             <p>
-              We check understanding at every workshop. A before-and-after test at
-              every session is where we want to get to; until that is the plan
-              everywhere, this is what we can stand behind.
+              We have run one workshop so far, so this is a commitment rather than
+              a record. A before-and-after test at every session is where we are
+              going; saying we already do it everywhere would be claiming a
+              history of one session.
             </p>
           </li>
         </ul>
@@ -1684,6 +2161,42 @@
       </div>
     </section>
 
+
+    <!-- ============================================================
+         WHO WE ARE — the four co-founders.
+
+         ALL FOUR ARE LISTED AS CO-FOUNDERS, which is MedLit's own call.
+         The Katy News article calls Amarechi "founder" and the other
+         three "co-founders"; MedLit asked for all four to read the same
+         way here. That is a difference a careful reader can spot, so it
+         is written down rather than left to look like a mistake.
+
+         The roles come from that article. If someone's role changes,
+         change it here — do not add a second line about what they used
+         to do. Four people, four lines.
+         ============================================================ -->
+    <section class="team" id="team" aria-labelledby="team-h">
+      <div class="wide volunteer__grid" data-reveal>
+
+        <div class="team__say">
+          <h2 id="team-h">Who we are.</h2>
+          <p class="volunteer__lede">
+            Four students. MedLit started in May 2026, and the guides, the
+            translations and the deliveries are all work the four of us do
+            around school.
+          </p>
+        </div>
+
+        <dl class="facts facts--wide">
+          <div><dt>Amarechi Okorafor</dt><dd>Co-founder. Runs MedLit, and ran the first workshop.</dd></div>
+          <div><dt>Prachi Padhy</dt><dd>Co-founder. Designs the guides.</dd></div>
+          <div><dt>Jayden Lin</dt><dd>Co-founder. Coordinates volunteers.</dd></div>
+          <div><dt>Jefferson Le</dt><dd>Co-founder. Builds and runs this site.</dd></div>
+        </dl>
+
+      </div>
+    </section>
+
     <!-- ============================================================
          VOLUNTEER
          Volunteer form. This same link appears twice: here and in the
@@ -1693,7 +2206,7 @@
       <div class="wide volunteer__grid" data-reveal>
 
         <div class="volunteer__say">
-          <h2 id="volunteer-h">We&rsquo;re looking for our first volunteers.</h2>
+          <h2 id="volunteer-h">We&rsquo;re looking for volunteers.</h2>
           <p class="volunteer__lede">
             People to print guides, get them to a front desk, write them, and read
             the translations back to us. If you can explain things clearly, or you
@@ -1711,6 +2224,25 @@
             Already volunteering?
             <a href="https://docs.google.com/forms/d/e/1FAIpQLScLH6j8_-dfggbeB2p0WIYp7nVSYbpSfJ5AvShFJ3h5CY5QYw/viewform"
                data-goatcounter-click="volunteer-hours">Log your hours</a>.
+          </p>
+          <!-- The step up from volunteering, so it sits under it rather than
+               competing with the button above. -->
+          <p class="volunteer__hours">
+            Want to run MedLit in your city?
+            <a href="chapter.html" data-goatcounter-click="chapter-from-volunteer">Start a chapter</a>.
+          </p>
+          <!-- AMBASSADORS. The form does not exist yet — Jayden is making
+               it. Until it does this is a dashed chip, not a live link, for
+               the same reason the chapter page uses one: a button that goes
+               nowhere costs more trust than a line saying "not yet".
+
+               PASTE THE FORM LINK HERE. Delete the <span> and uncomment:
+               <a href="PASTE_AMBASSADOR_FORM_URL"
+                  data-goatcounter-click="ambassadors">Sign up to be an Ambassador</a>.
+          -->
+          <p class="volunteer__hours">
+            Want to be a MedLit Ambassador?
+            <span class="pending">Sign-up form &mdash; coming soon</span>
           </p>
         </div>
 
@@ -2117,7 +2649,10 @@
     // links stay what they already are: jump links to visible panels.
     // ----------------------------------------------------------------
     (function () {
-      var links = document.querySelectorAll('.pcard[data-opens]');
+      // Any control carrying data-opens, not just the cards: the ribbon's
+      // names are buttons with the same attribute, so they open the same
+      // panel through the same path.
+      var links = document.querySelectorAll('[data-opens]');
       if (!links.length) return;
 
       var modal = document.createElement('dialog');
@@ -2211,7 +2746,14 @@
           // Let a modified click do the ordinary thing — open in a new tab,
           // copy the link — rather than swallowing it.
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-          if (open(a.getAttribute('data-opens'), a)) e.preventDefault();
+          var id = a.getAttribute('data-opens');
+          // Focus returns to the CARD, even when the ribbon opened the panel.
+          // The ribbon's buttons are tabindex="-1" inside an aria-hidden band:
+          // putting focus back on one would park it somewhere a screen reader
+          // has been told does not exist.
+          var back = a.classList.contains('pcard')
+            ? a : (document.querySelector('.pcard[data-opens="' + id + '"]') || a);
+          if (open(id, back)) e.preventDefault();
         });
       });
     })();
@@ -2264,7 +2806,41 @@
       var RESUME_AFTER = 1000;
       function hold(ms) { until = Date.now() + ms; }
 
-      function half() { return track.scrollWidth / 2; }
+      // The width of ONE copy of the list. The track holds three identical
+      // copies, so moving the scroll position by exactly one copy lands on
+      // the same pixels and nothing appears to move.
+      function span() {
+        var set = track.querySelector('.ribbon__set');
+        return set ? set.getBoundingClientRect().width : 0;
+      }
+
+      // INFINITE IN BOTH DIRECTIONS. A scroll container has ends, so the
+      // trick is never to let anyone reach one: when the position drifts
+      // past a copy's width it jumps back by exactly that width, and since
+      // the copies are identical the jump cannot be seen.
+      //
+      // Both directions matter and only one used to work — scrolling right
+      // wrapped, scrolling LEFT hit scrollLeft 0 and stopped dead, which is
+      // the thing that felt broken.
+      //
+      // THREE COPIES, NOT TWO, and that is a real constraint rather than
+      // belt and braces. Wrapping needs somewhere to wrap to, so the track
+      // must stay wider than the window by at least one copy. With two
+      // copies that means one copy has to be wider than the viewport, and on
+      // a 2560px display this list is not. Three makes the margin two copies
+      // wide, which nothing realistic beats.
+      // The position is kept inside the MIDDLE copy — [w, 2w) — never near
+      // an end. Wrapping only at the very edge is not enough: a swipe left
+      // decelerates into scrollLeft 0, the browser clamps there, and the
+      // momentum dies before any wrap can fire. Parked in the middle there
+      // is a full copy of runway in each direction, so a flick never reaches
+      // an edge to be stopped by.
+      function wrap() {
+        var w = span();
+        if (!w) return;
+        if (view.scrollLeft >= 2 * w)  { mine = Date.now(); view.scrollLeft -= w; }
+        else if (view.scrollLeft < w)  { mine = Date.now(); view.scrollLeft += w; }
+      }
 
       function tick(now) {
         frame = requestAnimationFrame(tick);
@@ -2276,7 +2852,7 @@
         if (paused || Date.now() < until) return;
         mine = Date.now();                  // this write is ours, not theirs
         view.scrollLeft += PX_PER_SEC * dt;
-        if (view.scrollLeft >= half()) view.scrollLeft -= half();
+        wrap();
       }
 
       function start() {
@@ -2308,6 +2884,9 @@
         view.addEventListener(type, function () { hold(RESUME_AFTER); }, { passive: true });
       });
       view.addEventListener('scroll', function () {
+        // Wrap on every scroll, whoever caused it — this is what makes a
+        // trackpad swipe or a finger drag endless rather than just the loop.
+        wrap();
         var now = Date.now();
         if (now - mine < 120) return;     // our own nudge, not theirs
         hold(RESUME_AFTER);
@@ -2323,6 +2902,18 @@
       document.addEventListener('visibilitychange', function () {
         document.hidden ? stop() : sync();
       });
+
+      // Park it in the middle copy to begin with, so the first swipe in
+      // either direction has a copy of runway. Done again once the logos
+      // have loaded, because they change how wide a copy is and the first
+      // measurement is taken before any of them have arrived.
+      function centre() {
+        var w = span();
+        if (w) view.scrollLeft = w;
+      }
+      centre();
+      if (document.readyState !== 'complete') window.addEventListener('load', centre);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(centre);
 
       sync();
     })();
