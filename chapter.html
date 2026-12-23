@@ -34,33 +34,7 @@
   </script>
 </head>
 
-<!-- ==============================================================
-     START A CHAPTER — the second page on this site, and the first time
-     anything here has been more than one page.
-
-     WHY IT IS ITS OWN PAGE. Everything on the front page is for someone who
-     wants a guide, a workshop, or to volunteer an afternoon. A chapter is a
-     different commitment and a different person: someone who will run MedLit
-     where they live. Dropping four forms into the front page would have made
-     the longest section on it the one fewest visitors need.
-
-     THE SHAPE: what a chapter is, what we send, then the four steps in the
-     order they actually happen. The four things a chapter needs — the
-     interest form, the starter kit, a volunteer form of its own, and the
-     monthly check-in — ARE those steps, so they are numbered rather than
-     listed. The callout disc earns its place here for the first time outside
-     "How we check it": each disc points at one real step and says what it
-     means. See section 4 of the stylesheet before reusing it anywhere else.
-
-     THE FORM LINKS DO NOT EXIST YET. Every one of the four is a
-     .pending chip, which is deliberately NOT a link — a dead or
-     placeholder href on a page like this sends a willing volunteer to a
-     404 and loses them. Each one carries a comment saying exactly what to
-     paste where. Search this file for PASTE THE FORM LINK HERE; there are
-     four, in step order. Nothing else needs to change when they arrive:
-     swap the <span class="pending"> for the <a class="action"> that sits
-     commented out beside it.
-     ============================================================== -->
+<!-- Start a chapter. Shares styles.css with index.html. -->
 <body>
 
   <a class="skip" href="#main">Skip to main content</a>
@@ -77,7 +51,9 @@
       <!-- Every item points back at the front page, because this page has no
            sections of its own worth jumping to and a nav that mixes
            same-page anchors with cross-page links is a nav nobody trusts. -->
-      <nav class="topnav" aria-label="Sections">
+      <button class="menu" type="button" aria-expanded="false" aria-controls="topnav" hidden>Menu</button>
+
+      <nav class="topnav" id="topnav" aria-label="Sections">
         <ul>
           <li><a href="index.html#what-we-do">What we do</a></li>
           <li><a href="index.html#guides">Guides</a></li>
@@ -93,15 +69,27 @@
 
     </div>
   </header>
+  <!-- Phone menu. Without this script the links are simply always shown. -->
+  <script>
+    (function () {
+      var btn = document.querySelector('.menu'), nav = document.getElementById('topnav');
+      if (!btn || !nav) return;
+      function set(open) {
+        nav.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open);
+      }
+      btn.hidden = false;
+      nav.classList.add('topnav--folds');
+      btn.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
+      nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); }
+      });
+    })();
+  </script>
 
   <main id="main">
 
-    <!-- ============================================================
-         THE HEAD. No photograph: there is no honest one to use yet. There
-         is a chapter in Phoenix now, so the first real photograph should come
-         from them. A stock picture of students would be the one thing on this
-         site that is staged.
-         ============================================================ -->
     <section class="chead">
       <div class="wide chead__inner" data-reveal>
         <p class="kicker">Start a chapter</p>
@@ -119,11 +107,6 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         WHAT IT TAKES, and what we send. Two plain lists, because the
-         question someone asks at this point is "what am I signing up for",
-         and the honest answer is short.
-         ============================================================ -->
     <section class="cwhat" aria-labelledby="cwhat-h">
       <div class="wide cwhat__grid" data-reveal>
 
@@ -137,12 +120,13 @@
         </div>
 
         <dl class="facts facts--wide">
+          <div><dt>Where we are now</dt><dd>Greater Houston, where MedLit started, and a chapter in Phoenix, Arizona.</dd></div>
           <div><dt>How many people</dt><dd>Two is enough to start. One is enough to ask.</dd></div>
           <div><dt>How much time</dt><dd>A few hours a month, in practice.</dd></div>
           <div><dt>The work</dt><dd>Print guides, ask a front desk, restock it, log what you handed out.</dd></div>
           <div><dt>Workshops</dt><dd>Optional. We will run the first one with you over a call if you want it.</dd></div>
-          <div><dt>What we send</dt><dd>The guides as print-ready files, the starter kit, and the forms below.</dd></div>
-          <div><dt>What it costs</dt><dd><strong>Nothing.</strong> If printing is the thing stopping you, tell us and we will print.</dd></div>
+          <div><dt>What we send</dt><dd>The guides as print-ready files, the starter kit, and the forms a chapter needs.</dd></div>
+          <div><dt>What it costs</dt><dd><strong>Nothing.</strong></dd></div>
           <div><dt>Who can start one</dt><dd>Students, mostly. Nobody has to be pre-med, or a student at all.</dd></div>
         </dl>
 
@@ -163,24 +147,14 @@
             <span class="callout" aria-hidden="true">1</span>
             <h3>Tell us you want to start one</h3>
             <p>
-              The chapter interest form: who you are, what city, and what you
-              have in mind. It takes about three minutes, and it is not an
-              application — we have never said no. Someone reads it and emails
-              you back.
+              Who you are, what city, and what you have in mind. It is not an
+              application. Someone reads it and emails you back.
             </p>
             <p class="csteps__act">
-              <!-- PASTE THE FORM LINK HERE (1 of 4) — the chapter interest
-                   form. Delete the <span> below and uncomment the <a>:
-              <a class="action action--solid" href="PASTE_CHAPTER_INTEREST_FORM_URL"
-                 data-goatcounter-click="chapter-interest">
-                Chapter interest form
-              </a>
-              -->
-              <span class="pending">Chapter interest form &mdash; link coming soon</span>
-              <span class="act__fine">
-                In the meantime, <a href="mailto:medliterateofficial@gmail.com?subject=Starting%20a%20MedLit%20chapter">email us</a>
-                and say which city. That works just as well.
-              </span>
+              <!-- Swap this for the interest form when it is ready. -->
+              <a class="action action--solid"
+                 href="mailto:medliterateofficial@gmail.com?subject=Starting%20a%20MedLit%20chapter"
+                 data-goatcounter-click="chapter-interest-email">Email us to start</a>
             </p>
           </li>
 
@@ -204,19 +178,7 @@
               <li>The workshop outline, with the timings</li>
               <li>Logo files and the two things we ask you not to do with them</li>
             </ul>
-            <p class="csteps__act">
-              <!-- PASTE THE FORM LINK HERE (2 of 4) — the starter kit. If the
-                   kit lands as a file in this repository rather than a Drive
-                   link, put it at assets/chapter/medlit-chapter-starter-kit.pdf
-                   and point the href there instead. Delete the <span> and
-                   uncomment the <a>:
-              <a class="action action--amber" href="PASTE_STARTER_KIT_URL"
-                 data-goatcounter-click="chapter-kit">
-                Download the starter kit
-              </a>
-              -->
-              <span class="pending">Starter kit &mdash; link coming soon</span>
-            </p>
+            <!-- Add the starter kit link here when it is ready. -->
           </li>
 
           <li>
@@ -228,19 +190,7 @@
               through to us and to you, so you are not retyping names into a
               spreadsheet.
             </p>
-            <p class="csteps__act">
-              <!-- PASTE THE FORM LINK HERE (3 of 4) — the volunteer form
-                   chapters share. This is NOT the same form as the one in the
-                   Volunteer section of index.html; that one is for individual
-                   volunteers and has no chapter field. Keep them separate.
-                   Delete the <span> and uncomment the <a>:
-              <a class="action action--solid" href="PASTE_CHAPTER_VOLUNTEER_FORM_URL"
-                 data-goatcounter-click="chapter-volunteer">
-                Volunteer form to share
-              </a>
-              -->
-              <span class="pending">Volunteer form to share &mdash; link coming soon</span>
-            </p>
+            <!-- Add the shareable volunteer form link here when it is ready. -->
           </li>
 
           <li>
@@ -252,20 +202,7 @@
               is the reason the numbers on the front page are real. Five minutes.
               A month with nothing to report is a valid answer.
             </p>
-            <p class="csteps__act">
-              <!-- PASTE THE FORM LINK HERE (4 of 4) — the monthly check-in
-                   form. Whatever it feeds should carry the same fields the
-                   partner cards on index.html show: date, partner, total, and
-                   the split by language. Otherwise the check-in cannot be
-                   turned into a distribution row without emailing the chapter
-                   back. Delete the <span> and uncomment the <a>:
-              <a class="action action--solid" href="PASTE_MONTHLY_CHECKIN_FORM_URL"
-                 data-goatcounter-click="chapter-checkin">
-                Monthly check-in form
-              </a>
-              -->
-              <span class="pending">Monthly check-in &mdash; link coming soon</span>
-            </p>
+            <!-- Add the monthly check-in form link here when it is ready. -->
           </li>
 
         </ol>
@@ -312,6 +249,7 @@
           <img src="assets/medlit-logo.png" alt="MedLit" width="398" height="420">
         </span>
         <p class="foot__tagline">health made understandable.</p>
+        <p class="foot__founders">Founded in May 2026 by four students: Amarechi Okorafor, Prachi Padhy, Jayden Lin, and Jefferson Le.</p>
       </div>
 
       <div class="foot__contact">

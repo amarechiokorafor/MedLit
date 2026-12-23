@@ -22,8 +22,8 @@
    printable. See the note at the top of index.html before rebuilding either.
 
    Rules worth keeping:
-     1. Two faces, no more. DM Sans for headings and big figures, Schibsted
-        Grotesk for everything else.
+     1. Two faces, no more. DM Sans for h1 and h2, Schibsted Grotesk for
+        everything else.
      2. Amber carries dark ink only. White on amber is 1.7:1.
      3. No decorative bars. Amber is a FIELD — the hero and the measure band —
         never a 4px slab stuck above a heading. Hierarchy comes from size,
@@ -41,7 +41,6 @@
    6.  Widths
    7.  Masthead
    8.  Hero — the amber field
-   9.  Three doors
    10. Our why
    11. What we do
    13. What we measure — the comprehension promise
@@ -60,44 +59,15 @@
    21. Footer
    22. Responsive
    23. Start a chapter — chapter.html
-   24. In the news, what's coming up, who we are
+   24. In the news, what's coming up
+   25. Section spacing
    ========================================================================== */
 
 /* ---------- 1. Fonts ------------------------------------------------------
-   One family, self-hosted, latin subset, about 97 KB. That matters: this
-   loads on an old phone on library wifi.
+   Two families, self-hosted, latin subset.
 
-   Schibsted Grotesk, a variable face on a 400–900 weight axis. A Scandinavian
-   newspaper grotesque: open apertures, a tall x-height, a single-storey 'g'
-   and an 'a' that stays distinct at 18px, which is what the readers here need.
-   The wide weight axis is the whole reason the page can hold an extreme type
-   scale without a second display family — 400 for body, 900 for the headline,
-   one set of letterforms across both.
-
-   Atkinson Hyperlegible Next was here before it and is still in
-   assets/fonts/, unreferenced — it is the Braille Institute's face, drawn so
-   low-vision readers can tell similar letterforms apart, and whether it comes
-   back is an open question rather than a dead one.
-
-   BACK TO TWO FAMILIES, as the rule always said. Instrument Serif set h1 and
-   h2 from October until December, and has been taken off again at MedLit's
-   request — the headlines read as DM Sans at 700, which is what they were
-   before. The two cuts and the --serif token are still here, referenced
-   nowhere, so putting it back is one block in section 3 and nothing else.
-
-     DM Sans            h1, h2, h3, every figure and every micro-label.
-     Schibsted Grotesk  all body copy.
-
-   Worth keeping from that episode, because it constrains anything that
-   replaces it: --display is not "headings". It is 15 rules, and most are
-   counts and two-letter badges — .tally__n, .where__n, .impact__n, and
-   .lang__code and .key__code at 0.65rem inside coloured discs. A condensed
-   high-contrast face is handsome at 4rem and mush at 10px, so a display face
-   can only ever be scoped to h1 and h2, never swapped into the token.
-
-   h3 stays DM Sans too, at 1.2rem: there are a lot of them — guide titles,
-   panel names, the two commitments — and they work as labels rather than
-   headlines.
+     DM Sans            the headline and the section headers, h1 and h2 only.
+     Schibsted Grotesk  everything else.
    -------------------------------------------------------------------------- */
 @font-face {
   font-family: 'Schibsted';
@@ -109,9 +79,6 @@
   src: url('assets/fonts/schibsted-grotesk-italic.woff2') format('woff2');
   font-weight: 400 900; font-style: italic; font-display: swap;
 }
-/* DM Sans, for headings and the big figures only. Rounder and lighter than
-   Schibsted at display sizes, so headings can sit at 600-700 and still
-   lead. Variable, with an optical-size axis the browser sets on its own. */
 @font-face {
   font-family: 'DM Sans';
   src: url('assets/fonts/dm-sans-var.woff2') format('woff2');
@@ -122,21 +89,6 @@
   src: url('assets/fonts/dm-sans-italic.woff2') format('woff2');
   font-weight: 100 1000; font-style: italic; font-display: swap;
 }
-/* Instrument Serif, for h1 and h2. One weight, 400, both cuts, 30 KB the
-   pair. A single-weight face is a constraint worth knowing about: ask for
-   700 and the browser draws a fake bold by smearing the outline, so the
-   headings below are set at 400 deliberately, not by oversight. */
-@font-face {
-  font-family: 'Instrument Serif';
-  src: url('assets/fonts/instrument-serif.woff2') format('woff2');
-  font-weight: 400; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: 'Instrument Serif';
-  src: url('assets/fonts/instrument-serif-italic.woff2') format('woff2');
-  font-weight: 400; font-style: italic; font-display: swap;
-}
-
 /* ---------- 2. Tokens ----------------------------------------------------
    The navy and the amber are the logo's own. Everything else is stock, ink
    and rules.
@@ -174,23 +126,24 @@
   --on-navy:     #e8ecf7;
   --on-navy-dim: #b6c1de;
 
-  /* Extreme scale contrast, which is where the personality lives when there
-     is only one typeface for language. --t1 is about six times body. */
-  --t1: clamp(2.6rem, 1rem + 6vw, 5.4rem);
-  --t2: clamp(1.6rem, 1.1rem + 1.9vw, 2.5rem);
-  --t3: 1.2rem;
+  /* SIX SIZES. Use one of these for anything new. --badge is the only
+     exception: two-letter codes inside small discs. */
+  --t1: clamp(2.4rem, 1rem + 3.6vw, 4rem);     /* headline */
+  --t2: clamp(2rem, 1.4rem + 2vw, 2.8rem);     /* section header */
+  --t3: 1.2rem;                                /* card title, lede */
+  --body: 1rem;
+  --small: .92rem;
+  --num: clamp(2.4rem, 1.2rem + 3.2vw, 4rem);  /* big numbers */
+  --badge: .72rem;
 
   --wide:   82rem;
   --read:   44rem;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
 
   --sans: 'Schibsted', 'Schibsted Grotesk', 'Helvetica Neue', Arial, system-ui, sans-serif;
-  --display: 'DM Sans', 'Helvetica Neue', Arial, system-ui, sans-serif;
-  /* Swapping the headline face is this one line. Georgia is the fallback
-     that matters — it is on every machine and it is a serif, so a page that
-     never gets the woff2 still reads as intended rather than snapping back
-     to a grotesque. */
-  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --display: var(--sans);
+  /* h1 and h2 only. Changing the headline face is this one line. */
+  --head: 'DM Sans', 'Helvetica Neue', Arial, system-ui, sans-serif;
 
   --r: 4px;
   --ease: cubic-bezier(.16, 1, .3, 1);
@@ -228,7 +181,7 @@ body {
   background: var(--stock);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 1rem;
+  font-size: var(--body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -242,18 +195,9 @@ body {
    it is a few seconds. This costs nothing when the font is loaded and it never
    triggers. */
 h1, h2, h3 { margin: 0; color: var(--ink); text-wrap: balance; overflow-wrap: break-word; }
-h1, h2, h3 { font-family: var(--display); }
+h1, main h2 { font-family: var(--head); }
 h1 { font-size: var(--t1); font-weight: 700; line-height: 1.04; letter-spacing: -0.015em; }
 h2 { font-size: var(--t2); font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; }
-/* h3 stays DM Sans at 600: 1.2rem is label territory, not headline, and
-   there are far more h3s on this page than h1s and h2s put together. */
-h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
-
-/* The headline serif was here and is gone again — h1 and h2 are back to
-   DM Sans at 700, which is what they were before October. The @font-face
-   and the --serif token are left in place, unused, so turning it back on
-   is re-adding this one block and nothing else. See the note by the
-   fonts. */
 h1 em, h2 em, h3 em { font-style: italic; font-weight: inherit; }
 
 p { margin: 0 0 1.1em; }
@@ -274,7 +218,7 @@ a:hover { color: var(--navy-deep); }
    amber bars either. Weight and colour do the work. */
 .kicker {
   display: block;
-  font-size: .95rem; font-weight: 600; line-height: 1.3;
+  font-size: var(--small); font-weight: 600; line-height: 1.3;
   color: var(--ink-2); margin: 0 0 1rem;
 }
 .host .kicker { color: var(--amber); }
@@ -284,7 +228,7 @@ a:hover { color: var(--navy-deep); }
    this page is a heading hidden off-screen. */
 .section-mark {
   display: block;
-  font-size: 1rem; font-weight: 600; line-height: 1.3;
+  font-size: var(--body); font-weight: 600; line-height: 1.3;
   color: var(--navy); margin: 0 0 1.2rem;
 }
 
@@ -310,7 +254,7 @@ a:hover { color: var(--navy-deep); }
   border-radius: 50%;
   background: var(--navy);
   color: var(--stock);
-  font-size: .76rem;
+  font-size: var(--badge);
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -434,20 +378,40 @@ a:hover { color: var(--navy-deep); }
 .brand { display: flex; align-items: center; gap: .9rem; text-decoration: none; }
 .brand__mark { width: auto; height: 3rem; flex: none; }
 .brand__tagline {
-  font-size: .96rem; font-weight: 500; color: var(--ink-2);
+  font-size: var(--small); font-weight: 500; color: var(--ink-2);
   padding-left: .15rem;
 }
 .topnav ul {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; list-style: none;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(1.1rem, 1.8vw, 1.75rem); list-style: none;
 }
 .topnav a {
   display: inline-flex; align-items: center; min-height: 44px;
-  font-size: 1rem; font-weight: 700; color: var(--ink); text-decoration: none;
+  font-size: var(--body); font-weight: 700; color: var(--ink); text-decoration: none;
   border-bottom: 2px solid transparent;
   transition: color .16s var(--ease), border-color .16s var(--ease);
 }
 .topnav a:hover, .topnav a:focus-visible {
   color: var(--navy); border-bottom-color: var(--amber);
+}
+
+/* The phone menu. The script adds .topnav--folds; without it the links are
+   always shown. */
+.menu {
+  display: none; min-height: 44px; padding: .4rem 1.1rem;
+  font: inherit; font-weight: 700; color: var(--navy);
+  background: var(--stock); border: 2px solid var(--navy); border-radius: var(--r);
+  cursor: pointer;
+}
+.menu[aria-expanded="true"] { background: var(--navy); color: var(--stock); }
+/* 1200px: below this the six links no longer fit beside the logo. */
+@media (max-width: 75rem) {
+  .menu { display: inline-block; }
+  .brand { flex: 1; min-width: 0; }
+  .topnav--folds { display: none; flex-basis: 100%; }
+  .topnav--folds.is-open { display: block; }
+  .topnav--folds ul { display: block; }
+  .topnav--folds li { border-top: 1px solid var(--rule); }
+  .topnav--folds a { display: flex; min-height: 48px; }
 }
 
 /* ---------- 8. Hero — photograph with the claim over it ------------------
@@ -506,65 +470,32 @@ a:hover { color: var(--navy-deep); }
    down a step and holds to about three lines on desktop. */
 .hero h1 {
   color: var(--stock);
-  font-size: clamp(2.4rem, 1rem + 3.6vw, 4rem);
-  /* 13ch, which is what this was before October. It had been widened to
-     17ch for Instrument Serif: a ch is the width of a "0", and that face is
-     condensed, so the same number set a good deal narrower and stranded
-     "your own" on its own line. DM Sans is wider per ch, so 17ch would now
-     run too long — the measure has to move back with the face. Four
-     balanced lines at 1280. */
   max-width: 13ch;
 }
 .hero h1 em { color: var(--amber); }
 
-/* ---------- 8b. Three doors — one strip under the photograph -------------
-   Three columns split by hairlines: a bold title, one line of who it is
-   for, and an arrow on the right. The whole cell is the link; on hover it
-   lightens and an amber underline runs along its bottom edge.
-   -------------------------------------------------------------------------- */
-.doors {
-  background: linear-gradient(180deg, var(--stock-2), #f1efe9);
-  border-bottom: 1px solid var(--rule);
+/* ---------- 8b. Hero buttons, and the counts under the photograph ------- */
+.hero__acts { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.6rem 0 0; }
+.action.action--ghost { background: rgba(6, 37, 99, .55); border-color: var(--stock); color: var(--stock); }
+.action.action--ghost:hover, .action.action--ghost:focus-visible {
+  background: var(--stock); border-color: var(--stock); color: var(--navy-deep);
 }
-/* The middle door has the longest words, so it gets the widest column —
-   with three equal thirds its title and line both wrapped at 1440px. */
-.doors ul {
-  list-style: none; display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+@media (max-width: 34rem) {
+  .hero__acts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .hero__acts .action { padding-inline: .4rem; }
+  .hero__acts .action:first-child { grid-column: 1 / -1; }
+  .hero__acts .action--ghost::after { display: none; }
 }
-.doors li + li { border-left: 1px solid var(--rule); }
-.doors a {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center; gap: .3rem 1rem; min-height: 48px;
-  padding: clamp(1.1rem, 2vw, 1.5rem) clamp(1rem, 1.8vw, 1.5rem) clamp(1.1rem, 2vw, 1.5rem) 0;
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-  transition: background-color .16s var(--ease), border-color .16s var(--ease);
-}
-.doors li + li a { padding-left: clamp(1rem, 1.8vw, 1.5rem); }
-.doors a:hover, .doors a:focus-visible { background: var(--stock); border-bottom-color: var(--amber); }
-.doors__what {
-  font-family: var(--display);
-  font-size: clamp(1.05rem, .95rem + .3vw, 1.2rem);
-  font-weight: 700; line-height: 1.25; color: var(--navy-deep);
-}
-.doors__who { grid-column: 1; font-size: .95rem; color: var(--ink-2); }
-.doors a::after {
-  content: ''; grid-column: 2; grid-row: 1 / span 2;
-  width: .6rem; height: .6rem; margin-right: .3rem;
-  border-right: 3px solid var(--navy); border-bottom: 3px solid var(--navy);
-  transform: rotate(-45deg);
-}
+.counts { background: var(--stock); border-bottom: 1px solid var(--rule); padding-block: clamp(1.4rem, 2.6vw, 2rem); }
 
 /* ---------- 8c. Intro — who we are -------------------------------------- */
 .intro {
-  padding-block: clamp(2rem, 4vw, 3rem);
   text-align: center;
 }
 .intro__inner { display: flex; flex-direction: column; align-items: center; }
 .intro__text {
   max-width: 44rem;
-  font-size: clamp(1rem, .95rem + .3vw, 1.12rem);
+  font-size: var(--body);
   line-height: 1.65;
   color: var(--ink);
   text-wrap: pretty;
@@ -576,19 +507,17 @@ a:hover { color: var(--navy-deep); }
    The problem told twice: a big heading and a short statement beside a
    photograph, then three sourced figures on navy cards underneath.
    -------------------------------------------------------------------------- */
-.why { padding-block: clamp(2.75rem, 5vw, 4.25rem); }
 .why__grid {
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center;
 }
-.why h2 { font-size: clamp(2.2rem, 1.3rem + 3vw, 3.6rem); margin-bottom: 1.1rem; }
 .why__statement {
-  font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem);
+  font-size: var(--t3);
   line-height: 1.6; color: var(--ink); text-wrap: pretty;
 }
 .why__turn {
   font-family: var(--display);
-  font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem);
+  font-size: var(--t3);
   font-weight: 600; line-height: 1.4; color: var(--navy-deep);
   margin-top: 1em; text-wrap: pretty;
 }
@@ -616,18 +545,18 @@ a:hover { color: var(--navy-deep); }
 }
 .why__n {
   margin: 0; font-family: var(--display);
-  font-size: clamp(2.2rem, 1.5rem + 2.2vw, 3.2rem);
+  font-size: var(--num);
   font-weight: 500; line-height: 1; letter-spacing: -0.02em; color: var(--navy);
 }
-.why__label { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
-.why__src { margin: auto 0 0; padding-top: .6rem; font-size: .88rem; font-weight: 500; }
+.why__label { margin: 0; font-size: var(--body); line-height: 1.5; color: var(--ink-2); }
+.why__src { margin: auto 0 0; padding-top: .6rem; font-size: var(--small); font-weight: 500; }
 .why__src a { color: var(--navy); text-decoration: underline; text-decoration-color: rgba(11, 62, 160, .3); }
 .why__src a:hover { text-decoration-color: currentColor; }
 
 /* ---------- 11. What we do ----------------------------------------------- */
-.does { border-top: 1px solid var(--rule); padding-block: clamp(2.5rem, 4.5vw, 3.75rem); }
+.does { border-top: 1px solid var(--rule); }
 .does__head { max-width: 42rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
-.does__lede { font-size: var(--t3); color: var(--ink-2); margin-top: 1.1rem; }
+.does__lede { font-size: var(--t3); color: var(--ink-2); }
 .does__list {
   list-style: none; display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -637,7 +566,7 @@ a:hover { color: var(--navy-deep); }
    make the three read as one set rather than three loose paragraphs. */
 .does__list > li { border-top: 1px solid var(--rule); padding-top: 1.15rem; }
 .does__list h3 { margin-bottom: .5rem; }
-.does__list p { font-size: 1rem; color: var(--ink-2); }
+.does__list p { font-size: var(--body); color: var(--ink-2); }
 
 /* ---------- 13. What we measure — the comprehension promise -------------
    This band is about SCORES, not counts. Counts live in "The work so far"
@@ -659,14 +588,14 @@ a:hover { color: var(--navy-deep); }
 .measure__inner { max-width: 54rem; }
 .measure__figure {
   font-family: var(--display);
-  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.4rem);
+  font-size: var(--t2);
   font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
   color: var(--ink); margin: 0; text-wrap: pretty;
 }
 /* The number itself, when there is one. */
 .measure__figure b { color: var(--navy-deep); font-weight: 800; }
 .measure__note {
-  font-size: 1.06rem;
+  font-size: var(--body);
   color: var(--navy-deep);
   max-width: 42rem;
   margin: 1.8rem 0 0;
@@ -675,10 +604,9 @@ a:hover { color: var(--navy-deep); }
 /* ---------- 14. The guides ----------------------------------------------- */
 .guides {
   background: var(--stock-2); border-top: 1px solid var(--rule);
-  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 .guides__head { max-width: 40rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
-.guides__lede { font-size: var(--t3); color: var(--ink-2); margin-top: 1rem; }
+.guides__lede { font-size: var(--t3); color: var(--ink-2); }
 .shelf {
   list-style: none; display: grid;
   /* min() is doing real work: a bare minmax(26rem, 1fr) track cannot shrink
@@ -710,7 +638,7 @@ a:hover { color: var(--navy-deep); }
    hit area past 44px without moving a single line of type. */
 .guide__text > h3 a { color: var(--ink); text-decoration: none; padding-block: .5rem; }
 .guide__text > h3 a:hover { color: var(--navy); text-decoration: underline; }
-.guide__blurb { font-size: 1rem; color: var(--ink-2); }
+.guide__blurb { font-size: var(--body); color: var(--ink-2); }
 
 @supports selector(:has(*)) {
   @media (min-width: 60rem) {
@@ -722,8 +650,8 @@ a:hover { color: var(--navy-deep); }
       padding: clamp(1.75rem, 3vw, 2.75rem);
     }
     .shelf:has(> li:nth-child(1):last-child) .guide__cover { max-width: none; }
-    .shelf:has(> li:nth-child(1):last-child) .guide__text > h3 { font-size: 1.9rem; }
-    .shelf:has(> li:nth-child(1):last-child) .guide__blurb { font-size: 1.06rem; }
+    .shelf:has(> li:nth-child(1):last-child) .guide__text > h3 { font-size: var(--t2); }
+    .shelf:has(> li:nth-child(1):last-child) .guide__blurb { font-size: var(--body); }
   }
 }
 
@@ -750,7 +678,7 @@ a:hover { color: var(--navy-deep); }
 .sift__input {
   width: 100%; min-height: 3.25rem;
   padding: .8rem 1rem .8rem 2.9rem;
-  font: inherit; font-size: 1.02rem; color: var(--ink);
+  font: inherit; font-size: var(--body); color: var(--ink);
   background: var(--stock);
   border: 2px solid var(--rule-firm); border-radius: var(--r);
   transition: border-color .16s var(--ease), box-shadow .16s var(--ease);
@@ -767,7 +695,7 @@ a:hover { color: var(--navy-deep); }
 .sift__clear {
   position: absolute; right: .5rem;
   min-height: 2.4rem; padding: .3rem .9rem;
-  font: inherit; font-size: .95rem; font-weight: 600;
+  font: inherit; font-size: var(--small); font-weight: 600;
   color: var(--navy); background: transparent;
   border: 0; border-radius: var(--r); cursor: pointer;
 }
@@ -778,13 +706,13 @@ a:hover { color: var(--navy-deep); }
   margin-top: 1.1rem;
 }
 .sift__set { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; }
-.sift__legend { font-size: .95rem; font-weight: 600; color: var(--ink-2); }
+.sift__legend { font-size: var(--small); font-weight: 600; color: var(--ink-2); }
 .sift__chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 .chip {
   display: inline-flex; align-items: center; gap: .45rem;
   min-height: 2.5rem; padding: .4rem 1rem;
-  font: inherit; font-size: .95rem; font-weight: 600; line-height: 1.2;
+  font: inherit; font-size: var(--small); font-weight: 600; line-height: 1.2;
   color: var(--ink); background: var(--stock);
   border: 2px solid var(--rule-firm); border-radius: 999px;
   cursor: pointer;
@@ -800,13 +728,13 @@ a:hover { color: var(--navy-deep); }
 .chip[aria-pressed="true"]:hover { background: var(--navy-deep); border-color: var(--navy-deep); color: var(--stock); }
 /* The count of matching guides, carried on the chip itself, so you can see
    that "Vietnamese" is empty before you press it. */
-.chip__n { font-size: .85rem; font-weight: 700; opacity: .72; font-variant-numeric: tabular-nums; }
+.chip__n { font-size: var(--small); font-weight: 700; opacity: .72; font-variant-numeric: tabular-nums; }
 /* A chip nothing matches stays on the page and stays pressable — hiding it
    would make the row jump every keystroke. */
 .chip[data-empty] { opacity: .45; }
 
 .sift__count {
-  margin-top: 1rem; font-size: .95rem; font-weight: 600; color: var(--ink-2);
+  margin-top: 1rem; font-size: var(--small); font-weight: 600; color: var(--ink-2);
 }
 .sift__empty {
   margin-top: 1.5rem; padding: clamp(1.5rem, 4vw, 2.5rem);
@@ -827,7 +755,7 @@ a:hover { color: var(--navy-deep); }
    -------------------------------------------------------------------------- */
 .guide__langs-label {
   margin: 1.4rem 0 .65rem;
-  font-size: .95rem; font-weight: 600; color: var(--ink-2);
+  font-size: var(--small); font-weight: 600; color: var(--ink-2);
 }
 .guide__langs { display: flex; flex-wrap: wrap; gap: .6rem; }
 .lang {
@@ -835,7 +763,7 @@ a:hover { color: var(--navy-deep); }
   min-height: 2.9rem; padding: .5rem 1.1rem .5rem .6rem;
   background: var(--amber-lt); color: var(--ink);
   border: 2px solid var(--amber); border-radius: 999px;
-  font-size: 1rem; font-weight: 700; text-decoration: none;
+  font-size: var(--body); font-weight: 700; text-decoration: none;
   transition: background-color .16s var(--ease), border-color .16s var(--ease),
               transform .1s var(--ease);
 }
@@ -846,7 +774,7 @@ a:hover { color: var(--navy-deep); }
   width: 1.9rem; height: 1.9rem;
   background: var(--navy-deep); color: var(--stock);
   border-radius: 50%;
-  font-family: var(--display); font-size: .75rem; font-weight: 700;
+  font-family: var(--display); font-size: var(--badge); font-weight: 700;
   letter-spacing: 0;
 }
 .lang__name { padding-right: .15rem; }
@@ -863,7 +791,7 @@ a:hover { color: var(--navy-deep); }
   margin-top: .9rem; padding: .3rem .75rem;
   background: rgba(11, 62, 160, .09); color: var(--navy-deep);
   border-radius: 999px;
-  font-size: .88rem; font-weight: 700;
+  font-size: var(--small); font-weight: 700;
 }
 
 /* ---------- 14e. Where to find our guides — the partners ------------------
@@ -871,10 +799,9 @@ a:hover { color: var(--navy-deep); }
    -------------------------------------------------------------------------- */
 .where {
   background: var(--stock); border-top: 1px solid var(--rule);
-  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 .where__head { max-width: 42rem; }
-.where__lede { font-size: var(--t3); color: var(--ink-2); margin-top: 1rem; }
+.where__lede { font-size: var(--t3); color: var(--ink-2); }
 
 /* The stats strip. Three figures on a hairline rule, in the page's own
    display face at the same weight as the "Our impact" numerals. */
@@ -884,18 +811,14 @@ a:hover { color: var(--navy-deep); }
      will be five the day something else is worth counting. */
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
   gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
-  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
-  padding-top: clamp(1.5rem, 3vw, 2rem);
-  border-top: 1px solid var(--rule);
 }
 .where__n {
   font-family: var(--display); font-weight: 700; line-height: .95;
-  font-size: clamp(2.4rem, 1.2rem + 3.2vw, 4rem);
+  font-size: var(--num);
   color: var(--navy); margin: 0;
-  font-variant-numeric: tabular-nums;
 }
 .where__label {
-  margin: .5rem 0 0; font-size: .98rem; color: var(--ink-2); text-wrap: balance;
+  margin: .5rem 0 0; font-size: var(--small); color: var(--ink-2); text-wrap: balance;
 }
 
 /* ---- the ribbon ----------------------------------------------------------
@@ -935,7 +858,7 @@ a:hover { color: var(--navy-deep); }
   padding: .2rem clamp(1.1rem, 2.5vw, 2.2rem);
   border: 0; background: none; cursor: pointer;
   font-family: var(--display); font-weight: 700;
-  font-size: clamp(1.3rem, .7rem + 1.6vw, 2.1rem);
+  font-size: var(--t3);
   line-height: 1.1; letter-spacing: -0.015em;
   color: var(--amber);
   transition: transform .18s var(--ease), opacity .18s var(--ease);
@@ -1023,7 +946,7 @@ a:hover { color: var(--navy-deep); }
   display: grid; place-items: center;
   width: 2.6rem; height: 2.6rem; margin-bottom: .9rem;
   border-radius: 50%; background: var(--navy); color: var(--stock);
-  font-family: var(--display); font-size: .85rem; font-weight: 700;
+  font-family: var(--display); font-size: var(--badge); font-weight: 700;
   letter-spacing: .01em;
 }
 
@@ -1056,15 +979,17 @@ img.pcard__logo, .pdetail__logo {
 .pdetail__logo { height: 2.6rem; max-width: 11rem; margin-bottom: 1.1rem; }
 .pcard__name {
   font-family: var(--display); font-weight: 700;
-  font-size: 1.05rem; line-height: 1.25; color: var(--ink);
+  font-size: var(--t3); line-height: 1.25; color: var(--ink);
   text-wrap: balance;
 }
-.pcard__city { margin-top: .35rem; font-size: .9rem; font-weight: 700; color: var(--navy); }
+.pcard__what { margin-top: .4rem; font-size: var(--small); line-height: 1.4; color: var(--ink-2); }
+.partners__more { margin-top: 1.25rem; color: var(--ink-2); }
+.pcard__city { margin-top: .35rem; font-size: var(--small); font-weight: 700; color: var(--navy); }
 /* margin-top:auto pins this to the bottom so the line sits level across a row
    of cards whose names run to different numbers of lines. */
 .pcard__more {
   margin-top: auto; padding-top: 1rem;
-  font-size: .92rem; font-weight: 700; color: var(--navy);
+  font-size: var(--small); font-weight: 700; color: var(--navy);
   transition: color .2s var(--ease);
 }
 
@@ -1087,17 +1012,17 @@ img.pcard__logo, .pdetail__logo {
    never ran keeps them visible. */
 .js .pdetails { display: none; }
 
-.pdetail__kind { margin: 0; font-size: .92rem; font-weight: 700; color: var(--navy); }
+.pdetail__kind { margin: 0; font-size: var(--small); font-weight: 700; color: var(--navy); }
 .pdetail__name {
   margin: .3rem 0 0;
-  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); line-height: 1.15;
+  font-size: var(--t2); line-height: 1.15;
   text-wrap: balance;
 }
-.pdetail__city { margin: .3rem 0 0; font-size: 1rem; color: var(--ink-2); }
+.pdetail__city { margin: .3rem 0 0; font-size: var(--body); color: var(--ink-2); }
 
 .pdetail__block { margin-top: clamp(1.4rem, 2.5vw, 1.9rem); }
 .pdetail__block > h4 {
-  margin: 0 0 .5rem; font-size: .92rem; font-weight: 700;
+  margin: 0 0 .5rem; font-size: var(--small); font-weight: 700;
   color: var(--ink-2); font-family: var(--sans);
 }
 .pdetail__block > p { margin: 0; color: var(--ink); text-wrap: pretty; }
@@ -1105,7 +1030,7 @@ img.pcard__logo, .pdetail__logo {
 .pdetail__addr { font-style: normal; line-height: 1.5; }
 /* The second line of an address that is a mailing address rather than a door
    someone can walk through. Said quietly, but said. */
-.pdetail__fine { display: inline-block; margin-top: .35rem; font-size: .92rem; color: var(--ink-2); }
+.pdetail__fine { display: inline-block; margin-top: .35rem; font-size: var(--small); color: var(--ink-2); }
 
 /* The close button. 44px of target, and it only exists once the script that
    can act on it is running. */
@@ -1133,16 +1058,15 @@ img.pcard__logo, .pdetail__logo {
 }
 .impact__n {
   margin: 0; font-family: var(--display); font-weight: 700;
-  font-size: clamp(2.6rem, 1.8rem + 3vw, 4rem); line-height: .9;
+  font-size: var(--num); line-height: .9;
   letter-spacing: -0.02em; color: var(--navy-deep);
-  font-variant-numeric: tabular-nums;
 }
-.impact__u { margin: .45rem 0 0; font-size: 1rem; color: var(--ink); }
-.impact__none { margin: 0; font-size: 1rem; color: var(--ink); text-wrap: pretty; }
+.impact__u { margin: .45rem 0 0; font-size: var(--body); color: var(--ink); }
+.impact__none { margin: 0; font-size: var(--body); color: var(--ink); text-wrap: pretty; }
 /* A workshop that happened at this partner. Navy on the amber field —
    dark ink only, never white. */
 .impact__shops {
-  margin: .6rem 0 0; font-size: 1rem; font-weight: 700; color: var(--navy-deep);
+  margin: .6rem 0 0; font-size: var(--body); font-weight: 700; color: var(--navy-deep);
 }
 .impact__langs {
   list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem;
@@ -1152,10 +1076,10 @@ img.pcard__logo, .pdetail__logo {
 .impact__langs > li { display: flex; align-items: baseline; gap: .4rem; }
 .impact__langs .key__code { background: var(--navy-deep); color: var(--amber); }
 .impact__ln {
-  font-family: var(--display); font-weight: 700; font-size: 1.25rem;
-  color: var(--navy-deep); font-variant-numeric: tabular-nums;
+  font-family: var(--display); font-weight: 700; font-size: var(--t3);
+  color: var(--navy-deep);
 }
-.impact__lw { font-size: .9rem; color: var(--ink); }
+.impact__lw { font-size: var(--small); color: var(--ink); }
 
 /* ---- the dialog ---------------------------------------------------------
    <dialog> + showModal(), so Escape, the backdrop, the focus trap and
@@ -1203,16 +1127,16 @@ img.pcard__logo, .pdetail__logo {
 }
 .drops > li { padding-block: 1.1rem; }
 .drops > li + li { border-top: 1px solid var(--rule); }
-.drop__when { margin: 0 0 .5rem; font-size: .88rem; font-weight: 700; color: var(--ink-2); }
+.drop__when { margin: 0 0 .5rem; font-size: var(--small); font-weight: 700; color: var(--ink-2); }
 .drop__when:empty { display: none; }
 .drop__fig { display: flex; align-items: baseline; gap: .5rem; }
 .tally__n {
   margin: 0;
   font-family: var(--display); font-weight: 700; line-height: 1;
-  font-size: 2.1rem; letter-spacing: -0.02em;
-  color: var(--ink); font-variant-numeric: tabular-nums;
+  font-size: var(--t2); letter-spacing: -0.02em;
+  color: var(--ink);
 }
-.drop__unit { margin: 0; font-size: .92rem; color: var(--ink-2); }
+.drop__unit { margin: 0; font-size: var(--small); color: var(--ink-2); }
 
 /* THE BAR IS DATA, NOT A DECORATIVE SLAB. Rule 3 bans amber slabs above
    headings; this is not one. Its length IS the split, and it is drawn by the
@@ -1242,21 +1166,21 @@ img.pcard__logo, .pdetail__logo {
   display: grid; place-items: center;
   width: 1.6rem; height: 1.6rem; border-radius: 50%; flex: none;
   background: var(--amber); color: var(--navy-deep);
-  font-family: var(--display); font-size: .65rem; font-weight: 700;
+  font-family: var(--display); font-size: var(--badge); font-weight: 700;
 }
 .key:nth-child(even) .key__code { background: #ffd08a; }
 .tally__part {
   margin: 0;
   font-family: var(--display); font-weight: 700; line-height: 1;
-  font-size: 1.15rem; color: var(--ink); font-variant-numeric: tabular-nums;
+  font-size: var(--t3); color: var(--ink);
 }
-.key__lang { font-size: .88rem; color: var(--ink-2); }
+.key__lang { font-size: var(--small); color: var(--ink-2); }
 
 /* A note on one distribution — what it was for, or that a workshop ran with
    it. The workshop line carries the amber disc because a workshop is the
    rarer thing and worth finding at a glance. */
 .drop__note, .drop__workshop {
-  margin: .75rem 0 0; font-size: .9rem; color: var(--ink-2); text-wrap: pretty;
+  margin: .75rem 0 0; font-size: var(--small); color: var(--ink-2); text-wrap: pretty;
 }
 .drop__workshop {
   display: inline-flex; align-items: center; gap: .45rem;
@@ -1267,7 +1191,7 @@ img.pcard__logo, .pdetail__logo {
   width: .55rem; height: .55rem; border-radius: 50%; background: var(--amber);
 }
 
-.volunteer__hours { margin-top: 1rem; font-size: .95rem; color: var(--ink-2); }
+.volunteer__hours { margin-top: 1rem; font-size: var(--small); color: var(--ink-2); }
 .volunteer__hours a { color: var(--navy); }
 
 /* Everything is open on paper. A dialog is a screen affordance and a printed
@@ -1308,7 +1232,6 @@ img.pcard__logo, .pdetail__logo {
 
 /* ---------- 14b. Testimonials -------------------------------------------- */
 .voices {
-  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
   background:
     radial-gradient(36rem 22rem at 0% 100%, rgba(244, 168, 56, .12), transparent 70%),
     linear-gradient(180deg, #eef3fc, #e8eefa);
@@ -1316,7 +1239,7 @@ img.pcard__logo, .pdetail__logo {
 }
 .voices__head {
   display: flex; align-items: end; justify-content: space-between;
-  gap: 1rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  gap: 1rem; margin-bottom: 1.75rem;
 }
 .voices__nav { display: flex; gap: .6rem; flex-shrink: 0; }
 .voices__btn {
@@ -1358,23 +1281,22 @@ img.pcard__logo, .pdetail__logo {
   font-size: var(--t3); color: var(--ink); margin: 0; text-wrap: pretty;
 }
 .quote__who {
-  margin: 0; font-size: 1rem;
+  margin: 0; font-size: var(--body);
   padding-top: 1rem; border-top: 1px solid var(--rule);
 }
 .quote__name { display: block; font-weight: 700; color: var(--navy-deep); }
 .quote__role { display: block; color: var(--ink-2); }
 
 /* ---------- 15. The workshops -------------------------------------------- */
-.workshops { padding-block: clamp(2.5rem, 4.5vw, 3.75rem); }
 .workshops__grid {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
 }
-.workshops__lede { font-size: var(--t3); color: var(--ink-2); margin-top: 1.15rem; }
+.workshops__lede { font-size: var(--t3); color: var(--ink-2); }
 
 /* ---------- 16. How we check it ------------------------------------------ */
-.review { border-top: 1px solid var(--rule); padding-block: clamp(2.5rem, 4.5vw, 3.5rem); }
-.checks { list-style: none; margin-top: 2.25rem; }
+.review { border-top: 1px solid var(--rule); }
+.checks { list-style: none; }
 .checks > li {
   display: grid;
   grid-template-columns: 1.85rem minmax(0, 1fr);
@@ -1384,13 +1306,12 @@ img.pcard__logo, .pdetail__logo {
 }
 .checks > li:first-child { border-top: 1px solid var(--rule); }
 .checks > li > h3 { grid-column: 2; grid-row: 1; }
-.checks > li > p  { grid-column: 2; grid-row: 2; margin: 0; font-size: 1rem; color: var(--ink-2); }
+.checks > li > p  { grid-column: 2; grid-row: 2; margin: 0; font-size: var(--body); color: var(--ink-2); }
 .checks .callout { grid-column: 1; grid-row: 1; margin-top: .12em; }
 
 /* ---------- 17. Host ----------------------------------------------------- */
 .host {
   background: var(--navy-deep); color: var(--on-navy);
-  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 .host__grid {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -1402,13 +1323,12 @@ img.pcard__logo, .pdetail__logo {
 /* ---------- 18. Volunteer ------------------------------------------------ */
 .volunteer {
   background: var(--stock-2); border-top: 1px solid var(--rule);
-  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 .volunteer__grid {
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
 }
-.volunteer__lede { font-size: var(--t3); color: var(--ink-2); margin-top: 1.15rem; }
+.volunteer__lede { font-size: var(--t3); color: var(--ink-2); }
 
 /* ---------- 19. Photography slots ----------------------------------------
    There are no photographs on this site yet, and there is no placeholder
@@ -1435,7 +1355,7 @@ img.pcard__logo, .pdetail__logo {
   box-shadow: 0 1px 2px rgba(20, 22, 28, .1), 0 18px 40px -20px rgba(20, 22, 28, .4);
 }
 .shot figcaption {
-  font-size: .92rem;
+  font-size: var(--small);
   color: var(--ink-2);
   margin-top: .8rem;
 }
@@ -1455,7 +1375,7 @@ img.pcard__logo, .pdetail__logo {
   gap: .3rem 1.5rem; padding: .85rem 0; border-bottom: 1px solid var(--rule);
 }
 .facts dt {
-  font-size: .95rem; font-weight: 600; color: var(--ink-2);
+  font-size: var(--small); font-weight: 600; color: var(--ink-2);
 }
 .facts dd { color: var(--ink); }
 .facts dd strong { font-weight: 800; }
@@ -1469,7 +1389,7 @@ img.pcard__logo, .pdetail__logo {
   display: inline-flex; align-items: center; gap: .65rem;
   min-height: 3rem; padding: .85rem 1.7rem;
   border: 3px solid var(--navy); border-radius: var(--r);
-  font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em;
+  font-size: var(--body); font-weight: 800; letter-spacing: -0.01em;
   text-align: center; text-decoration: none;
   transition: background-color .16s var(--ease), color .16s var(--ease),
               border-color .16s var(--ease), transform .1s var(--ease);
@@ -1490,7 +1410,7 @@ img.pcard__logo, .pdetail__logo {
   background: var(--amber-lt); border-color: var(--amber-lt); color: var(--ink);
 }
 .act { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin-top: 1.9rem; }
-.act__fine { font-size: .92rem; color: var(--ink-2); }
+.act__fine { font-size: var(--small); color: var(--ink-2); }
 .host .act__fine { color: var(--on-navy-dim); }
 
 /* ---------- 21. Footer --------------------------------------------------- */
@@ -1507,13 +1427,10 @@ img.pcard__logo, .pdetail__logo {
    footer, where it would disappear. */
 .foot__chip { display: inline-flex; background: var(--stock); padding: .85rem 1.15rem; border-radius: var(--r); }
 .foot__chip img { width: auto; height: 3.2rem; }
-.foot__tagline { font-size: .96rem; color: var(--stock); }
-/* An <h2> by outline, a label by eye — 1rem, which is a quarter the size of
-   every other h2 on the page. It carried an explicit font-family only to keep
-   the headline serif off it; with h1/h2 back on DM Sans that is the default
-   again, so the line is gone rather than left stating the obvious. */
+.foot__tagline { font-size: var(--small); color: var(--stock); }
+.foot__founders { font-size: var(--small); line-height: 1.5; max-width: 26rem; margin: 0; }
 .foot__contact h2 {
-  font-size: 1rem; font-weight: 600; color: var(--amber); margin: 0 0 .8rem;
+  font-size: var(--body); font-weight: 600; color: var(--amber); margin: 0 0 .8rem;
 }
 .foot__contact ul { list-style: none; display: grid; gap: .25rem; }
 /* The same safety net as the headings, for the same reason: the email address
@@ -1544,7 +1461,7 @@ img.pcard__logo, .pdetail__logo {
 .foot__note {
   margin-top: 2.6rem; padding-top: 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, .22);
-  color: var(--stock); font-size: .95rem; max-width: 46rem;
+  color: var(--stock); font-size: var(--small); max-width: 46rem;
 }
 
 /* ---------- 21b. Section grounds ----------------------------------------
@@ -1662,22 +1579,16 @@ img.pcard__logo, .pdetail__logo {
   .workshops__grid, .volunteer__grid, .host__grid,
   .why__grid, .why__facts { grid-template-columns: minmax(0, 1fr); }
   .does__list { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-
-  .doors ul { grid-template-columns: minmax(0, 1fr); }
-  .doors li + li { border-left: 0; border-top: 1px solid var(--rule); }
-  .doors a, .doors li + li a { padding: 1rem 0; }
 }
 
 @media (max-width: 40rem) {
   /* Inside an open partner card a phone has about 280px to work with, so the
      distribution figures come down a step and the language chips wrap onto
      their own line rather than squeezing the count. */
-  .tally__n { font-size: 1.85rem; }
-  .tally__part { font-size: 1.05rem; }
   .drop__key { gap: .45rem 1rem; }
 
   .brand__mark { height: 2.6rem; }
-  .brand__tagline { font-size: .9rem; padding-left: .75rem; }
+  .brand__tagline { font-size: var(--small); padding-left: .75rem; }
   .topnav ul { gap: 0 1.2rem; }
 
   .facts > div, .facts--wide > div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
@@ -1755,18 +1666,17 @@ img.pcard__logo, .pdetail__logo {
 .chead__inner > * { max-width: var(--read); }
 .chead h1 { margin-top: .6rem; font-size: var(--t1); }
 .chead__lede { font-size: var(--t3); color: var(--ink-2); margin-top: 1.25rem; }
-.chead__fine { margin-top: 1.1rem; font-size: .95rem; color: var(--ink-2); }
+.chead__fine { margin-top: 1.1rem; font-size: var(--small); color: var(--ink-2); }
 .host .chead__fine { color: var(--on-navy-dim); }
 .host .chead__fine a { color: var(--amber); }
 
 /* What a chapter does. Same two-column split as .workshops__grid, so the
    rhythm down this page matches the rhythm down the front one. */
-.cwhat { padding-block: clamp(2.5rem, 4.5vw, 3.75rem); }
 .cwhat__grid {
   display: grid; gap: clamp(1.75rem, 4vw, 3.25rem);
   grid-template-columns: minmax(0, 1fr);
 }
-.cwhat__lede { font-size: var(--t3); color: var(--ink-2); margin-top: 1.15rem; }
+.cwhat__lede { font-size: var(--t3); color: var(--ink-2); }
 @media (min-width: 60rem) {
   .cwhat__grid { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); align-items: start; }
 }
@@ -1775,9 +1685,8 @@ img.pcard__logo, .pdetail__logo {
    room the actions and the kit list need inside one. */
 .csteps {
   border-top: 1px solid var(--rule);
-  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
 }
-.csteps__list > li > p { font-size: 1rem; }
+.csteps__list > li > p { font-size: var(--body); }
 
 /* A step here is taller than a row in "How we check it": it carries a
    paragraph, sometimes a list, and an action. That section pins its one
@@ -1788,7 +1697,7 @@ img.pcard__logo, .pdetail__logo {
 .csteps__list > li > p,
 .csteps__list > li > .ckit,
 .csteps__list > li > .csteps__act { grid-column: 2; grid-row: auto; }
-.csteps__act { margin-top: 1.25rem; display: grid; gap: .65rem; justify-items: start; }
+.csteps__list > li > .csteps__act { margin-top: .75rem; display: grid; gap: .65rem; justify-items: start; }
 
 /* What is in the kit. A list of contents, not a list of claims — so it is set
    quietly, with the disc's own dot as the marker. */
@@ -1796,7 +1705,7 @@ img.pcard__logo, .pdetail__logo {
   list-style: none;
   margin: 1.1rem 0 0;
   display: grid; gap: .45rem;
-  font-size: 1rem; color: var(--ink-2);
+  font-size: var(--body); color: var(--ink-2);
 }
 .ckit li { display: grid; grid-template-columns: .85rem minmax(0, 1fr); gap: .7rem; }
 .ckit li::before {
@@ -1821,7 +1730,7 @@ img.pcard__logo, .pdetail__logo {
   border: 1px dashed var(--rule);
   border-radius: var(--r);
   background: var(--stock);
-  font-size: .95rem; color: var(--ink-2);
+  font-size: var(--small); color: var(--ink-2);
 }
 .pending::before {
   content: ""; flex: none;
@@ -1830,11 +1739,10 @@ img.pcard__logo, .pdetail__logo {
 }
 
 
-/* ---------- 24. In the news, what's coming up, who we are ----------------
-   Three small sections that arrived together and share one idea: each is a
+/* ---------- 24. In the news, what's coming up ---------------------------
+   Two small sections that arrived together and share one idea: each is a
    short list of dated, checkable facts, so none of them gets a frame of its
-   own. They lean on what is already here — .read for the measure, .facts for
-   the team, .pending for a link that does not exist yet — and add only the
+   own. They lean on what is already here — .read for the measure, .pending for a link that does not exist yet — and add only the
    few rules those primitives cannot cover.
 
    No new colour, no new face, and no decorative bar (rule 3). The only
@@ -1847,7 +1755,7 @@ img.pcard__logo, .pdetail__logo {
    when the headline wraps to four lines on a phone — and this one does. */
 .press__item {
   display: grid; gap: .7rem;
-  margin-top: 1.6rem; padding: 1.5rem clamp(1.1rem, 3vw, 1.8rem);
+  padding: 1.5rem clamp(1.1rem, 3vw, 1.8rem);
   border: 1px solid var(--rule); border-radius: var(--r);
   background: var(--stock);
   color: inherit; text-decoration: none;
@@ -1858,7 +1766,7 @@ img.pcard__logo, .pdetail__logo {
 
 .press__meta {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .8rem;
-  font-size: .9rem; color: var(--ink-2);
+  font-size: var(--small); color: var(--ink-2);
 }
 /* The outlet carries the weight, not the date: you recognise the masthead
    first and check when it ran second. */
@@ -1871,27 +1779,34 @@ img.pcard__logo, .pdetail__logo {
    an h2, since the section's own heading outranks it. */
 .press__head {
   font-family: var(--display);
-  font-size: clamp(1.15rem, .95rem + .8vw, 1.5rem);
+  font-size: var(--t3);
   font-weight: 700; line-height: 1.22; letter-spacing: -.01em;
   text-wrap: balance;
 }
-.press__more { font-size: .95rem; font-weight: 600; color: var(--navy); }
+.press__more { font-size: var(--small); font-weight: 600; color: var(--navy); }
 .press__item:hover .press__more { text-decoration: underline; }
 
 /* An event is a date first and a description second, so the date sits above
    the heading rather than buried in the paragraph. */
-.events__list { margin-top: 1.6rem; display: grid; gap: 2.2rem; list-style: none; }
+.events__list { display: grid; gap: 2.2rem; list-style: none; }
 .events__list > li { border-top: 1px solid var(--rule); padding-top: 1.3rem; }
 
 .events__when {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .9rem;
-  font-size: .95rem; font-weight: 700; color: var(--ink);
+  font-size: var(--small); font-weight: 700; color: var(--ink);
 }
 .events__time { font-weight: 400; color: var(--ink-2); }
 .events__list h3 { margin-top: .5rem; }
 .events__list p + p, .events__list h3 + p { margin-top: .6rem; }
 .events__act { margin-top: 1.1rem; }
 
-/* The team block borrows .volunteer__grid wholesale, so all it needs is the
-   same top margin the volunteer column gets on its lede. */
-.team__say > .volunteer__lede { margin-top: 1.15rem; }
+/* ---------- 25. Section spacing ------------------------------------------
+   One padding for every section and one gap under every header. Do not set
+   either on a section of its own. */
+.intro, .why, .does, .guides, .where, .voices, .press, .workshops,
+.events, .review, .host, .volunteer, .cwhat, .csteps {
+  padding-block: clamp(3.5rem, 5vw, 5rem);
+}
+main h2 { margin-bottom: 1.75rem; }
+.voices__head h2 { margin-bottom: 0; }
+.events { border-top: 1px solid var(--rule); }

@@ -20,16 +20,6 @@
        so it always matches the page.
        If the site ever moves, the four URLs below change with it.
        ============================================================ -->
-  <!-- medliterate.org is the address people are given; the github.io URL is
-       where GitHub Pages happens to serve it from. These four told search
-       engines and every link preview the opposite, so pasting the .org into
-       a DM or an email showed a card headed amarechiokorafor.github.io.
-
-       NO CNAME FILE HERE ON PURPOSE. The domain is pointed at this site from
-       outside the repository (it answers from Cloudflare), and adding a
-       CNAME makes GitHub Pages claim the domain too. If those two disagree
-       the live site goes down, so whoever owns that DNS should make that
-       change, not this file. -->
   <link rel="canonical" href="https://medliterate.org/">
   <meta name="theme-color" content="#f4a838">
   <meta property="og:type" content="website">
@@ -68,9 +58,7 @@
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
 
-  <!-- Tells search engines what this organisation is. Every field here is
-       something we can stand behind — no founding date, no address, no
-       claims we have not earned. -->
+  <!-- Tells search engines what this organisation is. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -95,49 +83,9 @@
   </script>
 </head>
 
-<!-- ==============================================================
-     THE IDEA, so that edits keep it intact.
-
-     MedLit's whole argument is that a document should be readable. So the
-     page is built out of MedLit's own materials: pharmacy amber at full
-     strength as a field, the numbered callout disc from the printed guide,
-     and every word set in Schibsted Grotesk, a newspaper face with open
-     apertures and a tall x-height.
-
-     The shape of the page: the claim, three doors, why we exist, what we do,
-     what we have done, what we measure, then the proof of each and the two
-     asks. It says what MedLit does and shows the guide that proves it. It
-     does not demonstrate the product on itself.
-
-     TWO THINGS WERE BUILT HERE AND REMOVED, TWICE. Don't rebuild them:
-
-       - An interactive prescription label whose lines rewrote themselves
-         into plain English when you chose them.
-       - A "same sentence, twice" panel putting one line of pharmacy
-         shorthand beside its plain version.
-
-     Both worked. Both were cut because the guides already do that job, on
-     paper, reviewed by a licensed professional, and printable. A widget
-     that demonstrates the product sits in front of the product. If MedLit
-     ever wants an interactive guide as a real format, it gets its own page
-     and its own reviewed content — not a slot in the hero.
-
-     COUNTS AND SCORES LIVE IN SEPARATE SECTIONS, on purpose. "The work so
-     far" carries counts — 438 guides across four distributions, each with its
-     own language split. "What we measure" carries comprehension scores, which
-     do not exist yet. A count of guides is not a count of people helped, and
-     putting the two under one heading is how that line gets blurred.
-
-     STILL WAITING: two photograph slots, commented out, in .workshops__grid
-     and .host__grid. Uncomment one and the section relayouts on its own.
-
-     Rules worth keeping:
-       1. Two faces, no more. DM Sans for headings, Schibsted Grotesk for
-          everything else.
-       2. Amber carries dark ink only. White on amber is 1.7:1.
-       3. No decorative bars. Amber is a field, never a slab above a heading.
-       4. Nothing needs JavaScript to be read.
-     ============================================================== -->
+<!-- MedLit front page. Plain HTML and one stylesheet, no build step.
+     Two typefaces: DM Sans for h1 and h2, Schibsted Grotesk for the rest.
+     Amber carries dark ink only. Nothing needs JavaScript to be read. -->
 <body>
 
   <a class="skip" href="#main">Skip to main content</a>
@@ -158,22 +106,39 @@
         <span class="brand__tagline">health made understandable.</span>
       </a>
 
-      <nav class="topnav" aria-label="Sections">
+      <button class="menu" type="button" aria-expanded="false" aria-controls="topnav" hidden>Menu</button>
+
+      <nav class="topnav" id="topnav" aria-label="Sections">
         <ul>
           <li><a href="#what-we-do">What we do</a></li>
           <li><a href="#guides">Guides</a></li>
           <li><a href="#partners">Partners</a></li>
           <li><a href="#workshops">Workshops</a></li>
           <li><a href="#host">Host a workshop</a></li>
-          <!-- The only item in here that leaves the page. It is last on
-               purpose: it is the biggest ask on the site and the smallest
-               audience for it. -->
           <li><a href="chapter.html">Start a chapter</a></li>
         </ul>
       </nav>
 
     </div>
   </header>
+  <!-- Phone menu. Without this script the links are simply always shown. -->
+  <script>
+    (function () {
+      var btn = document.querySelector('.menu'), nav = document.getElementById('topnav');
+      if (!btn || !nav) return;
+      function set(open) {
+        nav.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open);
+      }
+      btn.hidden = false;
+      nav.classList.add('topnav--folds');
+      btn.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
+      nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); }
+      });
+    })();
+  </script>
 
   <main id="main">
 
@@ -193,42 +158,40 @@
              preventing. Binding "privilege" on as well made a 14-character
              unbreakable run wider than a 375px phone could hold. -->
         <h1>Understanding your own health shouldn&rsquo;t be&nbsp;a <em>privilege</em>.</h1>
+        <p class="hero__acts">
+          <a class="action action--amber" href="#guides">Get a guide</a>
+          <a class="action action--ghost" href="#become-a-partner">Become a partner</a>
+          <a class="action action--ghost" href="#volunteer">Volunteer</a>
+        </p>
       </div>
     </section>
 
-    <!-- ============================================================
-         THREE DOORS — one strip of three, straight under the photograph.
-         Three different people arrive on this page and each should reach
-         their own thing in about five seconds without reading anything else.
-         ============================================================ -->
-    <nav class="doors" aria-label="Start here">
-      <ul class="wide">
-        <li>
-          <a href="#guides">
-            <span class="doors__what">I need a guide</span>
-            <span class="doors__who">Free to read, print, and hand out</span>
-          </a>
-        </li>
-        <li>
-          <a href="#host">
-            <span class="doors__what">I want a workshop for my group</span>
-            <span class="doors__who">Senior communities, libraries, food pantries</span>
-          </a>
-        </li>
-        <li>
-          <a href="#volunteer">
-            <span class="doors__what">I want to volunteer</span>
-            <span class="doors__who">Print, deliver, write, or check translations</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+    <!-- COUNTS. The script at the end of the body recomputes these from the
+         partner cards and their dated distributions. -->
+    <section class="counts" aria-label="Our work so far">
+      <div class="wide">
+        <ul class="where__stats" role="list">
+          <li>
+            <p class="where__n" data-count="guides">2,098</p>
+            <p class="where__label">Free guides delivered</p>
+          </li>
+          <li>
+            <p class="where__n" data-count="partners">11</p>
+            <p class="where__label">Partner organizations</p>
+          </li>
+          <li>
+            <p class="where__n" data-count="languages">5</p>
+            <p class="where__label">Languages</p>
+          </li>
+          <li>
+            <p class="where__n" data-count="workshops">1</p>
+            <p class="where__label">Workshop held</p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-    <!-- ============================================================
-         WHO WE ARE — one short centred paragraph and one button, under the
-         doors. Kept small on purpose: the doors are the first thing to act
-         on, this is the first thing to read.
-         ============================================================ -->
+    <!-- WHO WE ARE, in one short paragraph. -->
     <section class="intro" aria-label="About MedLit">
       <div class="wide intro__inner">
         <p class="intro__text">
@@ -239,6 +202,10 @@
           <span class="intro__hl">free plain-language guides</span>, in
           <span class="intro__hl">English, Spanish, Vietnamese, Turkish,
           and Persian</span>.
+        </p>
+        <p class="intro__text">
+          We started in Greater Houston, and we have a chapter in
+          <a href="chapter.html">Phoenix, Arizona</a>.
         </p>
         <a class="action action--solid intro__action" href="#what-we-do">See what we do</a>
       </div>
@@ -345,9 +312,7 @@
 
 
     <!-- ============================================================
-         THE GUIDES — the artwork leads at size, because the guide is the
-         only real proof of work here and the best-designed thing the
-         organisation owns.
+         THE GUIDES — the artwork leads at size.
 
          ONE CARD PER GUIDE, NOT PER LANGUAGE. A translation is the same
          guide, so it is a badge on the card, not a second card. Clicking a
@@ -577,36 +542,8 @@
     </section>
 
 
-    <!-- ============================================================
-         WHERE TO FIND OUR GUIDES — the partners.
-
-         Most people arriving here want the nearest place, not a list of
-         logos. So the section is: what the network adds up to, the names
-         moving past at size, then one card per partner with the city, what
-         they actually are, and a link to their own site.
-
-         THE RIBBON is the only thing on this page that moves on its own. It
-         earns that because the names ARE the content — five organisations
-         that said yes. It is one list, printed twice: the second copy is
-         aria-hidden and exists only so the loop has somewhere to go. It
-         pauses on hover and on keyboard focus, and under
-         `prefers-reduced-motion` it does not move at all and becomes a
-         plain wrapped row. Do not add a second moving thing to this page.
-
-         LOGOS: names only, until a partner says yes in writing. A name is a
-         fact; a logo is a borrowed endorsement. There is a .partner__logo
-         slot ready in the CSS for when one does.
-
-         NO MAP YET. A pin per partner needs either a paid tile key or an
-         embedded iframe that ships third-party cookies onto a site that
-         currently has none and therefore needs no consent banner. Five
-         cards with a city on each do the same job today. If the list grows
-         past a dozen, revisit it.
-
-         TO ADD A PARTNER: copy one <li class="partner">, and add the same
-         name to the ribbon list. Both read top to bottom in the same order.
-         The partner count in the stats strip counts the cards itself.
-         ============================================================ -->
+    <!-- PARTNERS. To add one: copy a <li class="partner"> card, add a matching
+         .pdetail panel with the same id, and add the name to each ribbon list. -->
     <section class="where" id="partners" aria-labelledby="where-h">
       <div class="wide">
         <div class="where__head" data-reveal>
@@ -620,27 +557,6 @@
           </p>
         </div>
 
-        <!-- The counts are not typed in twice. .where__n carries a fallback
-             that is correct as written; the script re-reads the totals out
-             of the "Our impact" rows above so the two can never drift. -->
-        <ul class="where__stats" role="list" data-reveal>
-          <li>
-            <p class="where__n" data-count="partners">8</p>
-            <p class="where__label">Partner organizations</p>
-          </li>
-          <li>
-            <p class="where__n" data-count="guides">948</p>
-            <p class="where__label">Guides handed out through them</p>
-          </li>
-          <li>
-            <p class="where__n" data-count="languages">5</p>
-            <p class="where__label">Languages handed out so far</p>
-          </li>
-          <li>
-            <p class="where__n" data-count="workshops">1</p>
-            <p class="where__label">Workshops held</p>
-          </li>
-        </ul>
       </div>
 
       <!-- THE RIBBON. Full bleed on purpose: it sits outside .wide so the
@@ -886,16 +802,18 @@
           </svg>
         </button>
       </div>
-      </div>
 
       <div class="wide">
-        <ul class="partners" role="list" data-reveal>
+        <!-- data-more is the number of confirmed partners without a card yet.
+             Lower it (and edit the line under the grid) as cards are added. -->
+        <ul class="partners" role="list" data-more="2" data-reveal>
 
           <li class="partner">
             <a class="pcard" href="#p-cyfair" data-opens="p-cyfair">
               <img class="pcard__logo" src="assets/logos/cy-fair-helping-hands.png" alt=""
                    width="246" height="140" loading="lazy">
               <span class="pcard__name">Cy-Fair Helping Hands</span>
+              <span class="pcard__what">Food pantry and emergency assistance</span>
               <span class="pcard__city">Houston, TX</span>
               <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
             </a>
@@ -906,6 +824,7 @@
               <img class="pcard__logo" src="assets/logos/mesa-outreach.png" alt=""
                    width="160" height="140" loading="lazy">
               <span class="pcard__name">MESA Outreach</span>
+              <span class="pcard__what">Food pantry and community outreach</span>
               <span class="pcard__city">Houston, TX</span>
               <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
             </a>
@@ -916,6 +835,7 @@
               <img class="pcard__logo" src="assets/logos/abbas-house.png" alt=""
                    width="140" height="140" loading="lazy">
               <span class="pcard__name">Abba&rsquo;s House</span>
+              <span class="pcard__what">Refugee and newcomer services</span>
               <span class="pcard__city">Houston, TX</span>
               <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
             </a>
@@ -926,6 +846,7 @@
               <img class="pcard__logo" src="assets/logos/team-tomball.png" alt=""
                    width="102" height="140" loading="lazy">
               <span class="pcard__name">Tomball Emergency Assistance Ministries</span>
+              <span class="pcard__what">Food pantry and emergency assistance</span>
               <span class="pcard__city">Tomball, TX</span>
               <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
             </a>
@@ -936,6 +857,7 @@
               <img class="pcard__logo" src="assets/logos/fort-bend-seniors.png" alt=""
                    width="420" height="101" loading="lazy">
               <span class="pcard__name">Fort Bend Seniors Meals on Wheels</span>
+              <span class="pcard__what">Senior meals and senior centers</span>
               <span class="pcard__city">Rosenberg, TX</span>
               <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
             </a>
@@ -943,14 +865,9 @@
 
           <li class="partner">
             <a class="pcard" href="#p-seton" data-opens="p-seton">
-              <!-- NO LOGO: this parish's site sets its name as type in the
-                   header, with no logo file anywhere on it, so the monogram
-                   stands. If they send one, drop in
-                   <img class="pcard__logo" src="assets/logos/….png" alt=""
-                        width="" height="" loading="lazy">
-                   in place of this span and nothing else changes. -->
               <span class="pcard__logo" aria-hidden="true">SE</span>
               <span class="pcard__name">St. Elizabeth Ann Seton Catholic Church</span>
+              <span class="pcard__what">Parish and community events</span>
               <span class="pcard__city">Houston, TX</span>
               <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
             </a>
@@ -961,22 +878,17 @@
               <img class="pcard__logo" src="assets/logos/park-creek.png" alt=""
                    width="343" height="140" loading="lazy">
               <span class="pcard__name">Park Creek Active Living</span>
+              <span class="pcard__what">Independent living retirement community</span>
               <span class="pcard__city">Cypress, TX</span>
               <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
             </a>
           </li>
 
           <li class="partner">
-            <!-- NO LOGO: a Harris County Precinct 3 facility rather than an
-                 organisation with its own branding — the precinct's site
-                 lists it by name and address and carries no logo for it. If
-                 one turns up, drop in
-                 <img class="pcard__logo" src="assets/logos/….png" alt=""
-                      width="" height="" loading="lazy">
-                 in place of this span and nothing else changes. -->
             <a class="pcard" href="#p-trini" data-opens="p-trini">
               <span class="pcard__logo" aria-hidden="true">TMC</span>
               <span class="pcard__name">Trini Mendenhall Community Center</span>
+              <span class="pcard__what">County community center</span>
               <span class="pcard__city">Houston, TX</span>
               <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
             </a>
@@ -984,11 +896,9 @@
 
           <li class="partner">
             <a class="pcard" href="#p-stanthonys" data-opens="p-stanthonys">
-              <!-- Initials, same as Trini and St. Elizabeth Ann Seton: no
-                   public logo to use, and a redrawn one would be ours, not
-                   theirs. -->
               <span class="pcard__logo" aria-hidden="true">SAB</span>
               <span class="pcard__name">St. Anthony&rsquo;s Bread Food Pantry</span>
+              <span class="pcard__what">Food pantry</span>
               <span class="pcard__city">The Woodlands, TX</span>
               <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
             </a>
@@ -998,6 +908,7 @@
                .pdetail panel below sharing the same id, and the name in both
                ribbon lists above. -->
         </ul>
+        <p class="partners__more">Two more partners will be added to this list soon.</p>
 
         <!-- THE PANELS. They are ordinary blocks on the page, and the script
              lifts the one you asked for into a <dialog> and puts it back when
@@ -1026,19 +937,19 @@
                the dated distributions below, so it cannot claim something
                those rows do not. -->
           <div class="impact">
-            <p class="impact__n" data-sum="total">380</p>
+            <p class="impact__n" data-sum="total">530</p>
             <p class="impact__u">guides handed out, over
-               <span data-sum="drops">2</span>
+               <span data-sum="drops">3</span>
                distributions</p>
             <ul class="impact__langs" role="list">
               <li>
                 <span class="key__code">EN</span>
-                <span class="impact__ln">210</span>
+                <span class="impact__ln">285</span>
                 <span class="impact__lw">English</span>
               </li>
               <li>
                 <span class="key__code">ES</span>
-                <span class="impact__ln">170</span>
+                <span class="impact__ln">245</span>
                 <span class="impact__lw">Spanish</span>
               </li>
             </ul>
@@ -1053,15 +964,6 @@
             <h4>Who they serve</h4>
             <p>Anyone in the area with a need for food.</p>
           </div>
-          <!-- ADDRESS GOES HERE for Cy-Fair Helping Hands, once it is known. Nothing is
-               published rather than something wrong: an address is the one
-               field where being wrong puts a person outside the wrong
-               building. Write it as:
-          <div class="pdetail__block">
-            <h4>Where they are</h4>
-            <p class="pdetail__addr">000 Example St.<br>City, TX 00000</p>
-          </div>
-               -->
 
           <div class="pdetail__block">
             <h4>Find them</h4>
@@ -1107,6 +1009,26 @@
                     <span class="key">
                       <span class="key__code">ES</span>
                       <p class="tally__part">100</p>
+                      <span class="key__lang">Spanish</span>
+                    </span>
+                  </div>
+                </li>
+                <li>
+                  <p class="drop__when"><time datetime="2026-12-19">December 19, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">150</p>
+                    <p class="drop__unit">lab report guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">75</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">ES</span>
+                      <p class="tally__part">75</p>
                       <span class="key__lang">Spanish</span>
                     </span>
                   </div>
@@ -1271,15 +1193,6 @@
             <h4>Who they serve</h4>
             <p>Refugee and immigrant families, in several languages.</p>
           </div>
-          <!-- ADDRESS GOES HERE for Abba&rsquo;s House, once it is known. Nothing is
-               published rather than something wrong: an address is the one
-               field where being wrong puts a person outside the wrong
-               building. Write it as:
-          <div class="pdetail__block">
-            <h4>Where they are</h4>
-            <p class="pdetail__addr">000 Example St.<br>City, TX 00000</p>
-          </div>
-               -->
 
           <div class="pdetail__block">
             <h4>Find them</h4>
@@ -1530,15 +1443,6 @@
             <h4>Who they serve</h4>
             <p>Parishioners and neighbors at parish events, in several languages.</p>
           </div>
-          <!-- ADDRESS GOES HERE for St. Elizabeth Ann Seton Catholic Church, once it is known. Nothing is
-               published rather than something wrong: an address is the one
-               field where being wrong puts a person outside the wrong
-               building. Write it as:
-          <div class="pdetail__block">
-            <h4>Where they are</h4>
-            <p class="pdetail__addr">000 Example St.<br>City, TX 00000</p>
-          </div>
-               -->
 
           <div class="pdetail__block">
             <h4>Find them</h4>
@@ -1612,14 +1516,6 @@
             </ul>
           </div>
 
-          <!-- Every sentence here comes from Park Creek's own site. It had
-               been carrying Fort Bend Seniors' "About" text, which described
-               a meals programme two counties away. If this needs updating,
-               parkcreekactiveliving.com is the only source to take it from —
-               not a listings directory, which is where the wrong kind of
-               detail gets in. Deliberately NOT claimed, because the operator
-               does not state it: a minimum age, a 55+ rule, income limits,
-               the number of units, or any assisted-living licence. -->
           <div class="pdetail__block">
             <h4>About</h4>
             <p>A maintenance-free retirement community on Huffmeister Road, with
@@ -1637,9 +1533,6 @@
                an injury or a hospital visit.</p>
           </div>
 
-          <!-- Taken from the operator's own site, same standard as Trini
-               Mendenhall below: an address is the one field where being
-               wrong puts a person outside the wrong building. -->
           <div class="pdetail__block">
             <h4>Where they are</h4>
             <p class="pdetail__addr">16718 Huffmeister Road<br>Cypress, TX 77429</p>
@@ -1724,8 +1617,6 @@
             <p>Neighbors across west Houston.</p>
           </div>
 
-          <!-- The only address on this page taken from the operator's own
-               site rather than a third-party directory. -->
           <div class="pdetail__block">
             <h4>Where they are</h4>
             <p class="pdetail__addr">1414 Wirt Road<br>Houston, TX 77055</p>
@@ -1768,54 +1659,6 @@
           </div>
         </div>
 
-        </div>
-
-          <div class="pdetail__block">
-            <h4>About</h4>
-            <p>Home-delivered meals and congregate senior centers across Fort Bend and Waller Counties.</p>
-          </div>
-
-          <div class="pdetail__block">
-            <h4>Who they serve</h4>
-            <p>Adults 60 and over, regardless of income.</p>
-          </div>
-          <div class="pdetail__block">
-            <h4>Where they are</h4>
-            <p class="pdetail__addr">1330 Band Road<br>Rosenberg, TX 77471</p>
-          </div>
-
-          <div class="pdetail__block">
-            <h4>Find them</h4>
-            <p class="pdetail__link"><a href="https://www.fortbendseniors.org/">fortbendseniors.org</a></p>
-          </div>
-        </div>
-
-        <!-- ============================================================
-             ST. ANTHONY'S BREAD FOOD PANTRY — the thinnest card on this
-             page, and knowingly so. Three things here are not yet known and
-             are NOT to be filled in from a directory or a guess:
-
-               - WHAT THEY ARE beyond a food pantry in The Woodlands. Every
-                 other card's "About" comes from the operator's own site.
-               - WHO THEY SERVE and WHERE THEY ARE. An address is the one
-                 field where being wrong puts a person outside the wrong
-                 building, so there is none rather than an approximate one.
-               - THE LANGUAGE SPLIT of the 1,000. Every other distribution
-                 on this page breaks down by language; this one cannot yet,
-                 so it carries a total alone. check_numbers skips a row with
-                 no parts, which is why this passes — not because the split
-                 does not matter.
-
-             THE DATE BELOW IS AN ASSUMPTION: "just mailed", taken as the day
-             it was reported, 4 December 2026. If the box went out on another
-             day, change it — it is the only invented fact on this page.
-
-             AND THE WORD IS "mailed", NOT "handed out". A thousand guides in
-             a box in The Woodlands have not reached anybody yet. The strip
-             above counts them because that was the call made; this row says
-             what actually happened, so the two cannot quietly become the
-             same claim.
-             ============================================================ -->
         <div class="pdetail" id="p-stanthonys" aria-labelledby="h-stanthonys">
           <button class="pdetail__x" type="button" hidden>
             <span class="hidden">Close</span>
@@ -1831,24 +1674,39 @@
 
           <div class="impact">
             <p class="impact__n" data-sum="total">1,000</p>
-            <p class="impact__u">guides mailed, in
+            <p class="impact__u">guides delivered, in
                <span data-sum="drops">1</span>
                shipment</p>
           </div>
 
           <div class="pdetail__block">
             <h4>About</h4>
-            <p>A food pantry in The Woodlands.</p>
+            <p>The food pantry of St. Anthony of Padua Catholic Church, serving thousands of families every month.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Families living in Montgomery County. Their site lists the ZIP codes they cover.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Where they are</h4>
+            <p class="pdetail__addr">7985 Bay Branch Dr.<br>Spring, TX 77382</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://www.ap.church/need-help/food-pantry">ap.church/need-help/food-pantry</a></p>
           </div>
 
           <div class="pdetail__block">
             <h4>What we have sent</h4>
             <ul class="drops" role="list">
                 <li>
-                  <p class="drop__when"><time datetime="2026-12-04">December 4, 2026</time></p>
+                  <p class="drop__when">Mailed <time datetime="2026-12-01">December 1</time>, delivered <time datetime="2026-12-03">December 3, 2026</time></p>
                   <div class="drop__fig">
                     <p class="tally__n">1,000</p>
-                    <p class="drop__unit">guides mailed</p>
+                    <p class="drop__unit">guides delivered</p>
                   </div>
                   <div class="drop__bar" aria-hidden="true" hidden></div>
                 </li>
@@ -1858,7 +1716,7 @@
 
         </div>
 
-        <div class="where__ask" data-reveal>
+        <div class="where__ask" id="become-a-partner" data-reveal>
           <p class="where__ask-text">
             If you run a pantry, a clinic waiting room, a library or a senior
             center, we will send you guides to put on your front desk. Free,
@@ -1903,11 +1761,7 @@
 
           <li class="quote">
             <blockquote>
-              <!-- HER WORDS, NOT OURS. She said "MedLiterate"; the site is
-                   called MedLit. A quote is the one thing on this page that
-                   cannot be tidied to match the branding — if the name ever
-                   has to be shortened here, it goes in brackets as
-                   "The [MedLit] students", never silently. -->
+            <!-- Quoted word for word. -->
               <p>&ldquo;The MedLiterate students are providing our clients with useful and valuable
                 health education and we look forward to their returning to Cy-Fair
                 Helping Hands.&rdquo;</p>
@@ -1935,8 +1789,6 @@
 
           <li class="quote">
             <blockquote>
-              <!-- "pamphlets" and "first aid station" are her words. Do not
-                   swap in "guides" to match the rest of the page. -->
               <p>&ldquo;We distributed several of your pamphlets at our fall festival&rsquo;s
                 first aid station, and they were a fantastic resource for our community.
                 When we reached out requesting materials in English, Spanish, and
@@ -1957,24 +1809,7 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         IN THE NEWS
-         One article, so this is a single card on a narrow measure, not a
-         three-up grid with two holes in it. When a second piece lands,
-         turn the <a> into an <li> inside a <ul class="press__list"> and
-         the card styles carry over unchanged.
-
-         THE HEADLINE IS THEIRS, WORD FOR WORD. It is long and it names
-         one person; both are the outlet's editorial choice, not ours to
-         tidy. A headline is a quote. If it has to be shortened one day,
-         it gets an ellipsis, never a silent rewrite.
-
-         Note for whoever updates the numbers next: this article says 948
-         guides and eight partners, which was true the day it ran and is
-         not true now. That is fine — it is dated, and a dated article is
-         allowed to be a snapshot. Do NOT "correct" the headline or the
-         blurb to match the counts above.
-         ============================================================ -->
+    <!-- IN THE NEWS. Headlines are quoted word for word. -->
     <section class="press" id="press" aria-labelledby="press-h">
       <div class="read" data-reveal>
         <h2 id="press-h">In the news.</h2>
@@ -1999,7 +1834,7 @@
       <div class="wide workshops__grid" data-reveal>
 
         <div class="workshops__say">
-          <h2 id="workshops-h">So we teach people to read them.</h2>
+          <h2 id="workshops-h">Free workshops.</h2>
           <p class="workshops__lede">
             30 to 45-minute interactive sessions at senior communities, libraries,
             and food pantries, covering how to read prescription labels and lab
@@ -2044,23 +1879,7 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         WHAT'S COMING UP — dated things people can turn up to.
-
-         THIS SECTION GOES STALE BY ITSELF. Nothing here hides a past
-         event, because a date in the past is still a true thing that
-         happened; move it out when it stops being useful, do not let it
-         sit at the top pretending to be next. If the list ever empties,
-         comment the whole section out rather than leaving a heading over
-         nothing.
-
-         The speaker's name, title and organisation are as MedLit gave
-         them. They have NOT been checked against UNT Health's own
-         directory — their site moved to unthealth.edu and its people
-         search renders in JavaScript, so nothing could be read off it.
-         Confirm the spelling and her preferred title with her before
-         this goes anywhere public.
-         ============================================================ -->
+    <!-- WHAT'S COMING UP. Remove an event once it has passed. -->
     <section class="events" id="events" aria-labelledby="events-h">
       <div class="read" data-reveal>
         <h2 id="events-h">What&rsquo;s coming up.</h2>
@@ -2076,30 +1895,21 @@
               paperwork is so hard to read and what actually helps. Co-hosted with
               MedSearchr. Free, and open to anyone.
             </p>
-            <!-- PASTE THE REGISTRATION LINK HERE. Delete the <span> below and
-                 uncomment the <a>:
-            <a class="action action--solid" href="PASTE_PANEL_REGISTRATION_URL"
-               data-goatcounter-click="panel-register">
-              Register for the panel
-            </a>
-            -->
+            <!-- When the registration page exists, point this at it. -->
             <p class="events__act">
-              <span class="pending">Registration link &mdash; coming soon</span>
+              <a class="action action--solid"
+                 href="mailto:medliterateofficial@gmail.com?subject=January%2012%20panel"
+                 data-goatcounter-click="panel-email">Email us to join</a>
             </p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- ============================================================
-         HOW WE CHECK IT — deliberately quiet and narrow, right after the
-         widest section. Two claims we can stand behind, each carrying the
-         callout disc: the same mark the printed guide uses to point at
-         something and say what it means.
-         ============================================================ -->
+    <!-- HOW WE CHECK IT -->
     <section class="review" id="review" aria-labelledby="review-h">
       <div class="read" data-reveal>
-        <h2 id="review-h">We check the work, and we measure it.</h2>
+        <h2 id="review-h">We check the work.</h2>
         <ul class="checks" role="list">
           <li>
             <span class="callout" aria-hidden="true">01</span>
@@ -2112,23 +1922,14 @@
           </li>
           <li>
             <span class="callout" aria-hidden="true">02</span>
-            <h3>We plan to check understanding at every workshop</h3>
-            <p>
-              We have run one workshop so far, so this is a commitment rather than
-              a record. A before-and-after test at every session is where we are
-              going; saying we already do it everywhere would be claiming a
-              history of one session.
-            </p>
+            <h3>Before and after</h3>
+            <p>We plan to check understanding before and after every workshop.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- ============================================================
-         HOST A WORKSHOP — full bleed, reversed, and the second photograph
-         slot. The primary conversion for the first audience. Plain email,
-         no form.
-         ============================================================ -->
+    <!-- HOST A WORKSHOP -->
     <section class="host" id="host" aria-labelledby="host-h">
       <div class="wide host__grid" data-reveal>
         <h2 id="host-h">Bring a free workshop to your space.</h2>
@@ -2162,46 +1963,7 @@
     </section>
 
 
-    <!-- ============================================================
-         WHO WE ARE — the four co-founders.
-
-         ALL FOUR ARE LISTED AS CO-FOUNDERS, which is MedLit's own call.
-         The Katy News article calls Amarechi "founder" and the other
-         three "co-founders"; MedLit asked for all four to read the same
-         way here. That is a difference a careful reader can spot, so it
-         is written down rather than left to look like a mistake.
-
-         The roles come from that article. If someone's role changes,
-         change it here — do not add a second line about what they used
-         to do. Four people, four lines.
-         ============================================================ -->
-    <section class="team" id="team" aria-labelledby="team-h">
-      <div class="wide volunteer__grid" data-reveal>
-
-        <div class="team__say">
-          <h2 id="team-h">Who we are.</h2>
-          <p class="volunteer__lede">
-            Four students. MedLit started in May 2026, and the guides, the
-            translations and the deliveries are all work the four of us do
-            around school.
-          </p>
-        </div>
-
-        <dl class="facts facts--wide">
-          <div><dt>Amarechi Okorafor</dt><dd>Co-founder. Runs MedLit, and ran the first workshop.</dd></div>
-          <div><dt>Prachi Padhy</dt><dd>Co-founder. Designs the guides.</dd></div>
-          <div><dt>Jayden Lin</dt><dd>Co-founder. Coordinates volunteers.</dd></div>
-          <div><dt>Jefferson Le</dt><dd>Co-founder. Builds and runs this site.</dd></div>
-        </dl>
-
-      </div>
-    </section>
-
-    <!-- ============================================================
-         VOLUNTEER
-         Volunteer form. This same link appears twice: here and in the
-         three doors near the top. Change both together.
-         ============================================================ -->
+    <!-- VOLUNTEER -->
     <section class="volunteer" id="volunteer" aria-labelledby="volunteer-h">
       <div class="wide volunteer__grid" data-reveal>
 
@@ -2231,19 +1993,12 @@
             Want to run MedLit in your city?
             <a href="chapter.html" data-goatcounter-click="chapter-from-volunteer">Start a chapter</a>.
           </p>
-          <!-- AMBASSADORS. The form does not exist yet — Jayden is making
-               it. Until it does this is a dashed chip, not a live link, for
-               the same reason the chapter page uses one: a button that goes
-               nowhere costs more trust than a line saying "not yet".
-
-               PASTE THE FORM LINK HERE. Delete the <span> and uncomment:
-               <a href="PASTE_AMBASSADOR_FORM_URL"
-                  data-goatcounter-click="ambassadors">Sign up to be an Ambassador</a>.
-          -->
+          <!-- Ambassador sign-up: add the line when the form is ready.
           <p class="volunteer__hours">
             Want to be a MedLit Ambassador?
-            <span class="pending">Sign-up form &mdash; coming soon</span>
+            <a href="AMBASSADOR_FORM_URL" data-goatcounter-click="ambassadors">Sign up</a>.
           </p>
+          -->
         </div>
 
         <dl class="facts">
@@ -2277,6 +2032,7 @@
           <img src="assets/medlit-logo.png" alt="MedLit" width="398" height="420">
         </span>
         <p class="foot__tagline">health made understandable.</p>
+        <p class="foot__founders">Founded in May 2026 by four students: Amarechi Okorafor, Prachi Padhy, Jayden Lin, and Jefferson Le.</p>
       </div>
 
       <div class="foot__contact">
@@ -2725,6 +2481,7 @@
       // Whichever way it closed — Escape, the button, the backdrop, or the
       // browser — everything in the dialog goes back where it came from.
       modal.addEventListener('close', function () {
+        if (modal.open) return;   // reopened before this event arrived
         restore();
         if (opener && document.contains(opener)) opener.focus();
         opener = null;
@@ -2952,7 +2709,7 @@
       });
 
       // The three figures above the ribbon. None is typed in twice: the
-      // partner count is the number of cards, the guide total is the sum of
+      // partner count is the number of cards plus data-more, the guide total is the sum of
       // every distribution's headline, and the language count is the number
       // of distinct badge codes across them. The written values are correct
       // as they stand; this only keeps them from drifting the next time a
@@ -2965,7 +2722,9 @@
         if (el && value) el.textContent = value;
       }
 
-      set('partners', document.querySelectorAll('.partner').length);
+      var grid = document.querySelector('.partners');
+      var more = grid ? parseInt(grid.getAttribute('data-more'), 10) || 0 : 0;
+      set('partners', document.querySelectorAll('.partner').length + more);
 
       // Each panel's headline is summed from its own dated distributions, so
       // the loud number in the amber box can never claim something those rows
@@ -3015,31 +2774,8 @@
     })();
   </script>
 
-  <!-- Visit and download counts, through GoatCounter: free for
-       non-commercial use, no cookies, no personal data, so no consent
-       banner. That last part is the reason it is here rather than Google
-       Analytics — a cookie wall is the wrong thing to put in front of the
-       readers this site is for.
-
-       It counts page views on its own, and every link carrying
-       data-goatcounter-click is counted as a named event when someone
-       clicks it — that is how guide downloads show up, broken out by
-       language and by guide.
-
-       SET UP AND LIVE since 21 December 2026. The account is "medlit", so
-       the endpoint below must stay spelled exactly that way: change it and
-       counting stops silently, with nothing on the page to show for it.
-       The dashboard is at https://medlit.goatcounter.com (login required).
-
-       There is NO data before that date. The script sat on the page for
-       months before the account existed, loading and reporting into
-       nothing, so anything asking "how did we do last autumn" has no
-       answer and will not get one.
-
-       Adding a counted link: give it data-goatcounter-click="some-name".
-       Six such names are sitting in commented-out links on this page and
-       chapter.html, waiting for their forms; they start counting on their
-       own the day those links go live. -->
+  <!-- Visit and download counts through GoatCounter: no cookies, no personal
+       data. To count a link, add data-goatcounter-click="some-name". -->
   <script data-goatcounter="https://medlit.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 

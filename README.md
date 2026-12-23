@@ -68,9 +68,7 @@ composites a transparent home-screen icon onto **black**.
 
 ## The volunteer form
 
-Two links point at the same Google Form: the third of the three doors at the
-top of the page, and the button in the Volunteer chapter. If the form link ever
-changes, change both; the Volunteer one carries a comment saying so.
+The button in the Volunteer section links to a Google Form.
 
 Volunteer submissions are handled by `automation/MedLit.gs`: it copies each one
 to a Volunteers tab, emails you an alert, and sends the volunteer a
@@ -82,20 +80,9 @@ confirmation. That file has its own setup notes at the top.
 `index.html` — one stylesheet, one cache buster, so **bump `?v=` in BOTH files
 together** whenever the stylesheet changes. Its own rules are section 23.
 
-**Four form links are not live yet.** Each is a `.pending` chip, which is a
-`<span>` and not a link, so nobody is sent to a 404. Search `chapter.html` for
-`PASTE THE FORM LINK HERE` — there are four, in step order, each with the real
-`<a>` sitting commented out beside it:
-
-| # | What | Who fills it in |
-|---|---|---|
-| 1 | Chapter interest form | Someone starting a chapter, once |
-| 2 | Starter kit (a file, not a form) | Downloaded by the chapter lead |
-| 3 | Volunteer form chapters share | That chapter's own volunteers |
-| 4 | Monthly check-in form | The chapter lead, monthly |
-
-To put one live: delete the `<span class="pending">` and uncomment the `<a>`
-above it. Nothing else changes.
+The interest form, starter kit, shareable volunteer form and monthly check-in
+have no links yet, so the page shows none. Each spot has a short comment in
+`chapter.html` saying what goes there.
 
 Two notes worth keeping:
 
@@ -109,31 +96,10 @@ Two notes worth keeping:
 If the starter kit lands as a file in this repository rather than a Drive
 link, put it at `assets/chapter/medlit-chapter-starter-kit.pdf`.
 
-## The other two links that are not live yet
-
-Two more `.pending` chips sit on `index.html`, for the same reason: a button
-that goes nowhere costs more trust than a line admitting it does not exist.
-Both carry the real `<a>` commented out beside them, so putting one live is
-deleting the `<span>` and uncommenting the link.
-
-| Where | What | Search for |
-|---|---|---|
-| "What's coming up" (`#events`) | Registration for the January 12 panel | `PASTE THE REGISTRATION LINK HERE` |
-| Volunteer (`#volunteer`) | Ambassadors sign-up, Jayden's form | `PASTE THE FORM LINK HERE` |
-
 ## The events section
 
-`#events` does **not** hide anything by itself. A past date is still a true
-thing that happened, but it should not sit at the top looking like the next
-one — move an event out once it stops being useful. If the list empties,
-comment out the whole section rather than leaving a heading over nothing.
-
-The January 12 entry names a real person, **Dr. Teresa Wagner of UNT Health**.
-That name, title and organisation are as MedLit supplied them and have **not**
-been checked against the university's own directory: UNT Health Science Center
-has moved to `unthealth.edu`, and its people search renders in JavaScript, so
-nothing could be read off it. Confirm the spelling and her preferred title
-with her before relying on it.
+Remove an event once it has passed. If the list empties, comment out the whole
+section.
 
 ## In the news
 
@@ -144,18 +110,6 @@ inside a `<ul class="press__list">`; the card styles carry over.
 **The headline is reproduced word for word**, including its length and the
 fact that it names one person. That is the outlet's editorial choice, not
 ours to tidy. A headline is a quote, like the testimonials.
-
-The article is dated, and it says 948 guides and eight partners — true the day
-it ran, not true now. Leave it. A dated article is allowed to be a snapshot;
-do not "correct" it to match the counts at the top of the page.
-
-## Who we are
-
-`#team` lists **all four as co-founders**, which is MedLit's own call. The Katy
-News article calls Amarechi Okorafor "founder" and the other three
-"co-founders". A reader who follows the press link will see the difference, so
-it is written down in the markup rather than left looking like a mistake. The
-same four names are in the JSON-LD `founder` array — change both together.
 
 ## Installed skills
 
@@ -243,11 +197,6 @@ style:
   bottle in the logo.
 - **The numbered callout disc from the printed guide.** A navy circle with a
   white numeral, pointing at something and saying what it means.
-- **Every word of language set in Atkinson Hyperlegible Next** — the body copy
-  and the 124px headline alike. An organisation whose entire product is
-  legibility should not borrow an editorial serif to look serious. The
-  personality comes from scale, weight and colour.
-
 The register is deliberate. The two people this page has to convince are an
 activity director at a senior community and a library programming lead, both
 deciding whether to hand a room full of their people over to students. Loud and
@@ -255,11 +204,8 @@ legible reads as confident. It also happens to be the thing MedLit sells.
 
 Five rules hold it together:
 
-1. **Three typefaces, each with one job.** Schibsted Grotesk for every word of
-   body copy, DM Sans for every figure and micro-label, Instrument Serif for
-   `h1` and `h2` and nothing else. This rule used to read "one typeface,
-   Atkinson Hyperlegible Next, everywhere" and then "if a serif shows up here,
-   ask what it knows that Atkinson doesn't" — fair question, answered below.
+1. **Two typefaces.** DM Sans for `h1` and `h2`, Schibsted Grotesk for
+   everything else.
 2. **Amber carries dark ink only.** White on amber is 1.7:1, and `--ink-2` on
    amber is 4.1:1. On amber the secondary voice is `--navy-deep`.
 3. **The callout disc** — a navy circle with a white numeral, lifted from the
@@ -298,7 +244,7 @@ pill bottle's cap.
 | | | |
 |---|---|---|
 | `#FFFFFF` | stock | the page and the cards |
-| `#F6F5F1` | recessed | the bands under doors, guides and volunteer |
+| `#F6F5F1` | recessed | the bands under guides and volunteer |
 | `#14161C` | ink | body copy and headlines |
 | `#4A4F5C` | soft ink | captions and secondary copy. Never on amber |
 | `#0B3EA0` | brand navy | links, rules, primary actions, callout numerals |
@@ -313,61 +259,26 @@ Everything used on the page was measured in a rendered browser. The floor is AA
 and most pairs clear AAA: ink on stock 18.1, ink on amber 9.1, navy-deep on
 amber 7.2, navy on stock 9.5, soft ink on stock 8.2, amber on navy-deep 7.2.
 
-**Type.** One family, self-hosted, latin subset, no CDN — about 65 KB, which
-matters because this may load on an old phone on library wifi.
-
-- **Schibsted Grotesk** for every word of body copy. A Scandinavian newspaper
-  grotesque: open apertures, tall x-height, a single-storey `g` and an `a` that
-  stays distinct at 18px. Variable on a 400–900 axis.
-
-- **DM Sans** for every figure and every micro-label — the counts, the
-  `.tally__n` and `.where__n` and `.impact__n`, and the two-letter language
-  badges at 0.65rem inside their coloured discs. **This is the one not to
-  touch.** It is 15 rules and most of them are small; a display face here
-  costs legibility exactly where this site cannot afford it.
-
-- **Instrument Serif** for `h1` and `h2`. One weight, 400, both cuts, 30 KB —
-  and the headings are set at 400 deliberately, because a single-weight face
-  asked for 700 gets a fake bold smeared out of its own outline. Every heading
-  it touches renders at 44px or more. `h3` stays DM Sans at 1.2rem: there are
-  far more of them and they work as labels.
-
-  The footer's `Contact` is an `h2` by outline and a label by eye, at 1rem, so
-  it is explicitly put back to DM Sans. If another small `h2` appears, do the
-  same.
-
-  *What does the serif know that a grotesque doesn't?* Nothing about
-  legibility — that is why it is kept away from the body copy, the figures and
-  the badges. What it carries is register: it says a document was made with
-  care, which is the thing MedLit is asking a library programming lead to
-  believe. It is spent only where the type is large enough that the claim
-  costs nothing to read.
-
-- **Atkinson Hyperlegible Next** is still in `assets/fonts/`, 60 KB of it, and
-  **referenced nowhere** — zero mentions in the CSS or the HTML. The Braille
-  Institute drew it for readers with low vision, pulling apart the character
-  pairs that blur together, and given who the workshops are for it is the
-  strongest argument available for a body face. It was the body face once and
-  something replaced it. Left in place on purpose, as an open question rather
-  than a dead one: either wire it back in for body copy or delete it, but do
-  not let it sit there unlabelled a third time.
-IBM Plex Mono used to sit beside it for the transcribed documents in the
-interactive label and the before/after panel. Both are gone, so it went too.
+**Type.** Two families, self-hosted, latin subset, no CDN. DM Sans sets the
+headline and section headers. Schibsted Grotesk sets everything else, through
+`--sans` and `--display`. To change the headline face, edit `--head`.
 
 Three typographic rules that are easy to undo by accident:
 
-**Emphasis is the family's own italic.** Atkinson Next has a real one, which is
+**Emphasis is the family's own italic.** Both families have a real one, which is
 another reason not to bring in a serif to get one.
 
-**Monospace is not a label style.** Where a small label is needed it is Atkinson,
+**Monospace is not a label style.** Where a small label is needed it is Schibsted,
 letter-spaced, uppercase, at `.78`–`.8rem` — see `.kicker`, `.facts dt`, `.k`.
 Monospace on this page means "this is transcribed from a real document", nothing
 else.
 
-**The scale is three steps, not a ramp.** `--t1` / `--t2` / `--t3`, and `--t1` is
-about six times body. Nothing sits between them, and something on the page is
-genuinely large. Add a fourth only if you truly need it, and put it in the token
-block rather than inline.
+**The scale is six sizes**, all tokens in section 2 of `styles.css`: `--t1`
+headline, `--t2` section header, `--t3` card title, `--body`, `--small` and
+`--num` for big numbers. Use one of them for anything new.
+
+**Section spacing is one rule**, section 25. Do not set padding or a header
+margin on a section of its own.
 
 **The callout disc** is the printed guide's own mark: a navy circle with a white
 numeral, pointing at something and saying what it means. It used to appear in
@@ -490,9 +401,8 @@ four times and the total set the same size as its own parts — so nothing on th
 page said 160 was 90 and 70 added together.
 
 The counts belong to the partners, so they sit on the partner cards now: the
-running total on the face of each card, the distributions behind a `<details>`
-disclosure. Today that is **948 guides across ten distributions at eight
-partners**, and one workshop.
+running total and the dated distributions are in each partner's pop-up. The
+totals under the hero are summed from them by the script.
 
 **Every distribution carries its date** in a `<time datetime="…">`, so the
 machine-readable date and the printed one can never say different things. A
@@ -653,9 +563,7 @@ script from the dated distributions further down the same panel, so it cannot
 claim something those rows do not say.
 
 **Check the website link against the organisation's own site before
-publishing it.** A panel without a link still reads; a panel with the wrong
-link sends someone to a stranger. Abba's House has none for exactly this
-reason.
+publishing it.** A wrong link sends someone to a stranger.
 
 **Logos live in `assets/logos/`**, one PNG per partner, fitted inside 420x140
 and used in three places: the card, the pop-up and the ribbon. A partner with
@@ -677,29 +585,6 @@ show as a pale rectangle on the card's warm grey or a bright slab on the
 ribbon's navy. One chip, and they all sit on the same ground — the footer
 already does this for MedLit's own wordmark.
 
-**These were taken from each partner's own website, not given to us.** Worth
-asking each of them whether they are happy to be shown this way, and whether
-the file we picked is the one they would choose.
-
-**Descriptions are drafted from public directory listings**, not from the
-partners themselves. Confirm them with each organisation — they are the kind
-of thing that quietly goes stale.
-
-**Trini Mendenhall's address is the only one checked against its operator's
-own site** — Harris County Precinct 3 lists the centre by name, address and
-hours. The rest came from third-party directories.
-
-**Three other addresses are published, two are not.** TEAM, Fort Bend Seniors and
-MESA Outreach appeared consistently across public directories; the sources for
-Cy-Fair Helping Hands disagreed with each other and Abba's House was not found
-at all, so those two carry a commented slot instead of a guess. An address is
-the one field where being wrong puts a person outside the wrong building.
-Confirm all five with the partners when you can — none has been checked against
-the organisation's own site.
-
-MESA's sources gave a campus location and a PO box but never a street number,
-so both are published as what they are rather than one dressed up as the other.
-
 **Workshops are marked on the distribution they happened at**, with a
 `<p class="drop__workshop">` inside that `<li>` — not on the `<li>` itself,
 which has to stay bare for `check_numbers.py`. The strip above counts those
@@ -710,10 +595,10 @@ iframe that ships third-party cookies onto a site that currently has none and
 therefore needs no consent banner. Five cards with a city on each do the same
 job today. Revisit it past a dozen partners.
 
-The three figures in the stats strip are not typed in twice: the partner count
-is the number of cards, the guide total is the sum of every distribution's
-headline, and the language count is the number of distinct badge codes across
-them.
+The figures under the hero are computed: the guide total is the sum of every
+distribution, and the partner count is the number of cards plus `data-more` on
+`<ul class="partners">`, which holds confirmed partners who have no card yet.
+Lower it as cards are added, and remove the line under the grid at zero.
 
 ## The ribbon
 
