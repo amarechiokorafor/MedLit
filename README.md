@@ -19,6 +19,7 @@ assets/favicon.png               browser tab icon
 assets/apple-touch-icon.png      iOS home-screen icon
 assets/fonts/                    self-hosted woff2 (2 files, ~65 KB total)
 assets/guides/                   guide PDFs and their cover images
+assets/events/                   calendar files for events
 tools/repair-logo-interior.py    one-off: restores the white inside the mark
 ```
 
@@ -114,8 +115,27 @@ link, put it at `assets/chapter/medlit-chapter-starter-kit.pdf`.
 
 ## The events section
 
-Remove an event once it has passed. If the list empties, comment out the whole
-section.
+Each event is a `<li class="event">` on the home page. `data-day` drives the
+countdown, counted in Houston's days. After `data-until` the event removes
+itself, and the section goes with the last one.
+
+For the next event:
+
+1. Copy the `<li>` and change the words, the date tile, `data-day`, `data-until`
+   and the Google Calendar link (its times are in UTC).
+2. Copy the `.ics` file in `assets/events/` for Apple and Outlook.
+3. Change the line above the header, `<p class="notice">`, on **every page**. It
+   has its own `data-until`.
+
+## The home page tools
+
+- **The counts** link to the pages behind them. Change the "Last updated" date
+  whenever a number changes.
+- **The guide picker** is a plain list of links (`.picker__all`) that the script
+  turns into buttons. To add a guide, copy one `<li>`.
+- **Heard That Word?** is built but off. The words need a licensed health
+  professional's check first. To turn it on, change `data-live="no"` to `"yes"`
+  on `<section id="word">`. One line per day of the month.
 
 ## In the news
 
@@ -322,7 +342,8 @@ structure.
   entire radius system.
 
 **Motion.** Blocks settle in as they enter the viewport and let go as they
-leave — **every time, both directions**, not once on first sight. `opacity` and
+leave — **every time, both directions**, not once on first sight. (On phones and
+tablets they fade in once and stay, so fast scrolling never shows a blank page.) `opacity` and
 `translateY` over 550ms on `cubic-bezier(.16, 1, .3, 1)`, driven by
 `IntersectionObserver`, which is never unobserved. Only `transform` and
 `opacity`, so it composites and never reflows.
@@ -539,6 +560,9 @@ lone one shouldn't sit in a half-empty row. Add a second and both fall back to a
 even grid; add ten and they wrap. That switch is a single `:has()` rule in
 `styles.css` under "The guide shelf".
 
+Then add the same links to the picker on the home page (`.picker__all`). The
+language buttons, search, and share box on the guides page read the card itself.
+
 ## Adding a partner
 
 "Where to find our guides" is a grid of small cards. Clicking one opens a
@@ -605,6 +629,13 @@ already does this for MedLit's own wordmark.
 `<p class="drop__workshop">` inside that `<li>` — not on the `<li>` itself,
 which has to stay bare for `check_numbers.py`. The strip above counts those
 markers, so adding a workshop is one line in one place.
+
+**The delivery list** ("Where every guide went.") is built by the script from the
+dated deliveries in the panels. Add a delivery to a panel and it appears.
+
+**The map's language buttons** read the same panels. If a delivery is not split
+by language, say what it covers on the panel itself: `data-langs="EN ES"`.
+Partners get a map pin once they have guides.
 
 **The map** on `partners.html` is an inline drawing made from U.S. Census
 outlines, so it loads nothing from outside and sets no cookies. A new partner

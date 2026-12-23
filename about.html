@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=46">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -36,6 +36,10 @@
 
   <a class="skip" href="#main">Skip to main content</a>
 
+  <!-- THE LINE AT THE TOP. The same on every page. It disappears by itself
+       after data-until. For the next event, change it on every page. -->
+  <p class="notice" data-until="2027-01-12T19:00:00-06:00">Free online panel on January 12. <a href="index.html#events">See how to join</a></p>
+
   <header class="masthead">
     <div class="wide masthead__inner">
 
@@ -45,6 +49,7 @@
         <span class="brand__tagline">health made understandable.</span>
       </a>
 
+      <a class="getguide" href="guides.html">Get a guide</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
 
       <nav class="topnav" id="topnav" aria-label="Pages">
@@ -68,8 +73,8 @@
         <p class="kicker">About</p>
         <h1>Health information you can&nbsp;use.</h1>
         <p class="chead__lede">
-          MedLit is run by students. We started in Greater Houston in May 2026,
-          and we have a chapter in <a href="chapter.html">Phoenix, Arizona</a>.
+          We&rsquo;re students. We started MedLit in Greater Houston in May 2026,
+          and now we have a chapter in <a href="chapter.html">Phoenix, Arizona</a>, too.
         </p>
       </div>
     </section>
@@ -95,14 +100,10 @@
           <div class="why__text">
             <h2 id="why-h">Our why</h2>
             <p class="why__statement">
-              You get handed a prescription label, a lab result, an insurance
-              letter. The print is small and the words are hard to understand.
-              The person who could explain it has already moved on to the next
-              patient.
+              You pick up a prescription. You get a lab result. An insurance letter comes in the mail. The print is small, the words are hard, and the person who could explain them has moved on to the next patient.
             </p>
             <p class="why__turn">
-              So you guess. And guessing about your own health is a risk no one
-              should have to take.
+              So you guess. Nobody should have to guess about their own health.
             </p>
           </div>
           <figure class="why__photo">
@@ -112,19 +113,26 @@
           </figure>
         </div>
 
+        <!-- The people drawings: 9 of 25 (36 percent), 1 of 8, 1 of 2. -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+          <symbol id="person" viewBox="0 0 12 28" width="12" height="28"><circle cx="6" cy="4" r="3.6"/><path d="M2.4 9h7.2a2 2 0 0 1 2 2v7H9.4v10H2.6V18H.4v-7a2 2 0 0 1 2-2z"/></symbol>
+        </svg>
         <ul class="why__facts" role="list" data-reveal>
           <li>
             <p class="why__n">75 million</p>
+            <svg class="people" viewBox="0 0 182 58" style="--w:13" aria-hidden="true" focusable="false"><use href="#person" x="0" y="0" class="on" style="--i:0"/><use href="#person" x="14" y="0" class="on" style="--i:1"/><use href="#person" x="28" y="0" class="on" style="--i:2"/><use href="#person" x="42" y="0" class="on" style="--i:3"/><use href="#person" x="56" y="0" class="on" style="--i:4"/><use href="#person" x="70" y="0" class="on" style="--i:5"/><use href="#person" x="84" y="0" class="on" style="--i:6"/><use href="#person" x="98" y="0" class="on" style="--i:7"/><use href="#person" x="112" y="0" class="on" style="--i:8"/><use href="#person" x="126" y="0"/><use href="#person" x="140" y="0"/><use href="#person" x="154" y="0"/><use href="#person" x="168" y="0"/><use href="#person" x="0" y="30"/><use href="#person" x="14" y="30"/><use href="#person" x="28" y="30"/><use href="#person" x="42" y="30"/><use href="#person" x="56" y="30"/><use href="#person" x="70" y="30"/><use href="#person" x="84" y="30"/><use href="#person" x="98" y="30"/><use href="#person" x="112" y="30"/><use href="#person" x="126" y="30"/><use href="#person" x="140" y="30"/><use href="#person" x="154" y="30"/></svg>
             <p class="why__label">U.S. adults have basic or below-basic health literacy.</p>
             <p class="why__src"><a href="https://nces.ed.gov/naal/health_results.asp">U.S. Department of Education, 2003</a></p>
           </li>
           <li>
             <p class="why__n">1 in 8</p>
+            <svg class="people" viewBox="0 0 112 28" style="--w:8" aria-hidden="true" focusable="false"><use href="#person" x="0" y="0" class="on" style="--i:0"/><use href="#person" x="14" y="0"/><use href="#person" x="28" y="0"/><use href="#person" x="42" y="0"/><use href="#person" x="56" y="0"/><use href="#person" x="70" y="0"/><use href="#person" x="84" y="0"/><use href="#person" x="98" y="0"/></svg>
             <p class="why__label">Only about 1 in 8 U.S. adults have proficient health literacy.</p>
             <p class="why__src"><a href="https://nces.ed.gov/use-work/resource-library/report/statistical-analysis-report/health-literacy-americas-adults-results-2003-national-assessment-adult-literacy">U.S. Department of Education, 2003</a></p>
           </li>
           <li>
             <p class="why__n">1 in 2</p>
+            <svg class="people" viewBox="0 0 28 28" style="--w:2" aria-hidden="true" focusable="false"><use href="#person" x="0" y="0" class="on" style="--i:0"/><use href="#person" x="14" y="0"/></svg>
             <p class="why__label">Nearly half of patients misread at least one instruction on common prescription labels. Even among strong readers, more than 1 in 3 did.</p>
             <p class="why__src"><a href="https://www.acpjournals.org/doi/10.7326/0003-4819-145-12-200612190-00144">Annals of Internal Medicine, 2006</a></p>
           </li>
@@ -135,21 +143,19 @@
     <!-- HOW WE CHECK IT -->
     <section class="review" id="review" aria-labelledby="review-h">
       <div class="read" data-reveal>
-        <h2 id="review-h">We check the work.</h2>
+        <h2 id="review-h">We check every guide.</h2>
         <ul class="checks" role="list">
           <li>
             <span class="callout" aria-hidden="true">01</span>
             <h3>Reviewed before release</h3>
             <p>
-              One-page plain-language guides in English, Spanish, Vietnamese,
-              Turkish, and Persian, each reviewed by a licensed healthcare
-              professional before release.
+              A licensed healthcare professional reviews every guide before we share it.
             </p>
           </li>
           <li>
             <span class="callout" aria-hidden="true">02</span>
             <h3>Before and after</h3>
-            <p>We plan to check understanding before and after every workshop.</p>
+            <p>We plan to check what people understand before and after every workshop.</p>
           </li>
         </ul>
       </div>
@@ -222,7 +228,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=45" onerror="document.documentElement.className=''"></script>
+  <script src="site.js?v=46" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->

@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=46">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -36,6 +36,10 @@
 
   <a class="skip" href="#main">Skip to main content</a>
 
+  <!-- THE LINE AT THE TOP. The same on every page. It disappears by itself
+       after data-until. For the next event, change it on every page. -->
+  <p class="notice" data-until="2027-01-12T19:00:00-06:00">Free online panel on January 12. <a href="index.html#events">See how to join</a></p>
+
   <header class="masthead">
     <div class="wide masthead__inner">
 
@@ -45,6 +49,7 @@
         <span class="brand__tagline">health made understandable.</span>
       </a>
 
+      <a class="getguide" href="guides.html">Get a guide</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
 
       <nav class="topnav" id="topnav" aria-label="Pages">
@@ -66,16 +71,12 @@
     <section class="chead">
       <div class="wide chead__inner" data-reveal>
         <p class="kicker">Start a chapter</p>
-        <h1>Run MedLit where you&nbsp;are.</h1>
+        <h1>Start a MedLit chapter in your city.</h1>
         <p class="chead__lede">
-          A chapter is a few people in one city who get plain-language health
-          guides onto front desks — a pantry, a clinic waiting room, a library,
-          a senior center — and run a workshop when a room says yes. We send the
-          guides, the kit and the forms. You bring the city.
+          Get free health guides into the pantries, clinics, libraries, and senior centers near you. We give you the guides, a starter kit, and the forms.
         </p>
         <p class="chead__fine">
-          Free, and free to leave. There are no dues, no quotas, and nothing to
-          sign.
+          Joining is free. There are no dues or quotas, and you can stop anytime.
         </p>
       </div>
     </section>
@@ -84,23 +85,21 @@
       <div class="wide cwhat__grid" data-reveal>
 
         <div class="cwhat__say">
-          <h2 id="cwhat-h">What a chapter actually does.</h2>
+          <h2 id="cwhat-h">What a chapter does.</h2>
           <p class="cwhat__lede">
-            Less than people expect. A chapter is not a branch office and it does
-            not write the guides — those are written here and reviewed by a
-            licensed healthcare professional before anyone prints them.
+            Chapters share our guides and can run workshops. We write the guides, and a licensed healthcare professional reviews them before you print.
           </p>
         </div>
 
         <dl class="facts facts--wide">
-          <div><dt>Where we are now</dt><dd>Greater Houston, where MedLit started, and a chapter in Phoenix, Arizona.</dd></div>
-          <div><dt>How many people</dt><dd>Two is enough to start. One is enough to ask.</dd></div>
-          <div><dt>How much time</dt><dd>A few hours a month, in practice.</dd></div>
-          <div><dt>The work</dt><dd>Print guides, ask a front desk, restock it, log what you handed out.</dd></div>
-          <div><dt>Workshops</dt><dd>Optional. We will run the first one with you over a call if you want it.</dd></div>
-          <div><dt>What we send</dt><dd>The guides as print-ready files, the starter kit, and the forms a chapter needs.</dd></div>
-          <div><dt>What it costs</dt><dd><strong>Nothing.</strong></dd></div>
-          <div><dt>Who can start one</dt><dd>Students, mostly. Nobody has to be pre-med, or a student at all.</dd></div>
+          <div><dt>Where we are now</dt><dd>Greater Houston and Phoenix, Arizona.</dd></div>
+          <div><dt>How many people</dt><dd>Two people can start one. If it&rsquo;s just you, email us anyway.</dd></div>
+          <div><dt>How much time</dt><dd>A few hours a month.</dd></div>
+          <div><dt>The work</dt><dd>Print guides, ask local places to take them, restock, and keep count.</dd></div>
+          <div><dt>Workshops</dt><dd>Optional. We&rsquo;ll help you run your first one over a call.</dd></div>
+          <div><dt>What we send</dt><dd>Print-ready guides, the starter kit, and the forms.</dd></div>
+          <div><dt>What it costs</dt><dd><strong>No fees.</strong> You print your own guides.</dd></div>
+          <div><dt>Who can start one</dt><dd>Anyone. Most of us are students.</dd></div>
         </dl>
 
       </div>
@@ -111,17 +110,16 @@
          one thing you need at that point.
          ============================================================ -->
     <section class="csteps" aria-labelledby="csteps-h">
-      <div class="read" data-reveal>
-        <h2 id="csteps-h">Four steps, in order.</h2>
+      <div class="wide" data-reveal>
+        <h2 id="csteps-h">Start in four steps.</h2>
 
         <ol class="checks csteps__list" role="list">
 
           <li>
             <span class="callout" aria-hidden="true">1</span>
-            <h3>Tell us you want to start one</h3>
+            <h3>Tell us you&rsquo;re interested</h3>
             <p>
-              Who you are, what city, and what you have in mind. It is not an
-              application. Someone reads it and emails you back.
+              Email us your name, your city, and your idea. We&rsquo;ll write back.
             </p>
             <p class="csteps__act">
               <!-- Swap this for the interest form when it is ready. -->
@@ -135,27 +133,24 @@
             <span class="callout" aria-hidden="true">2</span>
             <h3>Get the starter kit</h3>
             <p>
-              One PDF with everything a first month needs: the print settings for
-              the guides, a one-page script for asking a front desk, what to say
-              when they ask who we are, a sheet to leave behind, and the
-              MedLit logo files.
+              One PDF with what you need for your first month.
             </p>
             <!-- WHAT IS IN THE KIT is listed here rather than left to the
                  download, so someone can tell whether it is worth their time
                  before they have the file. If the kit's contents change, this
                  list changes with it. -->
             <ul class="ckit" role="list">
-              <li>Print-ready files for every guide, in all five languages</li>
-              <li>How to ask a front desk, in one page</li>
-              <li>A leave-behind that explains MedLit to a partner</li>
-              <li>The workshop outline, with the timings</li>
-              <li>Logo files and the two things we ask you not to do with them</li>
+              <li>Print-ready guides in all five languages</li>
+              <li>A one-page script for asking a front desk</li>
+              <li>A sheet about MedLit to leave with partners</li>
+              <li>A workshop outline with timings</li>
+              <li>Our logo files and how to use them</li>
             </ul>
             <p class="csteps__act">
               <!-- Swap this for the real link when it is ready. -->
               <a class="csteps__link"
                  href="mailto:medliterateofficial@gmail.com?subject=MedLit%20starter%20kit"
-                 data-goatcounter-click="chapter-kit-email">Email us for the kit</a>
+                 data-goatcounter-click="chapter-kit-email">Email us for the starter kit</a>
             </p>
           </li>
 
@@ -163,33 +158,27 @@
             <span class="callout" aria-hidden="true">3</span>
             <h3>Sign up your own volunteers</h3>
             <p>
-              A volunteer form you can share as your own — post it, print the
-              link, put it in a group chat. Everyone who fills it in comes
-              through to us and to you, so you are not retyping names into a
-              spreadsheet.
+              Share our volunteer form in your city. We&rsquo;ll both see who signs up.
             </p>
             <p class="csteps__act">
               <!-- Swap this for the real link when it is ready. -->
               <a class="csteps__link"
                  href="mailto:medliterateofficial@gmail.com?subject=MedLit%20chapter%20volunteer%20form"
-                 data-goatcounter-click="chapter-volunteer-email">Email us for the form</a>
+                 data-goatcounter-click="chapter-volunteer-email">Email us for the volunteer form</a>
             </p>
           </li>
 
           <li>
             <span class="callout" aria-hidden="true">4</span>
-            <h3>Tell us what you handed out, once a month</h3>
+            <h3>Send us your numbers each month</h3>
             <p>
-              The monthly check-in: where you went, how many guides, which
-              languages. This is the only thing we ask you to keep doing, and it
-              is the reason the numbers on the front page are real. Five minutes.
-              A month with nothing to report is a valid answer.
+              Tell us where you went, how many guides you gave out, and which languages. It takes about five minutes. If it was a quiet month, just say so.
             </p>
             <p class="csteps__act">
               <!-- Swap this for the real link when it is ready. -->
               <a class="csteps__link"
                  href="mailto:medliterateofficial@gmail.com?subject=MedLit%20chapter%20monthly%20check-in"
-                 data-goatcounter-click="chapter-checkin-email">Email us your check-in</a>
+                 data-goatcounter-click="chapter-checkin-email">Email us your monthly numbers</a>
             </p>
           </li>
 
@@ -204,13 +193,10 @@
          ============================================================ -->
     <section class="host" id="chapter-ask" aria-labelledby="chapter-ask-h">
       <div class="wide host__grid" data-reveal>
-        <h2 id="chapter-ask-h">Not sure yet? Ask anyway.</h2>
+        <h2 id="chapter-ask-h">Not sure yet? Email us.</h2>
         <div class="host__body">
           <p>
-            You do not need a plan, a team, or a partner lined up. If you are
-            thinking about it, email us and say where you are — we will tell you
-            honestly whether a chapter makes sense there and what the first month
-            would look like.
+            You don&rsquo;t need a plan or a team. Tell us where you live, and we&rsquo;ll help you decide if a chapter makes sense.
           </p>
           <p class="act">
             <a class="action action--amber"
@@ -221,7 +207,7 @@
             <span class="act__fine">medliterateofficial@gmail.com</span>
           </p>
           <p class="chead__fine">
-            Not ready to run one? <a href="contact.html#volunteer">Volunteering takes an afternoon</a>.
+            Not ready? <a href="contact.html#volunteer">Volunteer with us</a>.
           </p>
         </div>
       </div>
@@ -294,7 +280,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=45" onerror="document.documentElement.className=''"></script>
+  <script src="site.js?v=46" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->

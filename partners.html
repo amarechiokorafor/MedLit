@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=46">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -36,6 +36,10 @@
 
   <a class="skip" href="#main">Skip to main content</a>
 
+  <!-- THE LINE AT THE TOP. The same on every page. It disappears by itself
+       after data-until. For the next event, change it on every page. -->
+  <p class="notice" data-until="2027-01-12T19:00:00-06:00">Free online panel on January 12. <a href="index.html#events">See how to join</a></p>
+
   <header class="masthead">
     <div class="wide masthead__inner">
 
@@ -45,6 +49,7 @@
         <span class="brand__tagline">health made understandable.</span>
       </a>
 
+      <a class="getguide" href="guides.html">Get a guide</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
 
       <nav class="topnav" id="topnav" aria-label="Pages">
@@ -71,10 +76,7 @@
           <p class="kicker">Our partners</p>
           <h1 id="where-h">Where to find our guides.</h1>
           <p class="where__lede">
-            We do not hand guides out on our own. These are the pantries, the
-            outreach centers and the senior programs that put them in front of
-            the people who need them. Open a partner to see what we have handed
-            out there.
+            These pantries, churches, senior programs, and community centers share our guides. Choose one to see where it is and how many guides it has received.
           </p>
         </div>
 
@@ -479,7 +481,7 @@
 
           <li class="partner">
             <a class="pcard" href="#p-mcfb" data-opens="p-mcfb">
-              <span class="pcard__logo" aria-hidden="true">MCFB</span>
+              <span class="pcard__logo" aria-hidden="true">MC</span>
               <span class="pcard__name">Montgomery County Food Bank</span>
               <span class="pcard__what">Food bank</span>
               <span class="pcard__city">Conroe, TX</span>
@@ -491,7 +493,7 @@
             <a class="pcard" href="#p-medsearchr" data-opens="p-medsearchr">
               <span class="pcard__logo" aria-hidden="true">MS</span>
               <span class="pcard__name">MedSearchr</span>
-              <span class="pcard__what">Online resources for students</span>
+              <span class="pcard__what">January 12 panel host</span>
               <span class="pcard__city">Online</span>
               <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
             </a>
@@ -517,9 +519,15 @@
              hidden from screen readers. Positions come from each partner's
              published address. To add one: x = (longitude + 96.02) * 711.1,
              y = (30.28 - latitude) * 820. Add a dot and a list row with the
-             same number. -->
+             same number. Partners go on the map once they have guides. -->
         <div class="map" role="region" aria-labelledby="map-h" data-reveal>
-          <h2 id="map-h">Find one near you.</h2>
+          <h2 id="map-h">Find a guide near you.</h2>
+          <!-- The script fills this with a button for each language it finds
+               in the partner panels. -->
+          <div class="map__filter" role="group" aria-labelledby="map-langs" hidden>
+            <p class="map__legend" id="map-langs">Show partners with guides in</p>
+            <div class="sift__chips"></div>
+          </div>
           <div class="map__grid">
             <svg class="map__svg" viewBox="0 0 612 689" aria-hidden="true" focusable="false">
             <path class="map__land" d="M315,748 322,730 336,726 337,715 330,701 334,690 396,689 424,573 295,505 138,403 49,442 35,442 35,452 -9,453 -9,461 9,462 10,472 -2,472 4,481 3,491 -1,493 -11,485 -29,495 -19,504 -8,496 2,502 0,509 -9,510 4,523 3,535 -3,540 -3,555 -49,556 -30,565 -28,583 -17,589 -15,606 -26,607 -22,620 -24,630 -5,632 -2,638 -11,646 -28,646 -28,661 -21,662 -20,671 -7,679 -11,686 0,688 9,698 20,694 23,707 35,715 37,736 46,738 54,749 59,749 48,749 49,749 90,749 87,749 100,749 115,749 123,749 158,749 168,749 190,749 252,749 259,749 271,749 280,749 284,749 280,749 295,749 305,749 313,749 311,749 317,749 312,749 315,748ZM-60,-60 -52,-60 -48,-60 -43,-60 -48,-60 -60,-60 -60,-57 -60,-49 -60,-44 -60,-20 -53,-24 -57,-10 -46,-4 -56,20 -47,23 -43,29 -48,35 -56,31 -60,40 -52,45 153,28 153,-48 144,-60 112,-60 -60,-60ZM-13,749 39,749 127,749 116,749 100,749 87,749 90,749 50,749 48,749 59,749 54,749 46,738 37,735 34,713 27,713 20,694 9,698 0,688 -11,686 -7,679 -20,671 -21,662 -28,661 -28,646 -11,646 -2,638 -5,632 -24,630 -22,620 -26,607 -15,606 -15,601 -17,589 -28,583 -28,567 -52,554 -53,547 -60,538 -60,543 -60,542 -60,530 -60,628 -60,717 -60,749 -13,749ZM-60,358 -58,351 -60,345 -60,334 -52,327 -60,326 -60,313 -60,306 -60,300 -60,280 -60,271 -60,278 -57,276 -60,266 -60,267 -60,258 -52,261 -59,256 -54,248 -60,233 -58,226 -51,231 -46,225 -54,207 -60,207 -60,200 -60,192 -60,183 -60,172 -60,186 -60,176 -60,175 -60,179 -60,168 -60,152 -60,150 -60,176 -60,177 -60,171 -60,193 -60,306 -60,338 -60,349 -60,350 -60,373 -60,378 -60,369 -60,382 -60,393 -60,405 -60,414 -60,429 -60,435 -60,444 -60,448 -60,453 -60,462 -60,471 -60,476 -60,501 -60,510 -60,504 -60,511 -60,536 -60,533 -60,541 -60,543 -60,539 -50,556 -3,555 -3,540 3,535 4,523 -9,510 0,509 2,502 -8,496 -19,504 -28,493 -9,485 2,492 4,481 -2,472 10,472 9,462 -9,461 -14,444 -7,431 -19,393 -59,386 -56,372 -60,375 -60,365 -60,358ZM672,560 672,639 672,634 672,322 672,324 672,343 672,349 672,365 672,370 672,381 672,397 672,404 672,417 672,421 672,422 672,430 672,434 672,445 672,462 672,464 672,471 672,473 672,478 672,477 672,487 672,497 672,490 672,505 672,526 672,538 672,541 672,556 672,595 672,608 672,627 672,643 672,628 672,624 672,598 672,615 672,620 672,595 672,578 672,580 672,597 672,606 672,603 672,592 672,585 672,579 672,576 672,568 672,566 672,560ZM239,-60 234,-60 231,-60 221,-60 216,-60 204,-60 185,-60 167,-60 135,-60 122,-60 121,-60 112,-60 135,-60 299,-60 468,-60 470,-60 492,-60 481,-60 474,-60 453,-60 442,-60 447,-60 441,-60 454,-60 441,-60 436,-60 430,-60 433,-60 417,-60 416,-60 286,-60 283,-60 290,-60 287,-60 278,-60 277,-60 259,-60 253,-60 239,-60ZM135,-60 153,-48 154,156 164,152 184,159 193,151 203,153 217,146 234,149 239,142 250,146 272,126 282,126 282,118 305,118 332,90 340,90 370,113 371,129 378,141 402,144 424,135 434,154 447,162 456,158 462,165 477,167 502,187 504,203 517,207 538,203 657,92 607,-53 564,-33 568,-47 575,-48 580,-59 571,-60 557,-60 537,-60 506,-60 490,-60 468,-60 299,-60 135,-60ZM672,22 672,-60 607,-53 672,235 672,232 672,237 672,258 672,266 672,268 672,295 672,324 672,320 672,137 672,138 672,22ZM672,-60 669,-60 661,-60 659,-60 653,-60 644,-60 647,-60 640,-60 647,-60 629,-60 621,-60 624,-60 622,-60 632,-60 626,-60 632,-60 602,-60 597,-60 561,-60 552,-60 561,-60 550,-60 503,-60 502,-60 492,-60 470,-60 490,-60 506,-60 537,-60 557,-60 571,-60 580,-59 575,-48 568,-47 564,-33 672,-60ZM560,667 672,749 633,749 660,749 672,749 672,746 672,736 672,679 672,639 672,560 672,566 672,568 672,576 672,580 672,585 672,592 672,603 672,606 672,597 672,580 672,579 672,595 672,620 672,615 672,598 672,624 672,628 672,643 672,629 672,608 672,595 672,600 672,601 672,597 672,591 668,602 669,611 657,611 659,620 656,625 652,622 651,631 636,631 610,642 604,633 605,627 590,617 592,612 583,603 588,591 582,588 572,594 560,667ZM672,495 672,490 672,497 672,486 672,477 672,478 672,473 672,471 672,464 672,462 672,445 672,434 672,430 672,422 672,421 672,417 672,404 672,397 672,382 672,372 672,365 672,349 672,338 672,308 672,295 672,268 672,266 672,258 672,237 672,232 672,235 657,92 538,203 517,207 504,203 502,187 477,167 462,165 456,158 447,162 434,154 424,135 402,144 378,141 371,129 370,113 340,90 332,90 305,118 282,118 282,126 272,126 250,146 239,142 234,149 217,146 203,153 193,151 184,159 164,152 144,163 129,161 123,147 112,143 104,130 86,130 68,113 56,111 42,96 138,403 295,505 424,573 458,567 479,569 489,558 539,563 545,596 556,589 572,595 582,588 588,590 583,603 591,610 595,624 606,629 604,633 610,642 636,631 651,631 652,622 656,625 659,620 657,611 669,611 668,602 672,592 672,600 672,596 672,582 672,556 672,541 672,538 672,526 672,505 672,495ZM408,640 396,689 334,690 330,701 337,715 336,726 318,735 312,749 317,749 311,749 313,749 305,749 295,749 280,749 284,749 280,749 271,749 259,749 252,749 190,749 168,749 158,749 123,749 127,749 104,749 125,749 115,749 129,749 121,749 130,749 123,749 127,749 136,749 152,749 161,749 181,749 167,749 171,749 169,749 173,749 168,749 179,749 172,749 180,749 178,749 228,749 239,749 244,749 259,749 266,749 262,749 269,749 313,749 317,749 348,749 367,749 365,749 373,749 427,749 457,749 491,749 506,749 564,749 626,749 650,749 659,749 663,749 633,749 672,749 560,668 573,593 556,589 545,596 540,564 524,559 489,558 479,569 429,571 424,573 408,640ZM-60,118 -60,131 -60,133 -60,139 -60,137 -60,149 -60,141 -60,154 -60,161 -60,171 -60,175 -60,167 -60,177 -60,190 -60,200 -60,207 -54,207 -46,225 -51,231 -58,226 -60,233 -54,248 -59,256 -52,261 -60,258 -60,267 -60,266 -57,276 -60,278 -60,271 -60,280 -60,300 -60,306 -60,313 -60,326 -52,327 -60,334 -60,345 -58,351 -60,361 -60,375 -56,372 -59,386 -32,388 -16,397 -16,411 -7,432 -14,444 -9,453 35,452 35,442 49,442 138,403 42,96 56,111 68,113 86,130 104,130 112,143 123,147 129,161 149,160 154,156 153,28 -49,42 -55,54 -60,43 -60,57 -60,51 -60,60 -60,80 -60,84 -60,94 -60,102 -60,112 -60,102 -60,107 -60,115 -60,113 -60,118Z"/>
@@ -527,96 +535,74 @@
             <text class="map__town map__big" x="462" y="431">Houston</text>
             <text class="map__town" x="366" y="94">The Woodlands</text>
             <text class="map__town" x="304" y="156">Tomball</text>
-            <text class="map__town" x="426" y="57">Conroe</text>
-            <text class="map__town" x="380" y="225">Spring</text>
             <text class="map__town" x="260" y="257">Cypress</text>
             <text class="map__town" x="139" y="405">Katy</text>
             <text class="map__town" x="274" y="554">Sugar Land</text>
             <text class="map__town" x="167" y="631">Rosenberg</text>
-            <a class="map__dot" href="#p-mcfb" data-opens="p-mcfb" tabindex="-1"><title>Montgomery County Food Bank</title><circle cx="409" cy="51" r="11.5"/><text x="409" y="55">1</text></a>
-            <a class="map__dot" href="#p-stanthonys" data-opens="p-stanthonys" tabindex="-1"><title>St. Anthony&rsquo;s Bread Food Pantry</title><circle cx="348" cy="60" r="11.5"/><text x="348" y="64">2</text></a>
-            <a class="map__dot" href="#p-team" data-opens="p-team" tabindex="-1"><title>Tomball Emergency Assistance Ministries</title><circle cx="282" cy="152" r="11.5"/><text x="282" y="156">3</text></a>
-            <a class="map__dot" href="#p-abbas" data-opens="p-abbas" tabindex="-1"><title>Abba&rsquo;s House</title><circle cx="209" cy="217" r="11.5"/><text x="209" y="221">4</text></a>
-            <a class="map__dot" href="#p-bbush" data-opens="p-bbush" tabindex="-1"><title>Barbara Bush Branch Library</title><circle cx="363" cy="219" r="11.5"/><text x="363" y="223">5</text></a>
-            <a class="map__dot" href="#p-parkcreek" data-opens="p-parkcreek" tabindex="-1"><title>Park Creek Active Living</title><circle cx="244" cy="234" r="11.5"/><text x="244" y="238">6</text></a>
-            <a class="map__dot" href="#p-cyfair" data-opens="p-cyfair" tabindex="-1"><title>Cy-Fair Helping Hands</title><circle cx="343" cy="333" r="11.5"/><text x="343" y="337">7</text></a>
-            <a class="map__dot" href="#p-seton" data-opens="p-seton" tabindex="-1"><title>St. Elizabeth Ann Seton Catholic Church</title><circle cx="277" cy="334" r="11.5"/><text x="277" y="338">8</text></a>
-            <a class="map__dot" href="#p-mesa" data-opens="p-mesa" tabindex="-1"><title>MESA Outreach</title><circle cx="269" cy="355" r="11.5"/><text x="269" y="359">9</text></a>
-            <a class="map__dot" href="#p-trini" data-opens="p-trini" tabindex="-1"><title>Trini Mendenhall Community Center</title><circle cx="381" cy="397" r="11.5"/><text x="381" y="401">10</text></a>
-            <a class="map__dot" href="#p-fortbend" data-opens="p-fortbend" tabindex="-1"><title>Fort Bend Seniors Meals on Wheels</title><circle cx="151" cy="625" r="11.5"/><text x="151" y="629">11</text></a>
+            <a class="map__dot" href="#p-stanthonys" data-opens="p-stanthonys" tabindex="-1"><title>St. Anthony&rsquo;s Bread Food Pantry</title><circle cx="348" cy="60" r="11.5"/><text x="348" y="64">1</text></a>
+            <a class="map__dot" href="#p-team" data-opens="p-team" tabindex="-1"><title>Tomball Emergency Assistance Ministries</title><circle cx="282" cy="152" r="11.5"/><text x="282" y="156">2</text></a>
+            <a class="map__dot" href="#p-abbas" data-opens="p-abbas" tabindex="-1"><title>Abba&rsquo;s House</title><circle cx="209" cy="217" r="11.5"/><text x="209" y="221">3</text></a>
+            <a class="map__dot" href="#p-parkcreek" data-opens="p-parkcreek" tabindex="-1"><title>Park Creek Active Living</title><circle cx="244" cy="234" r="11.5"/><text x="244" y="238">4</text></a>
+            <a class="map__dot" href="#p-cyfair" data-opens="p-cyfair" tabindex="-1"><title>Cy-Fair Helping Hands</title><circle cx="343" cy="333" r="11.5"/><text x="343" y="337">5</text></a>
+            <a class="map__dot" href="#p-seton" data-opens="p-seton" tabindex="-1"><title>St. Elizabeth Ann Seton Catholic Church</title><circle cx="277" cy="334" r="11.5"/><text x="277" y="338">6</text></a>
+            <a class="map__dot" href="#p-mesa" data-opens="p-mesa" tabindex="-1"><title>MESA Outreach</title><circle cx="269" cy="355" r="11.5"/><text x="269" y="359">7</text></a>
+            <a class="map__dot" href="#p-trini" data-opens="p-trini" tabindex="-1"><title>Trini Mendenhall Community Center</title><circle cx="381" cy="397" r="11.5"/><text x="381" y="401">8</text></a>
+            <a class="map__dot" href="#p-fortbend" data-opens="p-fortbend" tabindex="-1"><title>Fort Bend Seniors Meals on Wheels</title><circle cx="151" cy="625" r="11.5"/><text x="151" y="629">9</text></a>
             </svg>
             <div>
               <ol class="map__list" role="list">
               <li>
-                <a href="#p-mcfb" data-opens="p-mcfb">
-                  <span class="map__n" aria-hidden="true">1</span>
-                  <span><span class="map__name">Montgomery County Food Bank</span> <span class="map__city">Conroe</span></span>
-                </a>
-              </li>
-              <li>
                 <a href="#p-stanthonys" data-opens="p-stanthonys">
-                  <span class="map__n" aria-hidden="true">2</span>
+                  <span class="map__n" aria-hidden="true">1</span>
                   <span><span class="map__name">St. Anthony&rsquo;s Bread Food Pantry</span> <span class="map__city">The Woodlands</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-team" data-opens="p-team">
-                  <span class="map__n" aria-hidden="true">3</span>
+                  <span class="map__n" aria-hidden="true">2</span>
                   <span><span class="map__name">Tomball Emergency Assistance Ministries</span> <span class="map__city">Tomball</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-abbas" data-opens="p-abbas">
-                  <span class="map__n" aria-hidden="true">4</span>
+                  <span class="map__n" aria-hidden="true">3</span>
                   <span><span class="map__name">Abba&rsquo;s House</span> <span class="map__city">Cypress</span></span>
                 </a>
               </li>
               <li>
-                <a href="#p-bbush" data-opens="p-bbush">
-                  <span class="map__n" aria-hidden="true">5</span>
-                  <span><span class="map__name">Barbara Bush Branch Library</span> <span class="map__city">Spring</span></span>
-                </a>
-              </li>
-              <li>
                 <a href="#p-parkcreek" data-opens="p-parkcreek">
-                  <span class="map__n" aria-hidden="true">6</span>
+                  <span class="map__n" aria-hidden="true">4</span>
                   <span><span class="map__name">Park Creek Active Living</span> <span class="map__city">Cypress</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-cyfair" data-opens="p-cyfair">
-                  <span class="map__n" aria-hidden="true">7</span>
+                  <span class="map__n" aria-hidden="true">5</span>
                   <span><span class="map__name">Cy-Fair Helping Hands</span> <span class="map__city">Houston</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-seton" data-opens="p-seton">
-                  <span class="map__n" aria-hidden="true">8</span>
+                  <span class="map__n" aria-hidden="true">6</span>
                   <span><span class="map__name">St. Elizabeth Ann Seton Catholic Church</span> <span class="map__city">Houston</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-mesa" data-opens="p-mesa">
-                  <span class="map__n" aria-hidden="true">9</span>
+                  <span class="map__n" aria-hidden="true">7</span>
                   <span><span class="map__name">MESA Outreach</span> <span class="map__city">Houston</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-trini" data-opens="p-trini">
-                  <span class="map__n" aria-hidden="true">10</span>
+                  <span class="map__n" aria-hidden="true">8</span>
                   <span><span class="map__name">Trini Mendenhall Community Center</span> <span class="map__city">Houston</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-fortbend" data-opens="p-fortbend">
-                  <span class="map__n" aria-hidden="true">11</span>
+                  <span class="map__n" aria-hidden="true">9</span>
                   <span><span class="map__name">Fort Bend Seniors Meals on Wheels</span> <span class="map__city">Rosenberg</span></span>
-                </a>
-              </li>
-              <li>
-                <a href="#p-medsearchr" data-opens="p-medsearchr">
-                  <span class="map__n map__n--online" aria-hidden="true">&bull;</span>
-                  <span><span class="map__name">MedSearchr</span> <span class="map__city">Online</span></span>
                 </a>
               </li>
               </ol>
@@ -626,8 +612,21 @@
                 </svg>
                 <span><span class="map__name">Phoenix, Arizona</span> <span class="map__city">MedLit chapter</span></span>
               </a>
-              <p class="map__note">Choose a partner to see its address and website. Check with them before you visit.</p>
+              <p class="map__note">Choose a partner for its address and website. Contact them before you visit.</p>
             </div>
+          </div>
+        </div>
+
+        <!-- EVERY DELIVERY. The script builds this from the dated deliveries in
+             the panels below, so there is nothing to edit here. -->
+        <div class="sent" id="deliveries" role="region" aria-labelledby="sent-h" data-reveal hidden>
+          <div class="sent__say">
+            <h2 id="sent-h">Where every guide went.</h2>
+            <p class="sent__text"></p>
+          </div>
+          <div>
+            <ol class="sent__list" id="sent-list" role="list"></ol>
+            <button class="sent__more" type="button" aria-controls="sent-list" aria-expanded="false" hidden></button>
           </div>
         </div>
 
@@ -803,7 +802,7 @@
 
           <div class="pdetail__block">
             <h4>About</h4>
-            <p>A northwest Houston food pantry and outreach organization, founded in 2009 and renamed MESA &mdash; Spanish for &ldquo;table&rdquo; &mdash; in 2016.</p>
+            <p>A food pantry and outreach organization in northwest Houston. It started in 2009. Its name is Spanish for &ldquo;table.&rdquo;</p>
           </div>
 
           <div class="pdetail__block">
@@ -1254,19 +1253,12 @@
 
           <div class="pdetail__block">
             <h4>About</h4>
-            <p>A maintenance-free retirement community on Huffmeister Road, with
-               apartments from studios to two bedrooms. Mowing, landscaping,
-               repairs and housekeeping are covered, and there is all-day
-               dining, a fitness center, a salon and a wellness program on
-               site.</p>
+            <p>A retirement community on Huffmeister Road with apartments, dining, a fitness center, and a wellness program.</p>
           </div>
 
           <div class="pdetail__block">
             <h4>Who they serve</h4>
-            <p>Older adults living independently. Personal care providers are
-               available on site for residents who come to need them, and the
-               community also takes short-term respite stays after an illness,
-               an injury or a hospital visit.</p>
+            <p>Older adults who live independently.</p>
           </div>
 
           <div class="pdetail__block">
@@ -1395,7 +1387,7 @@
           </div>
         </div>
 
-        <div class="pdetail" id="p-stanthonys" aria-labelledby="h-stanthonys">
+        <div class="pdetail" id="p-stanthonys" data-langs="EN ES" aria-labelledby="h-stanthonys">
           <button class="pdetail__x" type="button" hidden>
             <span class="hidden">Close</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -1467,12 +1459,12 @@
 
           <div class="pdetail__block">
             <h4>About</h4>
-            <p>A food bank that supplies food pantries and other partners across Montgomery County.</p>
+            <p>A food bank that works with more than 90 partner agencies across Montgomery County.</p>
           </div>
 
           <div class="pdetail__block">
             <h4>Who they serve</h4>
-            <p>People in Montgomery County who need food. Their site has a map of places to find it.</p>
+            <p>Neighbors in Montgomery County who need food.</p>
           </div>
 
           <div class="pdetail__block">
@@ -1497,18 +1489,13 @@
             </svg>
           </button>
 
-          <p class="pdetail__kind">Online resources for students</p>
+          <p class="pdetail__kind">January 12 panel host</p>
           <h3 class="pdetail__name" id="h-medsearchr">MedSearchr</h3>
           <p class="pdetail__city">Online</p>
 
           <div class="pdetail__block">
             <h4>About</h4>
-            <p>A free website with study guides, research resources and opportunities for students interested in healthcare. Co-hosting our January 12 panel.</p>
-          </div>
-
-          <div class="pdetail__block">
-            <h4>Who they serve</h4>
-            <p>Students who want to work in healthcare.</p>
+            <p>They&rsquo;re hosting our January 12 health literacy panel with us.</p>
           </div>
 
           <div class="pdetail__block">
@@ -1555,12 +1542,26 @@
 
         </div>
 
-        <div class="where__ask" id="become-a-partner" data-reveal>
-          <p class="where__ask-text">
-            If you run a pantry, a clinic waiting room, a library or a senior
-            center, we will send you guides to put on your front desk. Free,
-            printed or as files you print yourself.
-          </p>
+        <div class="join" id="become-a-partner" data-reveal>
+          <h2>Bring our guides to your place.</h2>
+          <p class="join__text">Do you run a pantry, clinic, library, or senior center? We&rsquo;ll send you free guides for your front desk.</p>
+          <ol class="join__steps" role="list">
+            <li>
+              <span class="join__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.6 7 8.4 6 8.4-6"/></svg></span>
+              <h3>Email us</h3>
+              <p>Tell us where you are, which languages you need, and how many guides you want.</p>
+            </li>
+            <li>
+              <span class="join__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
+              <h3>We send the guides</h3>
+              <p>Get printed copies, or files you can print yourself. Both are free.</p>
+            </li>
+            <li>
+              <span class="join__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.4"/><path d="M3 19c0-3.3 2.4-5.5 5.5-5.5S14 15.700 14 19M16 13.600c2.900 0 5 1.900 5 4.900"/></svg></span>
+              <h3>You share them</h3>
+              <p>Put them on your front desk. Tell us when you need more.</p>
+            </li>
+          </ol>
           <p class="act">
             <a class="action action--solid"
                href="mailto:medliterateofficial@gmail.com?subject=Becoming%20a%20MedLit%20partner"
@@ -1640,7 +1641,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=45" onerror="document.documentElement.className=''"></script>
+  <script src="site.js?v=46" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->

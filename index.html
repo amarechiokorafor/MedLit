@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MedLit</title>
-  <meta name="description" content="MedLit is a student-led organization that makes health information understandable. Free workshops and free plain-language guides.">
+  <meta name="description" content="Free one-page guides and workshops that explain prescription labels and lab reports in plain language. Made by students, in five languages.">
 
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MedLit">
   <meta property="og:title" content="MedLit">
-  <meta property="og:description" content="MedLit is a student-led organization that makes health information understandable. Free workshops and free plain-language guides.">
+  <meta property="og:description" content="Free one-page guides and workshops that explain prescription labels and lab reports in plain language. Made by students, in five languages.">
   <meta property="og:url" content="https://medliterate.org/">
   <meta property="og:image" content="https://medliterate.org/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=46">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -69,9 +69,13 @@
 
 <!-- The header and footer are the same on every page. Change one, change all;
      check_numbers.py fails if the menus differ. -->
-<body>
+<body class="home">
 
   <a class="skip" href="#main">Skip to main content</a>
+
+  <!-- THE LINE AT THE TOP. The same on every page. It disappears by itself
+       after data-until. For the next event, change it on every page. -->
+  <p class="notice" data-until="2027-01-12T19:00:00-06:00">Free online panel on January 12. <a href="#events">See how to join</a></p>
 
   <header class="masthead">
     <div class="wide masthead__inner">
@@ -82,6 +86,7 @@
         <span class="brand__tagline">health made understandable.</span>
       </a>
 
+      <a class="getguide" href="guides.html">Get a guide</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
 
       <nav class="topnav" id="topnav" aria-label="Pages">
@@ -129,23 +134,25 @@
     <section class="counts" aria-label="Our work so far">
       <div class="wide">
         <ul class="where__stats" role="list">
-          <li>
+          <li><a class="count" href="partners.html#deliveries">
             <p class="where__n" data-count="guides">2,098</p>
             <p class="where__label">Free guides delivered</p>
-          </li>
-          <li>
+          </a></li>
+          <li><a class="count" href="partners.html">
             <p class="where__n" data-count="partners">12</p>
             <p class="where__label">Partner organizations</p>
-          </li>
-          <li>
+          </a></li>
+          <li><a class="count" href="guides.html">
             <p class="where__n" data-count="languages">5</p>
             <p class="where__label">Languages</p>
-          </li>
-          <li>
+          </a></li>
+          <li><a class="count" href="workshops.html">
             <p class="where__n" data-count="workshops">1</p>
             <p class="where__label">Workshop held</p>
-          </li>
+          </a></li>
         </ul>
+        <!-- Change this date whenever a number above changes. -->
+        <p class="counts__when">Last updated <time datetime="2026-12-23">December 23, 2026</time></p>
         <!-- WHAT'S NEW. One short sentence. Change it, and the month, monthly. -->
         <p class="whatsnew">
           <span class="whatsnew__tag">What&rsquo;s new</span>
@@ -154,21 +161,51 @@
       </div>
     </section>
 
+    <!-- THE GUIDE PICKER. To add a guide, copy one <li>, change its name and
+         its links. The script turns this list into buttons; without it the
+         links simply work as they are. -->
+    <section class="picker" id="pick" aria-labelledby="pick-h">
+      <div class="wide" data-reveal>
+        <h2 id="pick-h">What are you trying to read?</h2>
+        <ul class="picker__all" role="list">
+          <li>
+            <h3>A prescription label</h3>
+            <p>
+              <a href="assets/guides/what-does-my-prescription-label-say.pdf" data-lang="en">English</a>
+              <a href="assets/guides/que-dice-la-etiqueta-de-mi-medicamento.pdf" data-lang="es" lang="es">Español</a>
+              <a href="assets/guides/nhan-thuoc-ke-toa-cua-toi-noi-gi.pdf" data-lang="vi" lang="vi">Tiếng Việt</a>
+              <a href="assets/guides/recete-etiketim-ne-soyluyor.pdf" data-lang="tr" lang="tr">Türkçe</a>
+              <a href="assets/guides/barchasb-noskhe-man-che-miguyad.pdf" data-lang="fa" lang="fa" dir="rtl">فارسی</a>
+            </p>
+          </li>
+          <li>
+            <h3>A lab report</h3>
+            <p>
+              <a href="assets/guides/how-do-i-read-a-lab-report.pdf" data-lang="en">English</a>
+              <a href="assets/guides/como-leo-un-informe-de-laboratorio.pdf" data-lang="es" lang="es">Español</a>
+              <a href="assets/guides/lam-sao-de-doc-phieu-ket-qua-xet-nghiem.pdf" data-lang="vi" lang="vi">Tiếng Việt</a>
+              <a href="assets/guides/laboratuvar-raporumu-nasil-okurum.pdf" data-lang="tr" lang="tr">Türkçe</a>
+              <a href="assets/guides/chegune-barge-azmayesh-khod-ra-bekhanam.pdf" data-lang="fa" lang="fa" dir="rtl">فارسی</a>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- WHO WE ARE, in one short paragraph. -->
     <section class="intro" aria-label="About MedLit">
       <div class="wide intro__inner">
         <p class="intro__text">
-          MedLit is a student-led organization that makes health information
-          understandable. We take the documents people are handed at the
-          pharmacy, the lab, and the insurance office, and put them in plain
-          language through <span class="intro__hl">free workshops</span> and
-          <span class="intro__hl">free plain-language guides</span>, in
+          We&rsquo;re students who turn confusing medical paperwork into plain
+          language. We write <span class="intro__hl">free one-page guides</span>
+          and run <span class="intro__hl">free workshops</span> on prescription
+          labels and lab reports. Our guides come in
           <span class="intro__hl">English, Spanish, Vietnamese, Turkish,
           and Persian</span>.
         </p>
         <p class="intro__text">
-          We started in Greater Houston, and we have a chapter in
-          <a href="chapter.html">Phoenix, Arizona</a>.
+          We started in Greater Houston. Now we have a chapter in
+          <a href="chapter.html">Phoenix, Arizona</a>, too.
         </p>
         <a class="action action--solid intro__action" href="about.html">Why we do it</a>
       </div>
@@ -182,9 +219,7 @@
         <div class="does__head" data-reveal>
           <h2 id="what-we-do-h">What we do</h2>
           <p class="does__lede">
-            We take the documents you get handed at the pharmacy, the lab, and the
-            insurance office. We put them in plain language. Two ways: in a room,
-            and on one page.
+            We explain the paperwork you get from the pharmacy and the lab. Read it in a guide, or learn it in a workshop.
           </p>
         </div>
 
@@ -192,25 +227,21 @@
           <li>
             <h3>Free workshops</h3>
             <p>
-              30 to 45 minutes, interactive, at senior communities, libraries, and
-              food pantries. We bring the materials and the facilitators. You bring
-              the room and the people.
+              We visit senior communities, libraries, and food pantries for 30 to 45 minutes. We bring the materials and teach. You bring the group.
             </p>
             <p class="does__more"><a href="workshops.html">See the workshops <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li>
             <h3>Free guides</h3>
             <p>
-              One page each, in English, Spanish, Vietnamese, Turkish, and Persian.
-              Read them on your phone, print them, hand them out at the front desk.
+              Every guide is one page. Read it on your phone, print it, or hand it out at your front desk.
             </p>
             <p class="does__more"><a href="guides.html">See the guides <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li>
             <h3>Free. Always.</h3>
             <p>
-              No fee, no trial, no first-one-free. There is no version of this that
-              costs money, for the workshops or for the guides.
+              Everything we make is free. We never charge readers, partners, or workshop hosts.
             </p>
             <p class="does__more"><a href="partners.html">See who we work with <span aria-hidden="true">&rarr;</span></a></p>
           </li>
@@ -218,31 +249,92 @@
       </div>
     </section>
 
-    <!-- WHAT'S COMING UP. Remove an event once it has passed. -->
+    <!-- WHAT'S COMING UP. Each event disappears by itself after its data-until
+         time, and the section goes when none are left. For a new event, copy
+         the <li>, make a new .ics file, and change the thin line at the top
+         of every page (class="notice"). -->
     <section class="events" id="events" aria-labelledby="events-h">
-      <div class="read" data-reveal>
+      <div class="wide" data-reveal>
         <h2 id="events-h">What&rsquo;s coming up.</h2>
         <ul class="events__list" role="list">
-          <li>
-            <p class="events__when">
-              <time datetime="2027-01-12T18:00:00-06:00">Tuesday, January 12, 2027</time>
-              <span class="events__time">6:00&ndash;7:00 PM Central</span>
-            </p>
-            <h3>A virtual panel on health literacy</h3>
-            <p>
-              An hour online with Dr. Teresa Wagner, Associate Professor in the
-              Department of Public Health at UNT Health&rsquo;s Texas College of
-              Osteopathic Medicine, on why medical paperwork is so hard to read
-              and what actually helps. Co-hosted with
-              MedSearchr. Free, and open to anyone.
-            </p>
-            <p class="events__act">
+          <li class="event" data-day="2027-01-12" data-until="2027-01-12T19:00:00-06:00">
+            <div class="tile">
+              <span class="tile__month" aria-hidden="true">January</span>
+              <span class="tile__day" aria-hidden="true">12</span>
+              <span class="tile__left" hidden></span>
+            </div>
+            <div class="event__say">
+              <p class="events__when">
+                <time datetime="2027-01-12T18:00:00-06:00">Tuesday, January 12, 2027</time>
+                <span class="events__time">6:00&ndash;7:00 PM Central</span>
+              </p>
+              <h3>A virtual panel on health literacy</h3>
+              <p>
+                Dr. Teresa Wagner of UNT Health explains why medical paperwork is
+                so hard to read, and what helps. Join us online for an hour.
+                It&rsquo;s free and open to anyone. We&rsquo;re hosting it with
+                MedSearchr.
+              </p>
+            </div>
+            <div class="event__act">
               <a class="action action--solid"
                  href="https://medsearchr.org/events.html#first-webinar"
                  data-goatcounter-click="panel-register">Register on MedSearchr</a>
-            </p>
+              <p class="event__cal">Add it to
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=MedLit%20panel%20on%20health%20literacy&amp;dates=20270113T000000Z/20270113T010000Z&amp;location=Online&amp;details=Dr.%20Teresa%20Wagner%20of%20UNT%20Health%20explains%20why%20medical%20paperwork%20is%20so%20hard%20to%20read%2C%20and%20what%20helps.%20Sign%20up%3A%20https%3A//medsearchr.org/events.html%23first-webinar" data-goatcounter-click="panel-google-calendar">Google Calendar</a> or
+                <a href="assets/events/2027-01-12-panel.ics" data-goatcounter-click="panel-ics">Apple and Outlook</a></p>
+            </div>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- HEARD THAT WORD? OFF FOR NOW. The words still need a licensed health
+         professional's check. To turn it on, change data-live to "yes".
+         One line per day of the month: word | how to say it | what it means. -->
+    <section class="word" id="word" data-live="no" aria-labelledby="word-h" hidden>
+      <div class="wide" data-reveal>
+        <div class="word__box">
+          <h2 id="word-h">Heard That Word?</h2>
+          <div>
+            <p class="word__word"></p>
+            <p class="word__say"></p>
+            <p class="word__means"></p>
+          </div>
+        </div>
+        <ol class="word__list" hidden>
+          <li>Borborygmus | bor-buh-RIG-mus | Your stomach growling.</li>
+          <li>Syncope | SING-kuh-pee | Fainting.</li>
+          <li>Epistaxis | ep-ih-STAK-sis | A nosebleed.</li>
+          <li>Singultus | sing-GUL-tus | Hiccups.</li>
+          <li>Pruritus | proo-RY-tus | Itching.</li>
+          <li>Idiopathic | id-ee-oh-PATH-ik | Doctors don&rsquo;t know what caused it.</li>
+          <li>Bruxism | BRUK-siz-um | Grinding or clenching your teeth.</li>
+          <li>Cerumen | suh-ROO-mun | Earwax.</li>
+          <li>Paresthesia | pair-us-THEE-zhuh | A tingling, pins-and-needles feeling.</li>
+          <li>Nosocomial | noh-suh-KOH-mee-ul | Picked up while in the hospital, like an infection.</li>
+          <li>Sublingual | sub-LING-gwul | Goes under your tongue.</li>
+          <li>Diaphoresis | dy-uh-fuh-REE-sis | Heavy sweating.</li>
+          <li>Horripilation | hor-ip-uh-LAY-shun | Goosebumps.</li>
+          <li>Dyspnea | DISP-nee-uh | Shortness of breath.</li>
+          <li>Titrate | TY-trayt | To change a dose little by little until it works well for you.</li>
+          <li>Urticaria | ur-tih-KAIR-ee-uh | Hives.</li>
+          <li>Ecchymosis | ek-ih-MOH-sis | A bruise.</li>
+          <li>Prodrome | PROH-drohm | Early signs that show up before an illness fully starts.</li>
+          <li>Nocturia | nok-TOOR-ee-uh | Waking up at night to pee.</li>
+          <li>Xerostomia | zeer-uh-STOH-mee-uh | Dry mouth.</li>
+          <li>Dysphagia | dis-FAY-juh | Trouble swallowing.</li>
+          <li>Iatrogenic | eye-at-ruh-JEN-ik | Caused by medical care, like a side effect of a treatment.</li>
+          <li>Presbyopia | prez-bee-OH-pee-uh | Trouble seeing things up close as you get older.</li>
+          <li>Myalgia | my-AL-juh | Muscle pain.</li>
+          <li>Emesis | EM-uh-sis | Throwing up.</li>
+          <li>Erythema | air-uh-THEE-muh | Redness of the skin.</li>
+          <li>Polydipsia | pol-ee-DIP-see-uh | Being very thirsty much of the time.</li>
+          <li>Febrile | FEB-ryl | Having a fever.</li>
+          <li>Sequela | sih-KWEL-uh | A health problem left behind by an earlier illness or injury.</li>
+          <li>Malaise | muh-LAYZ | Feeling unwell overall, without one clear symptom.</li>
+          <li>Sphygmomanometer | sfig-moh-muh-NOM-ih-ter | The device with a cuff that checks your blood pressure.</li>
+        </ol>
       </div>
     </section>
 
@@ -258,7 +350,7 @@
     <section class="voices" id="testimonials" aria-labelledby="voices-h">
       <div class="wide" data-reveal>
         <div class="voices__head">
-          <h2 id="voices-h">What people are saying.</h2>
+          <h2 id="voices-h">What our partners say.</h2>
           <div class="voices__nav" hidden>
             <button class="voices__btn" type="button" data-dir="-1" aria-label="Previous testimonial">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -323,7 +415,7 @@
 
     <!-- IN THE NEWS. Headlines are quoted word for word. -->
     <section class="press" id="press" aria-labelledby="press-h">
-      <div class="read" data-reveal>
+      <div class="wide" data-reveal>
         <h2 id="press-h">In the news.</h2>
         <a class="press__item"
            href="https://thekatynews.com/2026/12/03/bridgeland-high-school-senior-writes-free-health-guides-to-help-families-read-prescriptions-and-lab-results/"
@@ -406,7 +498,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=45" onerror="document.documentElement.className=''"></script>
+  <script src="site.js?v=46" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->

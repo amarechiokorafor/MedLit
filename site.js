@@ -17,6 +17,241 @@
   });
 })();
 
+// ----------------------------------------------------------------
+// THINGS WITH AN END DATE. Anything carrying data-until takes itself off
+// the page after that moment: the line above the header and each event.
+// The events section goes too once its list is empty.
+// ----------------------------------------------------------------
+(function () {
+  var now = Date.now();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-until]'), function (el) {
+    if (now > Date.parse(el.getAttribute('data-until'))) el.parentNode.removeChild(el);
+  });
+  var list = document.querySelector('.events__list');
+  if (list && !list.children.length) {
+    document.getElementById('events').hidden = true;
+    return;
+  }
+
+  // "In 20 days", counted in Houston's days wherever the visitor is.
+  var today;
+  try { today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); }
+  catch (err) { return; }
+  Array.prototype.forEach.call(document.querySelectorAll('.event[data-day]'), function (el) {
+    var out = el.querySelector('.tile__left');
+    var days = Math.round((Date.parse(el.getAttribute('data-day')) - Date.parse(today)) / 864e5);
+    if (!out || !(days >= 0)) return;
+    out.textContent = days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : 'In ' + days + ' days';
+    out.hidden = false;
+  });
+})();
+
+// "Get a guide" in the phone header. On the home page it waits until the
+// big button in the photograph has scrolled away.
+(function () {
+  var btn = document.querySelector('.getguide');
+  var big = document.querySelector('.hero__acts .action');
+  if (!btn || !big) return;
+  if (!('IntersectionObserver' in window)) { btn.classList.add('is-on'); return; }
+  new IntersectionObserver(function (es) {
+    var e = es[es.length - 1];
+    btn.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 200);
+  }, { rootMargin: '-80px 0px 0px 0px' }).observe(big);
+})();
+
+// THE COUNTS go up from zero the first time they are seen. The real number
+// is in the page, and is put back exactly as written at the end.
+(function () {
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, words = el.textContent;
+      var goal = parseInt(words.replace(/[^\d]/g, ''), 10), t0 = null;
+      if (!goal) return;
+      requestAnimationFrame(function step(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min((t - t0) / 1100, 1);
+        el.textContent = p < 1
+          ? Math.round(goal * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US') : words;
+        if (p < 1) requestAnimationFrame(step);
+      });
+    });
+  }, { threshold: .4 });
+  Array.prototype.forEach.call(document.querySelectorAll('.counts [data-count]'), function (n) { io.observe(n); });
+})();
+
+// Small helper for the round buttons used by the picker and the map.
+function medlitChip(text, onPress) {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.textContent = text;
+  b.addEventListener('click', onPress);
+  return b;
+}
+
+// ----------------------------------------------------------------
+// WHAT ARE YOU TRYING TO READ? Turns the list of links on the home page
+// into buttons. Add a guide to that list and it shows up here.
+// ----------------------------------------------------------------
+(function () {
+  var all = document.querySelector('.picker__all');
+  if (!all) return;
+  var papers = Array.prototype.map.call(all.children, function (li) {
+    return { name: li.querySelector('h3').textContent, links: Array.prototype.slice.call(li.querySelectorAll('a')) };
+  });
+
+  var paper = papers[0], lang = 'en';
+  // The first of the visitor's own languages that we have.
+  (navigator.languages || [navigator.language || 'en']).some(function (l) {
+    l = l.slice(0, 2).toLowerCase();
+    return all.querySelector('[data-lang="' + l + '"]') ? (lang = l) : false;
+  });
+
+  var box = document.createElement('div');
+  box.className = 'picker__box';
+  function group(labelledby) {
+    var g = document.createElement('div');
+    g.className = 'sift__chips';
+    g.setAttribute('role', 'group');
+    g.setAttribute('aria-labelledby', labelledby);
+    return g;
+  }
+  var paperRow = group('pick-h'), langRow = group('pick-lang');
+  var label = document.createElement('p');
+  label.className = 'picker__label';
+  label.id = 'pick-lang';
+  label.textContent = 'Read it in';
+  var go = document.createElement('a');
+  go.className = 'action action--solid';
+  go.textContent = 'Open the one-page guide';
+
+  function press(row, i) {
+    Array.prototype.forEach.call(row.children, function (b, n) { b.setAttribute('aria-pressed', n === i); });
+  }
+  function drawLangs() {
+    langRow.textContent = '';
+    // A guide may not have every language yet; English is the fallback.
+    var has = paper.links.some(function (a) { return a.getAttribute('data-lang') === lang; });
+    var pick = has ? lang : 'en';
+    paper.links.forEach(function (a, i) {
+      var b = medlitChip(a.textContent, function () { lang = a.getAttribute('data-lang'); show(a, i); });
+      b.lang = a.getAttribute('data-lang');
+      langRow.appendChild(b);
+      if (b.lang === pick) show(a, i);
+    });
+  }
+  function show(a, i) {
+    press(langRow, i);
+    go.href = a.getAttribute('href');
+    go.setAttribute('data-goatcounter-click', 'pick-' + go.href.split('/').pop());
+  }
+  papers.forEach(function (p, i) {
+    paperRow.appendChild(medlitChip(p.name, function () { paper = p; press(paperRow, i); drawLangs(); }));
+  });
+  press(paperRow, 0);
+  drawLangs();
+
+  [paperRow, label, langRow, go].forEach(function (el) { box.appendChild(el); });
+  all.parentNode.replaceChild(box, all);
+})();
+
+// HEARD THAT WORD? One word for each day of the month. Off until the
+// section on the home page says data-live="yes".
+(function () {
+  var box = document.getElementById('word');
+  if (!box || box.getAttribute('data-live') !== 'yes') return;
+  var words = box.querySelectorAll('.word__list li');
+  var today = words[(new Date().getDate() - 1) % words.length];
+  if (!today) return;
+  var bits = today.textContent.split('|');
+  box.querySelector('.word__word').textContent = bits[0].trim();
+  box.querySelector('.word__say').textContent = bits[1].trim();
+  box.querySelector('.word__means').textContent = bits[2].trim();
+  box.hidden = false;
+})();
+
+// LONG QUOTES fold after six lines, with a button for the rest.
+(function () {
+  var folds = Array.prototype.map.call(document.querySelectorAll('.quote'), function (q) {
+    var p = q.querySelector('blockquote p');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'quote__more'; b.hidden = true;
+    p.parentNode.appendChild(b);
+    function set(open) {
+      p.classList.toggle('is-folded', !open);
+      b.setAttribute('aria-expanded', open);
+      b.textContent = open ? 'Show less' : 'Read more';
+    }
+    b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+    set(false);
+    return function () {
+      if (b.getAttribute('aria-expanded') === 'true') return;
+      b.hidden = p.scrollHeight <= p.clientHeight + 4;
+    };
+  });
+  function check() { folds.forEach(function (f) { f(); }); }
+  check();
+  window.addEventListener('resize', check);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+})();
+
+// SEND A GUIDE TO SOMEONE. Phones open their own share menu; computers
+// copy the link. Reads the languages off the guide's own buttons.
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.guide'), function (card, n) {
+    var langs = card.querySelectorAll('.lang');
+    if (!langs.length) return;
+    var canShare = !!navigator.share && window.matchMedia('(pointer: coarse)').matches;
+
+    var box = document.createElement('div');
+    box.className = 'send';
+    var label = document.createElement('label');
+    label.className = 'send__label';
+    label.htmlFor = 'send-' + n;
+    label.textContent = 'Send it to someone in';
+    var pick = document.createElement('select');
+    pick.id = 'send-' + n;
+    pick.className = 'send__pick';
+    Array.prototype.forEach.call(langs, function (a) {
+      var o = document.createElement('option');
+      o.value = new URL(a.getAttribute('href'), location.href).href;
+      o.textContent = a.getAttribute('data-lang-name');
+      o.lang = a.getAttribute('data-lang');
+      pick.appendChild(o);
+    });
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'send__btn';
+    btn.textContent = canShare ? 'Share' : 'Copy link';
+    var said = document.createElement('p');
+    said.className = 'send__said';
+    said.setAttribute('role', 'status');
+
+    function copy() {
+      var url = pick.value;
+      function failed() { said.textContent = url; }   // still there to copy by hand
+      if (!navigator.clipboard) return failed();
+      navigator.clipboard.writeText(url).then(function () { said.textContent = 'Link copied.'; }, failed);
+    }
+    btn.addEventListener('click', function () {
+      if (!canShare) return copy();
+      navigator.share({ title: card.querySelector('h3').textContent.trim(), url: pick.value })
+        .catch(function (err) { if (err.name !== 'AbortError') copy(); });
+    });
+    pick.addEventListener('change', function () { said.textContent = ''; });
+
+    var row = document.createElement('div');
+    row.className = 'send__row';
+    row.appendChild(pick); row.appendChild(btn);
+    box.appendChild(label); box.appendChild(row); box.appendChild(said);
+    card.querySelector('.guide__text').appendChild(box);
+  });
+})();
+
 // Progressive enhancement, and nothing else. Delete this block and every
 // word is still on the page and every link still works — the stylesheet
 // only hides a block when the `js` class is set, and the catch below
@@ -32,13 +267,24 @@
     var targets = document.querySelectorAll('[data-reveal]');
     if (!targets.length) return;
 
+    // On phones and tablets a block fades in once and stays. Fast scrolling
+    // there can outrun the script, and a block that fades out again would
+    // leave an empty screen.
+    var once = !window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 60rem)').matches;
+
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
+        if (once) {
+          if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+          return;
+        }
         e.target.style.setProperty('--rv',
           e.boundingClientRect.top < 0 ? '-20px' : '20px');
         e.target.classList.toggle('is-in', e.isIntersecting);
       });
-    }, { rootMargin: '-7% 0px -7% 0px', threshold: 0 });
+    }, { rootMargin: once ? '0px' : '-7% 0px -7% 0px', threshold: 0 });
 
     Array.prototype.forEach.call(targets, function (t) { io.observe(t); });
   } catch (err) {
@@ -100,6 +346,8 @@
   if (cards.length < 2) return;  // one guide needs no filter.
 
   var input = document.getElementById('sift-q');
+  // A phone is too narrow for the full hint.
+  if (window.matchMedia('(max-width: 40rem)').matches) input.placeholder = input.getAttribute('data-short');
   var clearBtn = bar.querySelector('.sift__clear');
   var countEl = bar.querySelector('.sift__count');
   var emptyEl = document.getElementById('sift-empty');
@@ -319,6 +567,160 @@
 })();
 
 // ----------------------------------------------------------------
+// WHERE EVERY GUIDE WENT. Built from the dated deliveries in the partner
+// panels, so a new delivery there shows up here by itself. This has to run
+// before the pop-up block below, which looks for data-opens once.
+// ----------------------------------------------------------------
+(function () {
+  var box = document.getElementById('deliveries');
+  if (!box) return;
+  var SHOWN = 5;
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function commas(n) { return n.toLocaleString('en-US'); }
+
+  var rows = [];
+  Array.prototype.forEach.call(document.querySelectorAll('.pdetail'), function (panel) {
+    Array.prototype.forEach.call(panel.querySelectorAll('.drops > li'), function (li) {
+      var times = li.querySelectorAll('.drop__when time');
+      var n = parseInt(li.querySelector('.tally__n').textContent.replace(/[^\d]/g, ''), 10);
+      if (!times.length || !n) return;
+      rows.push({
+        id: panel.id, n: n,
+        name: panel.querySelector('.pdetail__name').textContent,
+        // The last date is the day it arrived.
+        date: times[times.length - 1].getAttribute('datetime')
+      });
+    });
+  });
+  if (!rows.length) return;
+
+  rows.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  var total = 0, most = 0;
+  rows.forEach(function (r) { total += r.n; r.sofar = total; most = Math.max(most, r.n); });
+  rows.reverse();
+
+  function span(cls, text) {
+    var s = document.createElement('span');
+    s.className = cls;
+    if (text) s.textContent = text;
+    return s;
+  }
+  var list = box.querySelector('.sent__list');
+  var newest = rows[0].date.slice(0, 4);
+  rows.forEach(function (r, i) {
+    var d = r.date.split('-');
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.className = 'sent__row';
+    a.href = '#' + r.id;
+    a.setAttribute('data-opens', r.id);
+    var when = span('sent__when', MONTHS[d[1] - 1] + ' ' + Number(d[2]) + (d[0] === newest ? '' : ', ' + d[0]));
+    var bar = span('sent__bar'), fill = document.createElement('span');
+    bar.setAttribute('aria-hidden', 'true');
+    fill.style.width = (r.n / most * 100) + '%';
+    bar.appendChild(fill);
+    [when, span('sent__name', r.name), bar, span('sent__n', '+' + commas(r.n)),
+      span('sent__sofar', commas(r.sofar) + ' so far')].forEach(function (s) {
+      a.appendChild(s);
+      a.appendChild(document.createTextNode(' '));
+    });
+    li.appendChild(a);
+    li.hidden = i >= SHOWN;
+    list.appendChild(li);
+  });
+  box.querySelector('.sent__text').textContent = commas(total) + ' guides in ' + rows.length +
+    ' deliveries, newest first. Choose one to see the partner.';
+
+  var more = box.querySelector('.sent__more');
+  function set(open) {
+    Array.prototype.forEach.call(list.children, function (li, i) { li.hidden = !open && i >= SHOWN; });
+    more.setAttribute('aria-expanded', open);
+    more.textContent = open ? 'Show fewer' : 'Show all ' + rows.length + ' deliveries';
+  }
+  if (rows.length > SHOWN) {
+    more.hidden = false;
+    set(false);
+    more.addEventListener('click', function () { set(more.getAttribute('aria-expanded') !== 'true'); });
+  }
+  box.hidden = false;
+  // The browser looked for this before it existed.
+  if (location.hash === '#deliveries') {
+    var jump = function () { box.scrollIntoView({ behavior: 'instant' }); };
+    jump();
+    window.addEventListener('load', jump);
+  }
+})();
+
+// ----------------------------------------------------------------
+// THE MAP. Language buttons, names and pins that light each other up, and
+// taps that only need to land near a pin.
+//
+// The languages come from each partner's panel. A panel whose deliveries
+// are not split by language says so itself, with data-langs="EN ES".
+// ----------------------------------------------------------------
+(function () {
+  var map = document.querySelector('.map');
+  var svg = map && map.querySelector('.map__svg');
+  if (!svg) return;
+  var dots = Array.prototype.slice.call(svg.querySelectorAll('.map__dot'));
+  var rows = Array.prototype.slice.call(map.querySelectorAll('.map__list a[data-opens]'));
+
+  var names = {}, order = [], speaks = {};
+  function add(id, code) {
+    if (speaks[id].indexOf(code) < 0) speaks[id].push(code);
+    if (order.indexOf(code) < 0) order.push(code);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.pdetail .key'), function (k) {
+    names[k.querySelector('.key__code').textContent.trim()] = k.querySelector('.key__lang').textContent.trim();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pdetail'), function (p) {
+    speaks[p.id] = [];
+    Array.prototype.forEach.call(p.querySelectorAll('.drops .key__code'), function (c) { add(p.id, c.textContent.trim()); });
+    (p.getAttribute('data-langs') || '').split(' ').forEach(function (c) { if (c) add(p.id, c); });
+  });
+
+  var bar = map.querySelector('.map__filter'), chips = bar.querySelector('.sift__chips');
+  function filter(code, chip) {
+    function off(a) { return !!code && speaks[a.getAttribute('data-opens')].indexOf(code) < 0; }
+    rows.forEach(function (a) { a.parentNode.hidden = off(a); });
+    dots.forEach(function (a) { a.classList.toggle('is-off', off(a)); });
+    Array.prototype.forEach.call(chips.children, function (b) { b.setAttribute('aria-pressed', b === chip); });
+  }
+  [''].concat(order).forEach(function (code) {
+    var b = medlitChip(code ? names[code] || code : 'Any language', function () { filter(code, b); });
+    b.setAttribute('aria-pressed', !code);
+    chips.appendChild(b);
+  });
+  bar.hidden = false;
+
+  function light(id) {
+    dots.concat(rows).forEach(function (a) {
+      a.classList.toggle('is-lit', a.getAttribute('data-opens') === id);
+    });
+  }
+  dots.concat(rows).forEach(function (a) {
+    var id = a.getAttribute('data-opens');
+    a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') light(id); });
+    a.addEventListener('pointerleave', function () { light(null); });
+    a.addEventListener('focus', function () { light(id); });
+    a.addEventListener('blur', function () { light(null); });
+  });
+
+  // A press on the map near a pin counts as a press on the pin. 24 is
+  // about half a fingertip, in screen pixels.
+  svg.addEventListener('click', function (e) {
+    if (e.target.closest('.map__dot')) return;
+    var best = null, near = 24;
+    dots.forEach(function (a) {
+      if (a.classList.contains('is-off')) return;
+      var r = a.querySelector('circle').getBoundingClientRect();
+      var d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+      if (d < near + r.width / 2) { near = d - r.width / 2; best = a; }
+    });
+    if (best) best.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+  });
+})();
+
+// ----------------------------------------------------------------
 // THE PARTNER PANELS — card opens a dialog.
 //
 // The panels are real blocks in the page and the card links are plain
@@ -383,6 +785,25 @@
   function close() {
     if (modal.open) modal.close();
     restore();
+    letGo();
+  }
+
+  // On a phone the page behind has to stay where it is while the panel
+  // scrolls. Pinning the body is the way that holds on every iPhone; the
+  // page is put back at the same spot afterwards.
+  var heldAt = null;
+  function hold() {
+    if (heldAt !== null || !window.matchMedia('(max-width: 60rem), (pointer: coarse)').matches) return;
+    heldAt = window.pageYOffset;
+    document.body.style.top = -heldAt + 'px';
+    document.body.classList.add('is-held');
+  }
+  function letGo() {
+    if (heldAt === null) return;
+    document.body.classList.remove('is-held');
+    document.body.style.top = '';
+    window.scrollTo({ top: heldAt, left: 0, behavior: 'instant' });
+    heldAt = null;
   }
 
   function open(id, from) {
@@ -402,6 +823,7 @@
     if (x) x.hidden = false;
 
     opener = from || null;
+    hold();
     modal.showModal();
     modal.scrollTop = 0;
     return true;
@@ -412,7 +834,8 @@
   modal.addEventListener('close', function () {
     if (modal.open) return;   // reopened before this event arrived
     restore();
-    if (opener && document.contains(opener)) opener.focus();
+    letGo();
+    if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
     opener = null;
   });
 
@@ -528,6 +951,13 @@
     else if (view.scrollLeft < w)  { mine = Date.now(); view.scrollLeft += w; }
   }
 
+  // Phones round scrollLeft to whole pixels, so adding a fraction to it
+  // every frame never moves anything. The exact position is kept here.
+  var pos = null;
+  var touching = false;     // a finger is on the band
+  var swiped = false;       // the band is still coasting from a finger
+  var idle = null;
+
   function tick(now) {
     frame = requestAnimationFrame(tick);
     var dt = last ? (now - last) / 1000 : 0;
@@ -535,10 +965,13 @@
     // A tab in the background can hand back a gap of many seconds; a
     // capped dt stops the ribbon lurching when you come back to it.
     if (dt > .1) dt = .1;
-    if (paused || Date.now() < until) return;
+    if (paused || touching || Date.now() < until) { pos = null; return; }
+    if (pos === null) { wrap(); pos = view.scrollLeft; }
+    pos += PX_PER_SEC * dt;
+    var w = span();
+    if (w && pos >= 2 * w) pos -= w;
     mine = Date.now();                  // this write is ours, not theirs
-    view.scrollLeft += PX_PER_SEC * dt;
-    wrap();
+    view.scrollLeft = pos;
   }
 
   function start() {
@@ -569,10 +1002,17 @@
   ['wheel', 'touchstart', 'pointerdown'].forEach(function (type) {
     view.addEventListener(type, function () { hold(RESUME_AFTER); }, { passive: true });
   });
+  view.addEventListener('touchstart', function () { touching = swiped = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (type) {
+    view.addEventListener(type, function () { touching = false; hold(RESUME_AFTER); }, { passive: true });
+  });
   view.addEventListener('scroll', function () {
     // Wrap on every scroll, whoever caused it — this is what makes a
-    // trackpad swipe or a finger drag endless rather than just the loop.
-    wrap();
+    // trackpad swipe endless. After a finger it waits until the band has
+    // settled, because moving it mid-swipe stops the swipe dead.
+    if (!swiped) wrap();
+    clearTimeout(idle);
+    idle = setTimeout(function () { if (!touching) { swiped = false; wrap(); } }, 200);
     var now = Date.now();
     if (now - mine < 120) return;     // our own nudge, not theirs
     hold(RESUME_AFTER);
@@ -595,7 +1035,7 @@
   // measurement is taken before any of them have arrived.
   function centre() {
     var w = span();
-    if (w) view.scrollLeft = w;
+    if (w) { view.scrollLeft = w; pos = null; }
   }
   centre();
   if (document.readyState !== 'complete') window.addEventListener('load', centre);
