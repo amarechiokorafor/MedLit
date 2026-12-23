@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free health guides | MedLit</title>
+  <meta name="description" content="Free one-page guides to prescription labels and lab reports, in English, Spanish, Vietnamese, Turkish, and Persian.">
+
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="canonical" href="https://medliterate.org/guides">
+  <meta name="theme-color" content="#f4a838">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MedLit">
+  <meta property="og:title" content="Free health guides | MedLit">
+  <meta property="og:description" content="Free one-page guides to prescription labels and lab reports, in English, Spanish, Vietnamese, Turkish, and Persian.">
+  <meta property="og:url" content="https://medliterate.org/guides">
+  <meta property="og:image" content="https://medliterate.org/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Understanding your own health shouldn't be a privilege. Free workshops and free plain-language guides.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
+  <link rel="stylesheet" href="styles.css?v=43">
+  <script>
+    if ('IntersectionObserver' in window) document.documentElement.className += ' js';
+  </script>
+</head>
+
+<!-- The header and footer are the same on every page. Change one, change all;
+     check_numbers.py fails if the menus differ. -->
+<body>
+
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="wide masthead__inner">
+
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/medlit-logo.png"
+             alt="MedLit home" width="398" height="420">
+        <span class="brand__tagline">health made understandable.</span>
+      </a>
+
+      <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
+
+      <nav class="topnav" id="topnav" aria-label="Pages">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="guides.html" aria-current="page">Guides</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="chapter.html">Start a chapter</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================
+         THE GUIDES — the artwork leads at size.
+
+         ONE CARD PER GUIDE, NOT PER LANGUAGE. A translation is the same
+         guide, so it is a badge on the card, not a second card. Clicking a
+         badge downloads that language's PDF — nobody should have to open a
+         page and then hunt for the file.
+
+         TO ADD A GUIDE: drop the PDF in assets/guides/, render its first
+         page to a .jpg alongside it, then copy one <li class="guide">
+         block. That block is the whole entry — the search box, the filter
+         chips and the result count all read themselves off these cards, so
+         a new guide adds its own chips and nothing else is edited. The
+         attributes that matter:
+
+           data-topic     one of: medications, lab-results, insurance,
+                          chronic-conditions. Add a new value here and the
+                          topic chip for it appears on its own.
+           data-keywords  words someone might actually type that are not
+                          already in the title or the blurb ("pills",
+                          "bottle", "bloodwork"). Add the translated title
+                          here too, so searching in Spanish finds the card.
+           data-large-print  add this attribute (no value) only when a
+                          large-print version genuinely exists.
+
+         TO ADD A LANGUAGE: add one <a class="lang"> inside .guide__langs
+         with its own data-lang (the ISO code), data-lang-name (the language
+         in its own script — Español, Tiếng Việt, Türkçe, فارسی, so people
+         can find their language without reading English) and a
+         data-goatcounter-click name of its own. The language filter chip
+         appears on its own.
+
+         No CSS, ever.
+         ============================================================ -->
+    <section class="guides" id="guides" aria-labelledby="guides-h">
+      <div class="wide">
+        <div class="guides__head" data-reveal>
+          <h1 id="guides-h">Free to read, print, and hand out.</h1>
+          <p class="guides__lede">No sign-up. No email address. No catch.</p>
+        </div>
+
+        <!-- The filter bar starts hidden and the script at the end of the
+             body unhides it. Without JavaScript there is no dead search box
+             and no chip that does nothing — every guide is simply on the
+             page, which is the point of rule 4. -->
+        <div class="sift" id="sift" hidden>
+          <div class="sift__search">
+            <svg class="sift__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/>
+            </svg>
+            <label class="hidden" for="sift-q">Search the guides</label>
+            <input id="sift-q" class="sift__input" type="search" autocomplete="off"
+                   placeholder="Search the guides — try &ldquo;pills&rdquo; or &ldquo;bloodwork&rdquo;">
+            <button class="sift__clear" type="button" hidden>Clear</button>
+          </div>
+
+          <div class="sift__sets">
+            <div class="sift__set" role="group" aria-label="Filter by language">
+              <span class="sift__legend">Language</span>
+              <div class="sift__chips" data-chips="lang"></div>
+            </div>
+            <div class="sift__set" role="group" aria-label="Filter by topic">
+              <span class="sift__legend">Topic</span>
+              <div class="sift__chips" data-chips="topic"></div>
+            </div>
+          </div>
+
+          <!-- aria-live, so a screen reader hears the count change instead of
+               wondering whether anything happened. -->
+          <p class="sift__count" role="status" aria-live="polite"></p>
+        </div>
+
+        <ul class="shelf" role="list" data-reveal>
+
+          <li class="guide"
+              data-topic="medications"
+              data-keywords="pills pill bottle pharmacy prescription label dose dosage directions refills sig
+                             medicine medication ¿Qué dice la etiqueta de mi medicamento recetado? receta farmacia
+                             Nhãn thuốc kê toa của tôi nói gì? nhan thuoc ke toa toa thuốc hướng dẫn sử dụng liều lượng
+                             Reçete etiketim ne söylüyor? recete etiket ilaç doz kullanım talimatı eczane
+                             برچسب نسخه من چه می‌گوید؟ نسخه برچسب دارو دوز دستور مصرف داروخانه">
+            <a class="guide__cover" href="assets/guides/what-does-my-prescription-label-say.pdf"
+               data-goatcounter-click="guide-open-en">
+              <img src="assets/guides/what-does-my-prescription-label-say.jpg"
+                   alt="First page of the guide: a prescription label with eleven
+                        numbered callouts, each explaining one part of it."
+                   width="620" height="802" loading="lazy">
+            </a>
+            <div class="guide__text">
+              <h3><a href="assets/guides/what-does-my-prescription-label-say.pdf"
+                     data-goatcounter-click="guide-open-en">What Does My Prescription Label Say?</a></h3>
+              <p class="guide__blurb">
+                Every part of a prescription label, explained one piece at a time.
+                Drug name, dose, directions, refills, dates.
+              </p>
+              <dl class="facts">
+                <div><dt>Format</dt><dd>PDF, 1 page</dd></div>
+                <div><dt>Reviewed</dt><dd>Licensed healthcare professional</dd></div>
+              </dl>
+
+              <p class="guide__langs-label">Download it in</p>
+              <div class="guide__langs">
+                <a class="lang" data-lang="en" data-lang-name="English"
+                   href="assets/guides/what-does-my-prescription-label-say.pdf" download
+                   data-goatcounter-click="guide-download-en">
+                  <span class="lang__code">EN</span>
+                  <span class="lang__name">English</span>
+                  <span class="hidden">— What Does My Prescription Label Say? (PDF)</span>
+                </a>
+                <a class="lang" data-lang="es" data-lang-name="Español"
+                   href="assets/guides/que-dice-la-etiqueta-de-mi-medicamento.pdf" download
+                   data-goatcounter-click="guide-download-es">
+                  <span class="lang__code">ES</span>
+                  <span class="lang__name" lang="es">Español</span>
+                  <span class="hidden">— ¿Qué dice la etiqueta de mi medicamento recetado? (PDF, Spanish)</span>
+                </a>
+                <a class="lang" data-lang="vi" data-lang-name="Tiếng Việt"
+                   href="assets/guides/nhan-thuoc-ke-toa-cua-toi-noi-gi.pdf" download
+                   data-goatcounter-click="guide-download-vi">
+                  <span class="lang__code">VI</span>
+                  <span class="lang__name" lang="vi">Tiếng Việt</span>
+                  <span class="hidden">— Nhãn thuốc kê toa của tôi nói gì? (PDF, Vietnamese)</span>
+                </a>
+                <a class="lang" data-lang="tr" data-lang-name="Türkçe"
+                   href="assets/guides/recete-etiketim-ne-soyluyor.pdf" download
+                   data-goatcounter-click="guide-download-tr">
+                  <span class="lang__code">TR</span>
+                  <span class="lang__name" lang="tr">Türkçe</span>
+                  <span class="hidden">— Reçete etiketim ne söylüyor? (PDF, Turkish)</span>
+                </a>
+                <a class="lang" data-lang="fa" data-lang-name="فارسی"
+                   href="assets/guides/barchasb-noskhe-man-che-miguyad.pdf" download
+                   data-goatcounter-click="guide-download-fa">
+                  <span class="lang__code">FA</span>
+                  <span class="lang__name" lang="fa" dir="rtl">فارسی</span>
+                  <span class="hidden" lang="fa" dir="rtl">— برچسب نسخه من چه می‌گوید؟ (PDF, Persian)</span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="guide"
+              data-topic="lab-results"
+              data-keywords="lab labs bloodwork blood work test results reference range flag high low
+                             hemoglobin CBC specimen units report
+                             ¿Cómo leo un informe de laboratorio? informe laboratorio prueba resultado rango de referencia
+                             Làm sao để đọc phiếu kết quả xét nghiệm? lam sao doc phieu ket qua xet nghiem khoảng tham chiếu
+                             Laboratuvar raporumu nasıl okurum? laboratuvar rapor sonuc referans aralığı tahlil
+                             چگونه برگه آزمایش خود را بخوانم؟ آزمایش برگه نتیجه محدوده مرجع">
+            <a class="guide__cover" href="assets/guides/how-do-i-read-a-lab-report.pdf"
+               data-goatcounter-click="guide-open-lab-en">
+              <img src="assets/guides/how-do-i-read-a-lab-report.jpg"
+                   alt="First page of the guide: a sample lab report with eleven numbered
+                        callouts, each explaining one part of it, beside four notes about
+                        reference ranges, flags, trends and units."
+                   width="992" height="1240" loading="lazy">
+            </a>
+            <div class="guide__text">
+              <h3><a href="assets/guides/how-do-i-read-a-lab-report.pdf"
+                     data-goatcounter-click="guide-open-lab-en">How Do I Read a Lab Report?</a></h3>
+              <p class="guide__blurb">
+                Your lab report has a structure. Patient details, test name, result,
+                units, reference range, flags. One piece at a time.
+              </p>
+              <dl class="facts">
+                <div><dt>Format</dt><dd>PDF, 1 page</dd></div>
+                <div><dt>Reviewed</dt><dd>Licensed healthcare professional</dd></div>
+              </dl>
+
+              <p class="guide__langs-label">Download it in</p>
+              <div class="guide__langs">
+                <a class="lang" data-lang="en" data-lang-name="English"
+                   href="assets/guides/how-do-i-read-a-lab-report.pdf" download
+                   data-goatcounter-click="guide-download-lab-en">
+                  <span class="lang__code">EN</span>
+                  <span class="lang__name">English</span>
+                  <span class="hidden">— How Do I Read a Lab Report? (PDF)</span>
+                </a>
+                <a class="lang" data-lang="es" data-lang-name="Español"
+                   href="assets/guides/como-leo-un-informe-de-laboratorio.pdf" download
+                   data-goatcounter-click="guide-download-lab-es">
+                  <span class="lang__code">ES</span>
+                  <span class="lang__name" lang="es">Español</span>
+                  <span class="hidden">— ¿Cómo leo un informe de laboratorio? (PDF, Spanish)</span>
+                </a>
+                <a class="lang" data-lang="vi" data-lang-name="Tiếng Việt"
+                   href="assets/guides/lam-sao-de-doc-phieu-ket-qua-xet-nghiem.pdf" download
+                   data-goatcounter-click="guide-download-lab-vi">
+                  <span class="lang__code">VI</span>
+                  <span class="lang__name" lang="vi">Tiếng Việt</span>
+                  <span class="hidden">— Làm sao để đọc phiếu kết quả xét nghiệm? (PDF, Vietnamese)</span>
+                </a>
+                <a class="lang" data-lang="tr" data-lang-name="Türkçe"
+                   href="assets/guides/laboratuvar-raporumu-nasil-okurum.pdf" download
+                   data-goatcounter-click="guide-download-lab-tr">
+                  <span class="lang__code">TR</span>
+                  <span class="lang__name" lang="tr">Türkçe</span>
+                  <span class="hidden">— Laboratuvar raporumu nasıl okurum? (PDF, Turkish)</span>
+                </a>
+                <!-- Persian is right-to-left. The dir on the name is not
+                     decoration: without it the question mark in the hidden
+                     title lands on the wrong end, and the script copies this
+                     same dir onto the فارسی filter chip so the chip reads
+                     correctly too. -->
+                <a class="lang" data-lang="fa" data-lang-name="فارسی"
+                   href="assets/guides/chegune-barge-azmayesh-khod-ra-bekhanam.pdf" download
+                   data-goatcounter-click="guide-download-lab-fa">
+                  <span class="lang__code">FA</span>
+                  <span class="lang__name" lang="fa" dir="rtl">فارسی</span>
+                  <span class="hidden" lang="fa" dir="rtl">— چگونه برگه آزمایش خود را بخوانم؟ (PDF, Persian)</span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <!-- ADD NEW GUIDE CARDS HERE. Give every link a
+               data-goatcounter-click name of its own (guide-open-…,
+               guide-download-…) so its downloads show up as a separate line
+               in GoatCounter. -->
+
+        </ul>
+
+        <!-- Shown only when a search or a chip combination matches nothing.
+             The script fills in the language name, so someone filtering on
+             Español is told in Spanish. -->
+        <p class="sift__empty" id="sift-empty" hidden></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wide foot__inner">
+
+      <div class="foot__brand">
+        <!-- The wordmark is navy, so it sits on a white chip rather than
+             straight on the navy footer, where it would disappear. -->
+        <span class="foot__chip">
+          <img src="assets/medlit-logo.png" alt="MedLit" width="398" height="420">
+        </span>
+        <p class="foot__tagline">health made understandable.</p>
+        <p class="foot__founders">Founded in May 2026 by four students: Amarechi Okorafor, Prachi Padhy, Jayden Lin, and Jefferson Le.</p>
+      </div>
+
+      <div class="foot__contact">
+        <h2>Contact</h2>
+        <!-- The marks are decorative — every link still carries its full text
+             label, so nothing depends on reading an icon. -->
+        <ul role="list">
+          <li>
+            <a href="mailto:medliterateofficial@gmail.com">
+              <svg class="foot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+                <path d="m3.2 6.4 8.8 6.1 8.8-6.1"/>
+              </svg>
+              medliterateofficial@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/med.literate/">
+              <svg class="foot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/>
+                <circle cx="12" cy="12" r="4.1"/>
+                <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/>
+              </svg>
+              Instagram: @med.literate
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@med.literate">
+              <svg class="foot__icon" viewBox="0 0 24 24" fill="currentColor"
+                   aria-hidden="true" focusable="false">
+                <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5
+                         2.59 2.59 0 1 1 .77-5.06V9.7a5.67 5.67 0 0 0-.77-.05A5.67 5.67 0 1 0
+                         15.54 15.3V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48Z"/>
+              </svg>
+              TikTok: @med.literate
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="wide">
+      <p class="foot__note">
+        MedLit provides general health education, not medical advice. Always talk to
+        your doctor or pharmacist about your specific medications.
+      </p>
+    </div>
+  </footer>
+
+  <script src="site.js?v=43" onerror="document.documentElement.className=''"></script>
+
+  <!-- Visit and download counts through GoatCounter: no cookies, no personal
+       data. To count a link, add data-goatcounter-click="some-name". -->
+  <script data-goatcounter="https://medlit.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+
+</body>
+</html>
