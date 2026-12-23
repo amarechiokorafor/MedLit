@@ -1,11 +1,17 @@
 # MedLit — website
 
-Single-page static site for MedLit. Plain HTML + CSS, no frameworks and no build
+Static site for MedLit, seven pages. Plain HTML + CSS, no frameworks and no build
 step, so it deploys as-is.
 
 ```
-index.html                       the front page (plus ~40 lines of inline JS)
-chapter.html                     Start a chapter — the only other page
+index.html                       home: headline, counts, what we do, events, quotes, press
+about.html                       our why, and how guides are checked
+guides.html                      the guides, with search and filters
+partners.html                    partner cards and every dated delivery
+workshops.html                   workshops, and hosting one
+contact.html                     email, and volunteering
+chapter.html                     Start a chapter
+site.js                          the script, shared by every page
 styles.css                       the whole stylesheet
 assets/medlit-logo.png           stacked lockup — header and footer
 assets/medlit-logo-vertical.png  full lockup with tagline — source for the icons
@@ -74,11 +80,21 @@ Volunteer submissions are handled by `automation/MedLit.gs`: it copies each one
 to a Volunteers tab, emails you an alert, and sends the volunteer a
 confirmation. That file has its own setup notes at the top.
 
+## Working across pages
+
+- **The header and footer are copied into every page.** Change one, change all
+  seven. `check_numbers.py` fails if the menus differ.
+- **Bump `?v=` on `styles.css` and `site.js` in every page** when either changes.
+- **The home page counts are typed in `index.html`.** The real figures are the
+  dated deliveries on `partners.html`. After adding a delivery or a partner, run
+  `python3 .github/scripts/check_numbers.py`; it says what to change.
+- Old links to sections of the one-page site, such as `/#guides`, are sent to
+  the right page by a small script in the head of `index.html`.
+
 ## The chapter page
 
-`chapter.html` is the second page on the site. It shares `styles.css` with
-`index.html` — one stylesheet, one cache buster, so **bump `?v=` in BOTH files
-together** whenever the stylesheet changes. Its own rules are section 23.
+`chapter.html` is for someone starting MedLit where they live. Its own rules are
+section 23 of `styles.css`.
 
 The interest form, starter kit, shareable volunteer form and monthly check-in
 have no links yet, so the page shows none. Each spot has a short comment in
@@ -402,7 +418,7 @@ page said 160 was 90 and 70 added together.
 
 The counts belong to the partners, so they sit on the partner cards now: the
 running total and the dated distributions are in each partner's pop-up. The
-totals under the hero are summed from them by the script.
+totals on the home page must match them, which CI checks.
 
 **Every distribution carries its date** in a `<time datetime="…">`, so the
 machine-readable date and the printed one can never say different things. A
@@ -492,7 +508,7 @@ language's PDF — nobody should open a page and then hunt for the file.
    next to the PDF. With no `pdftoppm` on the machine, macOS does it alone:
    `sips -s format png guide.pdf --out cover.png`, then
    `sips -s format jpeg -s formatOptions 85 -Z 1240 cover.png --out guide.jpg`.
-3. In `index.html`, find `<!-- ADD NEW GUIDE CARDS HERE -->` and copy the
+3. In `guides.html`, find `<!-- ADD NEW GUIDE CARDS HERE -->` and copy the
    `<li class="guide">` block above it.
 4. Change the title, the alt text, the description, the `<dd>` facts, the cover
    `src`, and the `href` on every link. Give each link its own
@@ -595,8 +611,7 @@ iframe that ships third-party cookies onto a site that currently has none and
 therefore needs no consent banner. Five cards with a city on each do the same
 job today. Revisit it past a dozen partners.
 
-The figures under the hero are computed: the guide total is the sum of every
-distribution, and the partner count is the number of cards plus `data-more` on
+The partner count on the home page is the number of cards plus `data-more` on
 `<ul class="partners">`, which holds confirmed partners who have no card yet.
 Lower it as cards are added, and remove the line under the grid at zero.
 
@@ -642,7 +657,7 @@ reads as unfinished, which is worse than reading as spare. What exists instead
 is **the layout that will hold them**, so adding the first real photograph is a
 markup change with no CSS to write.
 
-**Two slots**, both marked in `index.html` with a commented-out
+**Two slots**, both marked in `workshops.html` with a commented-out
 `<figure class="shot">` and full instructions:
 
 | Slot | Where | What to shoot |
@@ -674,9 +689,7 @@ Practical notes:
 
 ## Adding a section
 
-There's an `<!-- ADD NEW SECTIONS HERE -->` marker near the bottom of `<main>`.
-Give the section a unique `id`, a heading, and a matching link in the masthead
-nav.
+Add it to the page it belongs on. Give the section a unique `id` and a heading.
 
 Then make a real decision about its width and weight, because there is no
 house frame to drop it into and that is on purpose:
@@ -710,9 +723,7 @@ python3 -m http.server 8000
 Serve it over HTTP rather than opening the file off disk — the self-hosted fonts
 won't load over `file://`, and the card would silently render in a fallback face.
 
-The `og:` and `canonical` URLs in `index.html` all point at
-`https://amarechiokorafor.github.io/MedLit/`. If the site ever moves to its own
-domain, those four URLs change with it.
+The `og:` and `canonical` URLs in each page point at `https://medliterate.org/`.
 
 ## Accessibility notes
 

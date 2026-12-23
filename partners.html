@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our partners | MedLit</title>
+  <meta name="description" content="The pantries, senior programs and community centers that hand out MedLit guides, and how to become one.">
+
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="canonical" href="https://medliterate.org/partners">
+  <meta name="theme-color" content="#f4a838">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MedLit">
+  <meta property="og:title" content="Our partners | MedLit">
+  <meta property="og:description" content="The pantries, senior programs and community centers that hand out MedLit guides, and how to become one.">
+  <meta property="og:url" content="https://medliterate.org/partners">
+  <meta property="og:image" content="https://medliterate.org/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Understanding your own health shouldn't be a privilege. Free workshops and free plain-language guides.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
+  <link rel="stylesheet" href="styles.css?v=43">
+  <script>
+    if ('IntersectionObserver' in window) document.documentElement.className += ' js';
+  </script>
+</head>
+
+<!-- The header and footer are the same on every page. Change one, change all;
+     check_numbers.py fails if the menus differ. -->
+<body>
+
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="wide masthead__inner">
+
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/medlit-logo.png"
+             alt="MedLit home" width="398" height="420">
+        <span class="brand__tagline">health made understandable.</span>
+      </a>
+
+      <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
+
+      <nav class="topnav" id="topnav" aria-label="Pages">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="partners.html" aria-current="page">Partners</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="chapter.html">Start a chapter</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- PARTNERS. To add one: copy a <li class="partner"> card, add a matching
+         .pdetail panel with the same id, and add the name to each ribbon list. -->
+    <section class="where" id="partners" aria-labelledby="where-h">
+      <div class="wide">
+        <div class="where__head" data-reveal>
+          <p class="kicker">Our partners</p>
+          <h1 id="where-h">Where to find our guides.</h1>
+          <p class="where__lede">
+            We do not hand guides out on our own. These are the pantries, the
+            outreach centers and the senior programs that put them in front of
+            the people who need them. Open a partner to see what we have handed
+            out there.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- THE RIBBON. Full bleed on purpose: it sits outside .wide so the
+           names run off both edges and the loop has no visible seam.
+
+           It is a scroll container now, not a CSS animation, which is what
+           lets all four behaviours share one mechanism: the script nudges
+           scrollLeft frame by frame, so a trackpad swipe, a finger drag and
+           the arrows all move the same property, and "resume from where they
+           left it" needs no bookkeeping — it just carries on from wherever
+           scrollLeft happens to be.
+
+           The whole band is aria-hidden, arrows included. Every name in it is
+           a card below with the same name and more besides, so a screen
+           reader gets the real thing rather than a duplicate it cannot act
+           on. The arrows are mouse affordances and are deliberately not in
+           the tab order.
+
+           With the script off nothing moves and the row is still scrollable
+           by hand. Under prefers-reduced-motion the script never starts the
+           loop at all — see section 14e in the stylesheet. -->
+      <div class="ribbon" aria-hidden="true">
+        <button class="ribbon__arrow ribbon__arrow--prev" type="button" tabindex="-1" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="ribbon__view">
+          <div class="ribbon__track">
+          <ul class="ribbon__set" role="list">
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-cyfair">
+                <img class="ribbon__logo" src="assets/logos/cy-fair-helping-hands.png" alt=""
+                     width="246" height="140" loading="lazy">
+                Cy-Fair Helping Hands
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-mesa">
+                <img class="ribbon__logo" src="assets/logos/mesa-outreach.png" alt=""
+                     width="160" height="140" loading="lazy">
+                MESA Outreach
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-abbas">
+                <img class="ribbon__logo" src="assets/logos/abbas-house.png" alt=""
+                     width="140" height="140" loading="lazy">
+                Abba&rsquo;s House
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-team">
+                <img class="ribbon__logo" src="assets/logos/team-tomball.png" alt=""
+                     width="102" height="140" loading="lazy">
+                Tomball Emergency Assistance Ministries
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-fortbend">
+                <img class="ribbon__logo" src="assets/logos/fort-bend-seniors.png" alt=""
+                     width="420" height="101" loading="lazy">
+                Fort Bend Seniors Meals on Wheels
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-seton">
+                St. Elizabeth Ann Seton Catholic Church
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-parkcreek">
+                <img class="ribbon__logo" src="assets/logos/park-creek.png" alt=""
+                     width="343" height="140" loading="lazy">
+                Park Creek Active Living
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-trini">
+                Trini Mendenhall Community Center
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-stanthonys">
+                St. Anthony&rsquo;s Bread Food Pantry
+              </button>
+            </li>
+            </ul>
+          <ul class="ribbon__set" role="list">
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-cyfair">
+                <img class="ribbon__logo" src="assets/logos/cy-fair-helping-hands.png" alt=""
+                     width="246" height="140" loading="lazy">
+                Cy-Fair Helping Hands
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-mesa">
+                <img class="ribbon__logo" src="assets/logos/mesa-outreach.png" alt=""
+                     width="160" height="140" loading="lazy">
+                MESA Outreach
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-abbas">
+                <img class="ribbon__logo" src="assets/logos/abbas-house.png" alt=""
+                     width="140" height="140" loading="lazy">
+                Abba&rsquo;s House
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-team">
+                <img class="ribbon__logo" src="assets/logos/team-tomball.png" alt=""
+                     width="102" height="140" loading="lazy">
+                Tomball Emergency Assistance Ministries
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-fortbend">
+                <img class="ribbon__logo" src="assets/logos/fort-bend-seniors.png" alt=""
+                     width="420" height="101" loading="lazy">
+                Fort Bend Seniors Meals on Wheels
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-seton">
+                St. Elizabeth Ann Seton Catholic Church
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-parkcreek">
+                <img class="ribbon__logo" src="assets/logos/park-creek.png" alt=""
+                     width="343" height="140" loading="lazy">
+                Park Creek Active Living
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-trini">
+                Trini Mendenhall Community Center
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-stanthonys">
+                St. Anthony&rsquo;s Bread Food Pantry
+              </button>
+            </li>
+            </ul>
+          <ul class="ribbon__set" role="list">
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-cyfair">
+                <img class="ribbon__logo" src="assets/logos/cy-fair-helping-hands.png" alt=""
+                     width="246" height="140" loading="lazy">
+                Cy-Fair Helping Hands
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-mesa">
+                <img class="ribbon__logo" src="assets/logos/mesa-outreach.png" alt=""
+                     width="160" height="140" loading="lazy">
+                MESA Outreach
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-abbas">
+                <img class="ribbon__logo" src="assets/logos/abbas-house.png" alt=""
+                     width="140" height="140" loading="lazy">
+                Abba&rsquo;s House
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-team">
+                <img class="ribbon__logo" src="assets/logos/team-tomball.png" alt=""
+                     width="102" height="140" loading="lazy">
+                Tomball Emergency Assistance Ministries
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-fortbend">
+                <img class="ribbon__logo" src="assets/logos/fort-bend-seniors.png" alt=""
+                     width="420" height="101" loading="lazy">
+                Fort Bend Seniors Meals on Wheels
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-seton">
+                St. Elizabeth Ann Seton Catholic Church
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-parkcreek">
+                <img class="ribbon__logo" src="assets/logos/park-creek.png" alt=""
+                     width="343" height="140" loading="lazy">
+                Park Creek Active Living
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-trini">
+                Trini Mendenhall Community Center
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-stanthonys">
+                St. Anthony&rsquo;s Bread Food Pantry
+              </button>
+            </li>
+            </ul>
+                  </div>
+        </div>
+
+        <button class="ribbon__arrow ribbon__arrow--next" type="button" tabindex="-1" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="wide">
+        <!-- data-more is the number of confirmed partners without a card yet.
+             Lower it (and edit the line under the grid) as cards are added. -->
+        <ul class="partners" role="list" data-more="2" data-reveal>
+
+          <li class="partner">
+            <a class="pcard" href="#p-cyfair" data-opens="p-cyfair">
+              <img class="pcard__logo" src="assets/logos/cy-fair-helping-hands.png" alt=""
+                   width="246" height="140" loading="lazy">
+              <span class="pcard__name">Cy-Fair Helping Hands</span>
+              <span class="pcard__what">Food pantry and emergency assistance</span>
+              <span class="pcard__city">Houston, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <li class="partner">
+            <a class="pcard" href="#p-mesa" data-opens="p-mesa">
+              <img class="pcard__logo" src="assets/logos/mesa-outreach.png" alt=""
+                   width="160" height="140" loading="lazy">
+              <span class="pcard__name">MESA Outreach</span>
+              <span class="pcard__what">Food pantry and community outreach</span>
+              <span class="pcard__city">Houston, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <li class="partner">
+            <a class="pcard" href="#p-abbas" data-opens="p-abbas">
+              <img class="pcard__logo" src="assets/logos/abbas-house.png" alt=""
+                   width="140" height="140" loading="lazy">
+              <span class="pcard__name">Abba&rsquo;s House</span>
+              <span class="pcard__what">Refugee and newcomer services</span>
+              <span class="pcard__city">Houston, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <li class="partner">
+            <a class="pcard" href="#p-team" data-opens="p-team">
+              <img class="pcard__logo" src="assets/logos/team-tomball.png" alt=""
+                   width="102" height="140" loading="lazy">
+              <span class="pcard__name">Tomball Emergency Assistance Ministries</span>
+              <span class="pcard__what">Food pantry and emergency assistance</span>
+              <span class="pcard__city">Tomball, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <li class="partner">
+            <a class="pcard" href="#p-fortbend" data-opens="p-fortbend">
+              <img class="pcard__logo" src="assets/logos/fort-bend-seniors.png" alt=""
+                   width="420" height="101" loading="lazy">
+              <span class="pcard__name">Fort Bend Seniors Meals on Wheels</span>
+              <span class="pcard__what">Senior meals and senior centers</span>
+              <span class="pcard__city">Rosenberg, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <li class="partner">
+            <a class="pcard" href="#p-seton" data-opens="p-seton">
+              <span class="pcard__logo" aria-hidden="true">SE</span>
+              <span class="pcard__name">St. Elizabeth Ann Seton Catholic Church</span>
+              <span class="pcard__what">Parish and community events</span>
+              <span class="pcard__city">Houston, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <li class="partner">
+            <a class="pcard" href="#p-parkcreek" data-opens="p-parkcreek">
+              <img class="pcard__logo" src="assets/logos/park-creek.png" alt=""
+                   width="343" height="140" loading="lazy">
+              <span class="pcard__name">Park Creek Active Living</span>
+              <span class="pcard__what">Independent living retirement community</span>
+              <span class="pcard__city">Cypress, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <li class="partner">
+            <a class="pcard" href="#p-trini" data-opens="p-trini">
+              <span class="pcard__logo" aria-hidden="true">TMC</span>
+              <span class="pcard__name">Trini Mendenhall Community Center</span>
+              <span class="pcard__what">County community center</span>
+              <span class="pcard__city">Houston, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <li class="partner">
+            <a class="pcard" href="#p-stanthonys" data-opens="p-stanthonys">
+              <span class="pcard__logo" aria-hidden="true">SAB</span>
+              <span class="pcard__name">St. Anthony&rsquo;s Bread Food Pantry</span>
+              <span class="pcard__what">Food pantry</span>
+              <span class="pcard__city">The Woodlands, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <!-- ADD A NEW PARTNER HERE: one <li> with its .pcard, one matching
+               .pdetail panel below sharing the same id, and the name in both
+               ribbon lists above. -->
+        </ul>
+        <p class="partners__more">Two more partners will be added to this list soon.</p>
+
+        <!-- THE PANELS. They are ordinary blocks on the page, and the script
+             lifts the one you asked for into a <dialog> and puts it back when
+             you close it. With the script off they stay where they are, open
+             and readable, and the card links are plain jump links to them —
+             which is rule 4 doing its job. -->
+        <div class="pdetails">
+
+        <div class="pdetail" id="p-cyfair" aria-labelledby="h-cyfair">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <img class="pdetail__logo" src="assets/logos/cy-fair-helping-hands.png" alt=""
+               width="246" height="140" loading="lazy">
+
+          <p class="pdetail__kind">Food pantry and emergency assistance</p>
+          <h3 class="pdetail__name" id="h-cyfair">Cy-Fair Helping Hands</h3>
+          <p class="pdetail__city">Houston, TX</p>
+
+          <!-- THE IMPACT BOX LEADS. Its totals are summed by the script from
+               the dated distributions below, so it cannot claim something
+               those rows do not. -->
+          <div class="impact">
+            <p class="impact__n" data-sum="total">530</p>
+            <p class="impact__u">guides handed out, over
+               <span data-sum="drops">3</span>
+               distributions</p>
+            <ul class="impact__langs" role="list">
+              <li>
+                <span class="key__code">EN</span>
+                <span class="impact__ln">285</span>
+                <span class="impact__lw">English</span>
+              </li>
+              <li>
+                <span class="key__code">ES</span>
+                <span class="impact__ln">245</span>
+                <span class="impact__lw">Spanish</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>A food pantry and emergency assistance program serving families across northwest Harris County.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Anyone in the area with a need for food.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://www.cyfairhelpinghands.org/">cyfairhelpinghands.org</a></p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>When we have been</h4>
+            <ul class="drops" role="list">
+                <li>
+                  <p class="drop__when"><time datetime="2026-09-05">September 5, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">160</p>
+                    <p class="drop__unit">guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">90</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">ES</span>
+                      <p class="tally__part">70</p>
+                      <span class="key__lang">Spanish</span>
+                    </span>
+                  </div>
+                </li>
+                <li>
+                  <p class="drop__when"><time datetime="2026-10-17">October 17, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">220</p>
+                    <p class="drop__unit">guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">120</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">ES</span>
+                      <p class="tally__part">100</p>
+                      <span class="key__lang">Spanish</span>
+                    </span>
+                  </div>
+                </li>
+                <li>
+                  <p class="drop__when"><time datetime="2026-12-19">December 19, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">150</p>
+                    <p class="drop__unit">lab report guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">75</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">ES</span>
+                      <p class="tally__part">75</p>
+                      <span class="key__lang">Spanish</span>
+                    </span>
+                  </div>
+                </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pdetail" id="p-mesa" aria-labelledby="h-mesa">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <img class="pdetail__logo" src="assets/logos/mesa-outreach.png" alt=""
+               width="160" height="140" loading="lazy">
+
+          <p class="pdetail__kind">Food pantry and community outreach</p>
+          <h3 class="pdetail__name" id="h-mesa">MESA Outreach</h3>
+          <p class="pdetail__city">Houston, TX</p>
+
+          <!-- THE IMPACT BOX LEADS. Its totals are summed by the script from
+               the dated distributions below, so it cannot claim something
+               those rows do not. -->
+          <div class="impact">
+            <p class="impact__n" data-sum="total">80</p>
+            <p class="impact__u">guides handed out, over
+               <span data-sum="drops">2</span>
+               distributions</p>
+            <ul class="impact__langs" role="list">
+              <li>
+                <span class="key__code">EN</span>
+                <span class="impact__ln">62</span>
+                <span class="impact__lw">English</span>
+              </li>
+              <li>
+                <span class="key__code">ES</span>
+                <span class="impact__ln">18</span>
+                <span class="impact__lw">Spanish</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>A northwest Houston food pantry and outreach organization, founded in 2009 and renamed MESA &mdash; Spanish for &ldquo;table&rdquo; &mdash; in 2016.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Families across eight ZIP codes, through one of the few evening pantries in Harris County.</p>
+          </div>
+          <div class="pdetail__block">
+            <h4>Where they are</h4>
+            <p class="pdetail__addr">Pantry on the campus of Bear Creek United Methodist Church, Houston, TX<br><span class="pdetail__fine">Mail: PO Box 841075, Houston, TX 77284</span></p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://www.mesa-outreach.org/">mesa-outreach.org</a></p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>When we have been</h4>
+            <ul class="drops" role="list">
+                <li>
+                  <p class="drop__when"><time datetime="2026-09-22">September 22, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">40</p>
+                    <p class="drop__unit">guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">22</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">ES</span>
+                      <p class="tally__part">18</p>
+                      <span class="key__lang">Spanish</span>
+                    </span>
+                  </div>
+                </li>
+                <li>
+                  <p class="drop__when"><time datetime="2026-10-22">October 22, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">40</p>
+                    <p class="drop__unit">guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">40</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                  </div>
+                </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pdetail" id="p-abbas" aria-labelledby="h-abbas">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <img class="pdetail__logo" src="assets/logos/abbas-house.png" alt=""
+               width="140" height="140" loading="lazy">
+
+          <p class="pdetail__kind">Refugee and newcomer services</p>
+          <h3 class="pdetail__name" id="h-abbas">Abba&rsquo;s House</h3>
+          <p class="pdetail__city">Houston, TX</p>
+
+          <!-- THE IMPACT BOX LEADS. Its totals are summed by the script from
+               the dated distributions below, so it cannot claim something
+               those rows do not. -->
+          <div class="impact">
+            <p class="impact__n" data-sum="total">18</p>
+            <p class="impact__u">guides handed out, over
+               <span data-sum="drops">1</span>
+               distribution</p>
+            <ul class="impact__langs" role="list">
+              <li>
+                <span class="key__code">EN</span>
+                <span class="impact__ln">8</span>
+                <span class="impact__lw">English</span>
+              </li>
+              <li>
+                <span class="key__code">ES</span>
+                <span class="impact__ln">5</span>
+                <span class="impact__lw">Spanish</span>
+              </li>
+              <li>
+                <span class="key__code">TR</span>
+                <span class="impact__ln">2</span>
+                <span class="impact__lw">Turkish</span>
+              </li>
+              <li>
+                <span class="key__code">FA</span>
+                <span class="impact__ln">3</span>
+                <span class="impact__lw">Persian</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>Support for refugee and newcomer families settling in the Houston area.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Refugee and immigrant families, in several languages.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://abbashousetexas.com/">abbashousetexas.com</a></p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>When we have been</h4>
+            <ul class="drops" role="list">
+                <li>
+                  <p class="drop__when"><time datetime="2026-09-21">September 21, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">18</p>
+                    <p class="drop__unit">guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">8</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">ES</span>
+                      <p class="tally__part">5</p>
+                      <span class="key__lang">Spanish</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">TR</span>
+                      <p class="tally__part">2</p>
+                      <span class="key__lang">Turkish</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">FA</span>
+                      <p class="tally__part">3</p>
+                      <span class="key__lang">Persian</span>
+                    </span>
+                  </div>
+                </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pdetail" id="p-team" aria-labelledby="h-team">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <img class="pdetail__logo" src="assets/logos/team-tomball.png" alt=""
+               width="102" height="140" loading="lazy">
+
+          <p class="pdetail__kind">Food pantry and emergency assistance</p>
+          <h3 class="pdetail__name" id="h-team">Tomball Emergency Assistance Ministries</h3>
+          <p class="pdetail__city">Tomball, TX</p>
+
+          <!-- THE IMPACT BOX LEADS. Its totals are summed by the script from
+               the dated distributions below, so it cannot claim something
+               those rows do not. -->
+          <div class="impact">
+            <p class="impact__n" data-sum="total">10</p>
+            <p class="impact__u">guides handed out, over
+               <span data-sum="drops">1</span>
+               distribution</p>
+            <ul class="impact__langs" role="list">
+              <li>
+                <span class="key__code">EN</span>
+                <span class="impact__ln">10</span>
+                <span class="impact__lw">English</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>Known as TEAM. A food pantry, resale shop and emergency assistance ministry in Tomball.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Families needing short-term help with food, clothing, rent, utilities or prescriptions.</p>
+          </div>
+          <div class="pdetail__block">
+            <h4>Where they are</h4>
+            <p class="pdetail__addr">300 W. Main St.<br>Tomball, TX 77375</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://teamtomball.com/">teamtomball.com</a></p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>When we have been</h4>
+            <ul class="drops" role="list">
+                <li>
+                  <p class="drop__when"><time datetime="2026-10-13">October 13, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">10</p>
+                    <p class="drop__unit">guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">10</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                  </div>
+                </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pdetail" id="p-fortbend" aria-labelledby="h-fortbend">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <img class="pdetail__logo" src="assets/logos/fort-bend-seniors.png" alt=""
+               width="420" height="101" loading="lazy">
+
+          <p class="pdetail__kind">Senior meals and senior centers</p>
+          <h3 class="pdetail__name" id="h-fortbend">Fort Bend Seniors Meals on Wheels</h3>
+          <p class="pdetail__city">Rosenberg, TX</p>
+
+          <!-- THE IMPACT BOX LEADS. Its totals are summed by the script from
+               the dated distributions below, so it cannot claim something
+               those rows do not. -->
+          <div class="impact">
+            <p class="impact__n" data-sum="total">150</p>
+            <p class="impact__u">guides handed out, over
+               <span data-sum="drops">1</span>
+               distribution</p>
+            <ul class="impact__langs" role="list">
+              <li>
+                <span class="key__code">EN</span>
+                <span class="impact__ln">135</span>
+                <span class="impact__lw">English</span>
+              </li>
+              <li>
+                <span class="key__code">ES</span>
+                <span class="impact__ln">15</span>
+                <span class="impact__lw">Spanish</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>Home-delivered meals and congregate senior centers across Fort Bend and Waller Counties.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Adults 60 and over, regardless of income.</p>
+          </div>
+          <div class="pdetail__block">
+            <h4>Where they are</h4>
+            <p class="pdetail__addr">1330 Band Road<br>Rosenberg, TX 77471</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://www.fortbendseniors.org/">fortbendseniors.org</a></p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>When we have been</h4>
+            <ul class="drops" role="list">
+                <li>
+                  <p class="drop__when"><time datetime="2026-10-23">October 23, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">150</p>
+                    <p class="drop__unit">guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">135</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">ES</span>
+                      <p class="tally__part">15</p>
+                      <span class="key__lang">Spanish</span>
+                    </span>
+                  </div>
+                </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pdetail" id="p-seton" aria-labelledby="h-seton">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <p class="pdetail__kind">Parish and community events</p>
+          <h3 class="pdetail__name" id="h-seton">St. Elizabeth Ann Seton Catholic Church</h3>
+          <p class="pdetail__city">Houston, TX</p>
+
+          <!-- THE IMPACT BOX LEADS. Its totals are summed by the script from
+               the dated distributions below, so it cannot claim something
+               those rows do not. -->
+          <div class="impact">
+            <p class="impact__n" data-sum="total">145</p>
+            <p class="impact__u">guides handed out, over
+               <span data-sum="drops">1</span>
+               distribution</p>
+            <ul class="impact__langs" role="list">
+              <li>
+                <span class="key__code">EN</span>
+                <span class="impact__ln">30</span>
+                <span class="impact__lw">English</span>
+              </li>
+              <li>
+                <span class="key__code">ES</span>
+                <span class="impact__ln">15</span>
+                <span class="impact__lw">Spanish</span>
+              </li>
+              <li>
+                <span class="key__code">VI</span>
+                <span class="impact__ln">100</span>
+                <span class="impact__lw">Vietnamese</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>A Houston parish whose fall festival runs a first aid station for the people who come through.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Parishioners and neighbors at parish events, in several languages.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://seascatholic.org/">seascatholic.org</a></p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>When we have been</h4>
+            <ul class="drops" role="list">
+                <li>
+                  <p class="drop__when"><time datetime="2026-10-22">October 22, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">145</p>
+                    <p class="drop__unit">guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">30</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">ES</span>
+                      <p class="tally__part">15</p>
+                      <span class="key__lang">Spanish</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">VI</span>
+                      <p class="tally__part">100</p>
+                      <span class="key__lang">Vietnamese</span>
+                    </span>
+                  </div>
+                  <p class="drop__note">At the fall festival first aid station.</p>
+                </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pdetail" id="p-parkcreek" aria-labelledby="h-parkcreek">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <img class="pdetail__logo" src="assets/logos/park-creek.png" alt=""
+               width="343" height="140" loading="lazy">
+
+          <p class="pdetail__kind">Independent living retirement community</p>
+          <h3 class="pdetail__name" id="h-parkcreek">Park Creek Active Living</h3>
+          <p class="pdetail__city">Cypress, TX</p>
+
+          <!-- THE IMPACT BOX LEADS. Its totals are summed by the script from
+               the dated distributions below, so it cannot claim something
+               those rows do not. -->
+          <div class="impact">
+            <p class="impact__n" data-sum="total">15</p>
+            <p class="impact__u">guides handed out, over
+               <span data-sum="drops">1</span>
+               distribution</p>
+            <p class="impact__shops">1 workshop held here</p>
+            <ul class="impact__langs" role="list">
+              <li>
+                <span class="key__code">EN</span>
+                <span class="impact__ln">15</span>
+                <span class="impact__lw">English</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>A maintenance-free retirement community on Huffmeister Road, with
+               apartments from studios to two bedrooms. Mowing, landscaping,
+               repairs and housekeeping are covered, and there is all-day
+               dining, a fitness center, a salon and a wellness program on
+               site.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Older adults living independently. Personal care providers are
+               available on site for residents who come to need them, and the
+               community also takes short-term respite stays after an illness,
+               an injury or a hospital visit.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Where they are</h4>
+            <p class="pdetail__addr">16718 Huffmeister Road<br>Cypress, TX 77429</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://parkcreekactiveliving.com/">parkcreekactiveliving.com</a></p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>When we have been</h4>
+            <ul class="drops" role="list">
+                <li>
+                  <p class="drop__when"><time datetime="2026-10-22">October 22, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">15</p>
+                    <p class="drop__unit">guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">15</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                  </div>
+                  <p class="drop__workshop">Included a workshop</p>
+                </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pdetail" id="p-trini" aria-labelledby="h-trini">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <p class="pdetail__kind">County community center</p>
+          <h3 class="pdetail__name" id="h-trini">Trini Mendenhall Community Center</h3>
+          <p class="pdetail__city">Houston, TX</p>
+
+          <!-- THE IMPACT BOX LEADS. Its totals are summed by the script from
+               the dated distributions below, so it cannot claim something
+               those rows do not. -->
+          <div class="impact">
+            <p class="impact__n" data-sum="total">150</p>
+            <p class="impact__u">guides handed out, over
+               <span data-sum="drops">1</span>
+               distribution</p>
+            <ul class="impact__langs" role="list">
+              <li>
+                <span class="key__code">EN</span>
+                <span class="impact__ln">50</span>
+                <span class="impact__lw">English</span>
+              </li>
+              <li>
+                <span class="key__code">ES</span>
+                <span class="impact__ln">50</span>
+                <span class="impact__lw">Spanish</span>
+              </li>
+              <li>
+                <span class="key__code">TR</span>
+                <span class="impact__ln">50</span>
+                <span class="impact__lw">Turkish</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>One of eight community centers run by Harris County Precinct 3,
+               open to the public six days a week.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Neighbors across west Houston.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Where they are</h4>
+            <p class="pdetail__addr">1414 Wirt Road<br>Houston, TX 77055</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://www.pct3.com/Explore/Community-Centers">pct3.com</a></p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>When we have been</h4>
+            <ul class="drops" role="list">
+                <li>
+                  <p class="drop__when"><time datetime="2026-10-29">October 29, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">150</p>
+                    <p class="drop__unit">guides handed&nbsp;out</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                  <div class="drop__key">
+                    <span class="key">
+                      <span class="key__code">EN</span>
+                      <p class="tally__part">50</p>
+                      <span class="key__lang">English</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">ES</span>
+                      <p class="tally__part">50</p>
+                      <span class="key__lang">Spanish</span>
+                    </span>
+                    <span class="key">
+                      <span class="key__code">TR</span>
+                      <p class="tally__part">50</p>
+                      <span class="key__lang">Turkish</span>
+                    </span>
+                  </div>
+                </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pdetail" id="p-stanthonys" aria-labelledby="h-stanthonys">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <p class="pdetail__kind">Food pantry</p>
+          <h3 class="pdetail__name" id="h-stanthonys">St. Anthony&rsquo;s Bread Food Pantry</h3>
+          <p class="pdetail__city">The Woodlands, TX</p>
+
+          <div class="impact">
+            <p class="impact__n" data-sum="total">1,000</p>
+            <p class="impact__u">guides delivered, in
+               <span data-sum="drops">1</span>
+               shipment</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>The food pantry of St. Anthony of Padua Catholic Church, serving thousands of families every month.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Families living in Montgomery County. Their site lists the ZIP codes they cover.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Where they are</h4>
+            <p class="pdetail__addr">7985 Bay Branch Dr.<br>Spring, TX 77382</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://www.ap.church/need-help/food-pantry">ap.church/need-help/food-pantry</a></p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>What we have sent</h4>
+            <ul class="drops" role="list">
+                <li>
+                  <p class="drop__when">Mailed <time datetime="2026-12-01">December 1</time>, delivered <time datetime="2026-12-03">December 3, 2026</time></p>
+                  <div class="drop__fig">
+                    <p class="tally__n">1,000</p>
+                    <p class="drop__unit">guides delivered</p>
+                  </div>
+                  <div class="drop__bar" aria-hidden="true" hidden></div>
+                </li>
+            </ul>
+          </div>
+        </div>
+
+        </div>
+
+        <div class="where__ask" id="become-a-partner" data-reveal>
+          <p class="where__ask-text">
+            If you run a pantry, a clinic waiting room, a library or a senior
+            center, we will send you guides to put on your front desk. Free,
+            printed or as files you print yourself.
+          </p>
+          <p class="act">
+            <a class="action action--solid"
+               href="mailto:medliterateofficial@gmail.com?subject=Becoming%20a%20MedLit%20partner"
+               data-goatcounter-click="partner-email">
+              Become a partner
+            </a>
+            <span class="act__fine">medliterateofficial@gmail.com</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wide foot__inner">
+
+      <div class="foot__brand">
+        <!-- The wordmark is navy, so it sits on a white chip rather than
+             straight on the navy footer, where it would disappear. -->
+        <span class="foot__chip">
+          <img src="assets/medlit-logo.png" alt="MedLit" width="398" height="420">
+        </span>
+        <p class="foot__tagline">health made understandable.</p>
+        <p class="foot__founders">Founded in May 2026 by four students: Amarechi Okorafor, Prachi Padhy, Jayden Lin, and Jefferson Le.</p>
+      </div>
+
+      <div class="foot__contact">
+        <h2>Contact</h2>
+        <!-- The marks are decorative — every link still carries its full text
+             label, so nothing depends on reading an icon. -->
+        <ul role="list">
+          <li>
+            <a href="mailto:medliterateofficial@gmail.com">
+              <svg class="foot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+                <path d="m3.2 6.4 8.8 6.1 8.8-6.1"/>
+              </svg>
+              medliterateofficial@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/med.literate/">
+              <svg class="foot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/>
+                <circle cx="12" cy="12" r="4.1"/>
+                <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/>
+              </svg>
+              Instagram: @med.literate
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@med.literate">
+              <svg class="foot__icon" viewBox="0 0 24 24" fill="currentColor"
+                   aria-hidden="true" focusable="false">
+                <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5
+                         2.59 2.59 0 1 1 .77-5.06V9.7a5.67 5.67 0 0 0-.77-.05A5.67 5.67 0 1 0
+                         15.54 15.3V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48Z"/>
+              </svg>
+              TikTok: @med.literate
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="wide">
+      <p class="foot__note">
+        MedLit provides general health education, not medical advice. Always talk to
+        your doctor or pharmacist about your specific medications.
+      </p>
+    </div>
+  </footer>
+
+  <script src="site.js?v=43" onerror="document.documentElement.className=''"></script>
+
+  <!-- Visit and download counts through GoatCounter: no cookies, no personal
+       data. To count a link, add data-goatcounter-click="some-name". -->
+  <script data-goatcounter="https://medlit.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+
+</body>
+</html>

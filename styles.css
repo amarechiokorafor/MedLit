@@ -61,6 +61,7 @@
    23. Start a chapter — chapter.html
    24. In the news, what's coming up
    25. Section spacing
+   26. Page titles
    ========================================================================== */
 
 /* ---------- 1. Fonts ------------------------------------------------------
@@ -394,7 +395,7 @@ a:hover { color: var(--navy-deep); }
   color: var(--navy); border-bottom-color: var(--amber);
 }
 
-/* The phone menu. The script adds .topnav--folds; without it the links are
+/* The phone menu. Only folds when scripts run (.js); otherwise the links are
    always shown. */
 .menu {
   display: none; min-height: 44px; padding: .4rem 1.1rem;
@@ -405,14 +406,16 @@ a:hover { color: var(--navy-deep); }
 .menu[aria-expanded="true"] { background: var(--navy); color: var(--stock); }
 /* 1200px: below this the six links no longer fit beside the logo. */
 @media (max-width: 75rem) {
-  .menu { display: inline-block; }
+  .js .menu { display: inline-block; }
   .brand { flex: 1; min-width: 0; }
-  .topnav--folds { display: none; flex-basis: 100%; }
-  .topnav--folds.is-open { display: block; }
-  .topnav--folds ul { display: block; }
-  .topnav--folds li { border-top: 1px solid var(--rule); }
-  .topnav--folds a { display: flex; min-height: 48px; }
+  .js .topnav { display: none; flex-basis: 100%; }
+  .js .topnav.is-open { display: block; }
+  .js .topnav ul { display: block; }
+  .js .topnav li { border-top: 1px solid var(--rule); }
+  .js .topnav a { display: flex; min-height: 48px; }
 }
+
+.topnav a[aria-current="page"] { color: var(--navy); border-bottom-color: var(--amber); }
 
 /* ---------- 8. Hero — photograph with the claim over it ------------------
    A real <img>, not a CSS background, so it gets fetchpriority and a
@@ -1810,3 +1813,10 @@ img.pcard__logo, .pdetail__logo {
 main h2 { margin-bottom: 1.75rem; }
 .voices__head h2 { margin-bottom: 0; }
 .events { border-top: 1px solid var(--rule); }
+
+/* ---------- 26. Page titles ----------------------------------------------
+   The first heading on each page after the front one. */
+.guides h1, .where h1, .workshops h1 { margin-bottom: 1.25rem; }
+.does__more { margin-top: .6rem; }
+.does__more a { font-weight: 700; }
+.facts dd a { display: inline-block; padding-block: .3rem; margin-block: -.3rem; }

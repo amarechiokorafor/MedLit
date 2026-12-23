@@ -21,6 +21,10 @@ touched:
      word "percent" spelled out is fine — the "What we measure" band uses it to
      state the rule.
 
+  3. THE HOME PAGE COUNTS MUST MATCH the deliveries on partners.html.
+
+  4. EVERY PAGE HAS THE SAME MENU.
+
 Run it locally the same way CI does:  python3 .github/scripts/check_numbers.py
 Exits 0 when clean, 1 with an explanation when not.
 """
@@ -29,7 +33,8 @@ import re
 import sys
 from pathlib import Path
 
-PAGE = Path(__file__).resolve().parents[2] / "index.html"
+ROOT = Path(__file__).resolve().parents[2]
+PAGE = ROOT / "partners.html"   # every dated delivery lives here
 
 
 def visible_text(html: str) -> str:
@@ -86,13 +91,47 @@ def main() -> int:
                 "half-written."
             )
 
-    # --- 2. no bare percentage ----------------------------------------------
-    bare = re.findall(r"\d[\d,.]*\s*%", visible_text(html))
-    if bare:
-        failures.append(
-            "Bare percentage in the visible text: {}. The denominator is not "
-            'optional — write "16 of 23", never "70%".'.format(", ".join(bare))
-        )
+    # --- 2. no bare percentage, on any page ---------------------------------
+    pages = sorted(ROOT.glob("*.html"))
+    for page in pages:
+        bare = re.findall(r"\d[\d,.]*\s*%", visible_text(page.read_text(encoding="utf-8")))
+        if bare:
+            failures.append(
+                "Bare percentage in the visible text of {}: {}. The denominator is "
+                'not optional: write "16 of 23", never "70%".'.format(
+                    page.name, ", ".join(bare))
+            )
+
+    # --- 3. the home page counts match partners.html ------------------------
+    live = re.sub(r"<!--.*?-->", " ", html, flags=re.S)
+    more = re.search(r'data-more="(\d+)"', live)
+    actual = {
+        "guides": sum(int(n.replace(",", ""))
+                      for n in re.findall(r'class="tally__n">([\d,]+)<', live)),
+        "partners": len(re.findall(r'<li class="partner">', live))
+                    + (int(more.group(1)) if more else 0),
+        "languages": len(set(re.findall(r'class="key__code">([A-Z]+)<', live))),
+        "workshops": len(re.findall(r'class="drop__workshop"', live)),
+    }
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    for name, want in actual.items():
+        shown = re.search(r'data-count="%s">([\d,]+)<' % name, home)
+        got = int(shown.group(1).replace(",", "")) if shown else None
+        if got != want:
+            failures.append(
+                "The home page says {} {}, but partners.html adds up to {}. "
+                "Update the number in index.html.".format(got, name, want)
+            )
+
+    # --- 4. the same menu everywhere ----------------------------------------
+    menus = {}
+    for page in pages:
+        nav = re.search(r'<nav class="topnav".*?</nav>', page.read_text(encoding="utf-8"), re.S)
+        text = nav.group(0).replace(' aria-current="page"', "") if nav else "none"
+        menus.setdefault(text, []).append(page.name)
+    if len(menus) > 1:
+        failures.append("The menu is not the same on every page: {}.".format(
+            " / ".join(", ".join(names) for names in menus.values())))
 
     if failures:
         print("check_numbers: FAIL\n")
@@ -100,7 +139,7 @@ def main() -> int:
             print("  - " + f + "\n")
         return 1
 
-    print("check_numbers: every split adds up and no bare percentage is published.")
+    print("check_numbers: splits, home page counts, percentages and menus are all fine.")
     return 0
 
 

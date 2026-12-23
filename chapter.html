@@ -9,13 +9,13 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <link rel="canonical" href="https://medliterate.org/chapter.html">
+  <link rel="canonical" href="https://medliterate.org/chapter">
   <meta name="theme-color" content="#f4a838">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MedLit">
   <meta property="og:title" content="Start a MedLit chapter">
-  <meta property="og:description" content="Free guides, a starter kit, and the forms you need to sign up volunteers and tell us what you handed out.">
-  <meta property="og:url" content="https://medliterate.org/chapter.html">
+  <meta property="og:description" content="Start a MedLit chapter where you are. Free guides, a starter kit, and the forms you need to sign up volunteers and tell us what you handed out.">
+  <meta property="og:url" content="https://medliterate.org/chapter">
   <meta property="og:image" content="https://medliterate.org/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,18 +23,15 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-
-  <!-- Same cache buster as index.html, and it has to stay in step with it.
-       BUMP BOTH TOGETHER whenever styles.css changes, or this page and the
-       front page can end up rendering against two different stylesheets. -->
-  <link rel="stylesheet" href="styles.css?v=42">
-
+  <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
+  <link rel="stylesheet" href="styles.css?v=43">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
 </head>
 
-<!-- Start a chapter. Shares styles.css with index.html. -->
+<!-- The header and footer are the same on every page. Change one, change all;
+     check_numbers.py fails if the menus differ. -->
 <body>
 
   <a class="skip" href="#main">Skip to main content</a>
@@ -42,51 +39,27 @@
   <header class="masthead">
     <div class="wide masthead__inner">
 
-      <a class="brand" href="index.html#top">
+      <a class="brand" href="index.html">
         <img class="brand__mark" src="assets/medlit-logo.png"
-             alt="MedLit" width="398" height="420">
+             alt="MedLit home" width="398" height="420">
         <span class="brand__tagline">health made understandable.</span>
       </a>
 
-      <!-- Every item points back at the front page, because this page has no
-           sections of its own worth jumping to and a nav that mixes
-           same-page anchors with cross-page links is a nav nobody trusts. -->
-      <button class="menu" type="button" aria-expanded="false" aria-controls="topnav" hidden>Menu</button>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
 
-      <nav class="topnav" id="topnav" aria-label="Sections">
+      <nav class="topnav" id="topnav" aria-label="Pages">
         <ul>
-          <li><a href="index.html#what-we-do">What we do</a></li>
-          <li><a href="index.html#guides">Guides</a></li>
-          <li><a href="index.html#partners">Partners</a></li>
-          <li><a href="index.html#workshops">Workshops</a></li>
-          <li><a href="index.html#host">Host a workshop</a></li>
-          <!-- The page you are on. aria-current is the only thing marking it,
-               because a nav item that is styled as "here" but still a link is
-               the pattern everyone already understands. -->
+          <li><a href="about.html">About</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="contact.html">Contact</a></li>
           <li><a href="chapter.html" aria-current="page">Start a chapter</a></li>
         </ul>
       </nav>
 
     </div>
   </header>
-  <!-- Phone menu. Without this script the links are simply always shown. -->
-  <script>
-    (function () {
-      var btn = document.querySelector('.menu'), nav = document.getElementById('topnav');
-      if (!btn || !nav) return;
-      function set(open) {
-        nav.classList.toggle('is-open', open);
-        btn.setAttribute('aria-expanded', open);
-      }
-      btn.hidden = false;
-      nav.classList.add('topnav--folds');
-      btn.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
-      nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); }
-      });
-    })();
-  </script>
 
   <main id="main">
 
@@ -233,7 +206,7 @@
             <span class="act__fine">medliterateofficial@gmail.com</span>
           </p>
           <p class="chead__fine">
-            Not ready to run one? <a href="index.html#volunteer">Volunteering takes an afternoon</a>.
+            Not ready to run one? <a href="contact.html#volunteer">Volunteering takes an afternoon</a>.
           </p>
         </div>
       </div>
@@ -245,6 +218,8 @@
     <div class="wide foot__inner">
 
       <div class="foot__brand">
+        <!-- The wordmark is navy, so it sits on a white chip rather than
+             straight on the navy footer, where it would disappear. -->
         <span class="foot__chip">
           <img src="assets/medlit-logo.png" alt="MedLit" width="398" height="420">
         </span>
@@ -254,6 +229,8 @@
 
       <div class="foot__contact">
         <h2>Contact</h2>
+        <!-- The marks are decorative — every link still carries its full text
+             label, so nothing depends on reading an icon. -->
         <ul role="list">
           <li>
             <a href="mailto:medliterateofficial@gmail.com">
@@ -302,36 +279,10 @@
     </div>
   </footer>
 
-  <script>
-    // The same reveal observer as index.html, and the same contract: delete
-    // this block and every word is still on the page. The catch strips the
-    // `js` flag so the stylesheet stops hiding blocks it may never be told
-    // to reveal.
-    (function () {
-      var root = document.documentElement;
+  <script src="site.js?v=43" onerror="document.documentElement.className=''"></script>
 
-      try {
-        var targets = document.querySelectorAll('[data-reveal]');
-        if (!targets.length) return;
-
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            e.target.style.setProperty('--rv',
-              e.boundingClientRect.top < 0 ? '-20px' : '20px');
-            e.target.classList.toggle('is-in', e.isIntersecting);
-          });
-        }, { rootMargin: '-7% 0px -7% 0px', threshold: 0 });
-
-        Array.prototype.forEach.call(targets, function (t) { io.observe(t); });
-      } catch (err) {
-        root.className = root.className.replace(/\bjs\b/, '');
-      }
-    })();
-  </script>
-
-  <!-- The same counter as index.html, deliberately: one account, both
-       pages. If the endpoint changes there it has to change here too. The
-       note explaining it lives in index.html, next to this same tag. -->
+  <!-- Visit and download counts through GoatCounter: no cookies, no personal
+       data. To count a link, add data-goatcounter-click="some-name". -->
   <script data-goatcounter="https://medlit.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 
