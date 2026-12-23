@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=46">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -36,6 +36,10 @@
 
   <a class="skip" href="#main">Skip to main content</a>
 
+  <!-- THE LINE AT THE TOP. The same on every page. It disappears by itself
+       after data-until. For the next event, change it on every page. -->
+  <p class="notice" data-until="2027-01-12T19:00:00-06:00">Free online panel on January 12. <a href="index.html#events">See how to join</a></p>
+
   <header class="masthead">
     <div class="wide masthead__inner">
 
@@ -45,6 +49,7 @@
         <span class="brand__tagline">health made understandable.</span>
       </a>
 
+      <a class="getguide" href="guides.html">Get a guide</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
 
       <nav class="topnav" id="topnav" aria-label="Pages">
@@ -76,10 +81,10 @@
           </p>
         </div>
         <dl class="facts">
-          <div><dt>Get guides</dt><dd><a href="mailto:medliterateofficial@gmail.com?subject=Becoming%20a%20MedLit%20partner">Become a partner</a></dd></div>
+          <div><dt>Get guides for your group</dt><dd><a href="mailto:medliterateofficial@gmail.com?subject=Becoming%20a%20MedLit%20partner">Become a partner</a></dd></div>
           <div><dt>Host a workshop</dt><dd><a href="mailto:medliterateofficial@gmail.com?subject=Hosting%20a%20free%20MedLit%20workshop">Email us about hosting</a></dd></div>
           <div><dt>Volunteer</dt><dd><a href="#volunteer">See how to help</a></dd></div>
-          <div><dt>Start a chapter</dt><dd><a href="chapter.html">Run MedLit where you are</a></dd></div>
+          <div><dt>Start a chapter</dt><dd><a href="chapter.html">Start one in your city</a></dd></div>
         </dl>
       </div>
     </section>
@@ -89,11 +94,9 @@
       <div class="wide volunteer__grid" data-reveal>
 
         <div class="volunteer__say">
-          <h2 id="volunteer-h">We&rsquo;re looking for volunteers.</h2>
+          <h2 id="volunteer-h">Volunteer with us.</h2>
           <p class="volunteer__lede">
-            People to print guides, get them to a front desk, write them, and read
-            the translations back to us. If you can explain things clearly, or you
-            speak a second language, there is a place for you here.
+            You can print guides, drop them off, write new ones, or check our translations. If you explain things well or speak a second language, we&rsquo;d love your help.
           </p>
           <p class="act">
             <a class="action action--solid" href="https://docs.google.com/forms/d/e/1FAIpQLSfiFyv2s3vsLOwoBu9zVPn5o7HKVHfSNGqbgufhjphpZy_h0g/viewform">
@@ -123,10 +126,10 @@
         </div>
 
         <dl class="facts">
-          <div><dt>Print guides</dt><dd>Run off a stack for a partner's front desk.</dd></div>
-          <div><dt>Drop off guides</dt><dd>Take them to a pantry, a clinic, a library.</dd></div>
-          <div><dt>Check translations</dt><dd>Read a translated guide in your own language and tell us what reads wrong.</dd></div>
-          <div><dt>Write guides</dt><dd>Turn one confusing document into one clear page.</dd></div>
+          <div><dt>Print guides</dt><dd>Print a stack for a partner&rsquo;s front desk.</dd></div>
+          <div><dt>Drop off guides</dt><dd>Take them to a pantry, clinic, or library.</dd></div>
+          <div><dt>Check translations</dt><dd>Read a guide in your language and tell us what sounds wrong.</dd></div>
+          <div><dt>Write guides</dt><dd>Turn a confusing document into one clear page.</dd></div>
         </dl>
 
       </div>
@@ -199,7 +202,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=45" onerror="document.documentElement.className=''"></script>
+  <script src="site.js?v=46" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->

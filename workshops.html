@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=46">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -36,6 +36,10 @@
 
   <a class="skip" href="#main">Skip to main content</a>
 
+  <!-- THE LINE AT THE TOP. The same on every page. It disappears by itself
+       after data-until. For the next event, change it on every page. -->
+  <p class="notice" data-until="2027-01-12T19:00:00-06:00">Free online panel on January 12. <a href="index.html#events">See how to join</a></p>
+
   <header class="masthead">
     <div class="wide masthead__inner">
 
@@ -45,6 +49,7 @@
         <span class="brand__tagline">health made understandable.</span>
       </a>
 
+      <a class="getguide" href="guides.html">Get a guide</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
 
       <nav class="topnav" id="topnav" aria-label="Pages">
@@ -72,18 +77,17 @@
         <div class="workshops__say">
           <h1 id="workshops-h">Free workshops.</h1>
           <p class="workshops__lede">
-            30 to 45-minute interactive sessions at senior communities, libraries,
-            and food pantries, covering how to read prescription labels and lab
-            results.
+            Learn to read a prescription label and a lab report in 30 to 45 minutes. We come to senior communities, libraries, and food pantries.
           </p>
         </div>
 
         <dl class="facts facts--wide">
-          <div><dt>How long</dt><dd>30 to 45 minutes, interactive.</dd></div>
-          <div><dt>Where</dt><dd>Senior communities, libraries, food pantries, community organizations.</dd></div>
-          <div><dt>What we cover</dt><dd>Prescription labels, lab results.</dd></div>
-          <div><dt>What we bring</dt><dd>The materials and the facilitators.</dd></div>
-          <div><dt>What you bring</dt><dd>The room and the people.</dd></div>
+          <div><dt>How long</dt><dd>30 to 45 minutes.</dd></div>
+          <div><dt>Where</dt><dd>Your senior community, library, food pantry, or community group.</dd></div>
+          <div><dt>What we cover</dt><dd>Prescription labels and lab reports.</dd></div>
+          <div><dt>What we bring</dt><dd>The materials and the people to teach.</dd></div>
+          <div><dt>What you bring</dt><dd>A room and a group.</dd></div>
+          <div><dt>Held so far</dt><dd>One, at Park Creek Active Living in Cypress on October 22, 2026.</dd></div>
           <div><dt>Cost</dt><dd><strong>Free. Always.</strong></dd></div>
         </dl>
 
@@ -118,13 +122,10 @@
     <!-- HOST A WORKSHOP -->
     <section class="host" id="host" aria-labelledby="host-h">
       <div class="wide host__grid" data-reveal>
-        <h2 id="host-h">Bring a free workshop to your space.</h2>
+        <h2 id="host-h">Host a free workshop.</h2>
         <div class="host__body">
           <p>
-            If you run a senior community, a library, or a community organization, we
-            would love to visit. We handle the materials and the facilitators. You
-            bring the room and the people. Tell us a little about your group and
-            we&rsquo;ll follow up with dates.
+            Do you run a senior community, library, or community group? We&rsquo;d love to visit. Tell us about your group, and we&rsquo;ll write back with dates.
           </p>
           <p class="act">
             <a class="action action--amber" href="mailto:medliterateofficial@gmail.com?subject=Hosting%20a%20free%20MedLit%20workshop">
@@ -215,7 +216,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=45" onerror="document.documentElement.className=''"></script>
+  <script src="site.js?v=46" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->

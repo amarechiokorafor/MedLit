@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=46">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -32,9 +32,13 @@
 
 <!-- The header and footer are the same on every page. Change one, change all;
      check_numbers.py fails if the menus differ. -->
-<body>
+<body class="shelf-page">
 
   <a class="skip" href="#main">Skip to main content</a>
+
+  <!-- THE LINE AT THE TOP. The same on every page. It disappears by itself
+       after data-until. For the next event, change it on every page. -->
+  <p class="notice" data-until="2027-01-12T19:00:00-06:00">Free online panel on January 12. <a href="index.html#events">See how to join</a></p>
 
   <header class="masthead">
     <div class="wide masthead__inner">
@@ -45,6 +49,7 @@
         <span class="brand__tagline">health made understandable.</span>
       </a>
 
+      <a class="getguide" href="guides.html">Get a guide</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
 
       <nav class="topnav" id="topnav" aria-label="Pages">
@@ -101,7 +106,7 @@
       <div class="wide">
         <div class="guides__head" data-reveal>
           <h1 id="guides-h">Free to read, print, and hand out.</h1>
-          <p class="guides__lede">No sign-up. No email address. No catch.</p>
+          <p class="guides__lede">Pick your language and download. You don&rsquo;t need to sign up.</p>
         </div>
 
         <!-- The filter bar starts hidden and the script at the end of the
@@ -116,7 +121,8 @@
             </svg>
             <label class="hidden" for="sift-q">Search the guides</label>
             <input id="sift-q" class="sift__input" type="search" autocomplete="off"
-                   placeholder="Search the guides — try &ldquo;pills&rdquo; or &ldquo;bloodwork&rdquo;">
+                   placeholder="Search the guides. Try &ldquo;pills&rdquo; or &ldquo;bloodwork.&rdquo;"
+                   data-short="Try &ldquo;pills&rdquo; or &ldquo;bloodwork&rdquo;">
             <button class="sift__clear" type="button" hidden>Clear</button>
           </div>
 
@@ -156,8 +162,7 @@
               <h3><a href="assets/guides/what-does-my-prescription-label-say.pdf"
                      data-goatcounter-click="guide-open-en">What Does My Prescription Label Say?</a></h3>
               <p class="guide__blurb">
-                Every part of a prescription label, explained one piece at a time.
-                Drug name, dose, directions, refills, dates.
+                See what every part of your label means, from the drug name and dose to the refills and dates.
               </p>
               <dl class="facts">
                 <div><dt>Format</dt><dd>PDF, 1 page</dd></div>
@@ -225,8 +230,7 @@
               <h3><a href="assets/guides/how-do-i-read-a-lab-report.pdf"
                      data-goatcounter-click="guide-open-lab-en">How Do I Read a Lab Report?</a></h3>
               <p class="guide__blurb">
-                Your lab report has a structure. Patient details, test name, result,
-                units, reference range, flags. One piece at a time.
+                Find your test, your result, and the reference range. Then see what the flags mean.
               </p>
               <dl class="facts">
                 <div><dt>Format</dt><dd>PDF, 1 page</dd></div>
@@ -360,7 +364,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=45" onerror="document.documentElement.className=''"></script>
+  <script src="site.js?v=46" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->
