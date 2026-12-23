@@ -606,10 +606,10 @@ already does this for MedLit's own wordmark.
 which has to stay bare for `check_numbers.py`. The strip above counts those
 markers, so adding a workshop is one line in one place.
 
-**No map.** A pin per partner needs either a paid tile key or an embedded
-iframe that ships third-party cookies onto a site that currently has none and
-therefore needs no consent banner. Five cards with a city on each do the same
-job today. Revisit it past a dozen partners.
+**The map** on `partners.html` is an inline drawing made from U.S. Census
+outlines, so it loads nothing from outside and sets no cookies. A new partner
+needs a numbered dot and a list row with the same number; the comment above the
+map says how to turn a latitude and longitude into a position.
 
 The partner count on the home page is the number of cards plus `data-more` on
 `<ul class="partners">`, which holds confirmed partners who have no card yet.

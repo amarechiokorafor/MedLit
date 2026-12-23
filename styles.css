@@ -62,6 +62,7 @@
    24. In the news, what's coming up
    25. Section spacing
    26. Page titles
+   27. Partner map
    ========================================================================== */
 
 /* ---------- 1. Fonts ------------------------------------------------------
@@ -1820,3 +1821,35 @@ main h2 { margin-bottom: 1.75rem; }
 .does__more { margin-top: .6rem; }
 .does__more a { font-weight: 700; }
 .facts dd a { display: inline-block; padding-block: .3rem; margin-block: -.3rem; }
+
+/* ---------- 27. Partner map ---------------------------------------------- */
+.map { margin-top: clamp(3rem, 5vw, 4rem); }
+.map__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.map__svg { display: block; width: 100%; height: auto; background: var(--stock-2); border: 1px solid var(--rule); border-radius: var(--r); }
+.map__land { fill: #eef3fc; stroke: #b9c7e4; stroke-width: 1.5; }
+.map__road { fill: none; stroke: #cfd3dc; stroke-width: 2; stroke-linejoin: round; }
+.map__town { font-size: 17px; font-weight: 600; fill: var(--ink-2); paint-order: stroke; stroke: #eef3fc; stroke-width: 5px; stroke-linejoin: round; }
+.map__big { font-size: 24px; font-weight: 700; fill: var(--ink); }
+.map__dot circle { fill: var(--navy); stroke: var(--stock); stroke-width: 2; }
+.map__dot text { fill: var(--stock); font-size: 13px; font-weight: 700; text-anchor: middle; }
+.map__dot:hover circle { fill: var(--amber); }
+.map__dot:hover text { fill: var(--navy-deep); }
+.map__list { list-style: none; border-top: 1px solid var(--rule); }
+.map__list a, .map__phx {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .8rem; align-items: center;
+  min-height: 48px; padding: .5rem 0; border-bottom: 1px solid var(--rule);
+  color: var(--ink); text-decoration: none; line-height: 1.35;
+}
+.map__list a:hover .map__name, .map__phx:hover .map__name { color: var(--navy); text-decoration: underline; }
+.map__n {
+  display: grid; place-items: center; justify-self: center;
+  width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--navy); color: var(--stock); font-size: var(--badge); font-weight: 700;
+}
+.map__name { display: block; font-weight: 700; }
+.map__city { font-size: var(--small); color: var(--ink-2); }
+.map__phx svg { width: 2.2rem; justify-self: center; }
+.map__phx path { fill: #eef3fc; stroke: var(--navy); stroke-width: 2.5; }
+.map__phx circle { fill: var(--amber); stroke: var(--navy-deep); stroke-width: 2; }
+.map__note { margin-top: 1rem; font-size: var(--small); color: var(--ink-2); }
+@media (max-width: 60rem) { .map__grid { grid-template-columns: minmax(0, 1fr); } .map__svg { max-width: 36rem; } }

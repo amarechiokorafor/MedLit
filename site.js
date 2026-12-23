@@ -433,12 +433,12 @@
       // copy the link — rather than swallowing it.
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
       var id = a.getAttribute('data-opens');
-      // Focus returns to the CARD, even when the ribbon opened the panel.
-      // The ribbon's buttons are tabindex="-1" inside an aria-hidden band:
-      // putting focus back on one would park it somewhere a screen reader
-      // has been told does not exist.
-      var back = a.classList.contains('pcard')
-        ? a : (document.querySelector('.pcard[data-opens="' + id + '"]') || a);
+      // Focus returns to the link that was used. The ribbon's buttons and
+      // the map's dots are tabindex="-1" and hidden from screen readers, so
+      // those hand focus to the matching map row or card instead.
+      var twin = a.closest('.map') ? '.map__list a' : '.pcard';
+      var back = a.getAttribute('tabindex') !== '-1'
+        ? a : (document.querySelector(twin + '[data-opens="' + id + '"]') || a);
       if (open(id, back)) e.preventDefault();
     });
   });
