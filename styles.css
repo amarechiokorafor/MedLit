@@ -63,6 +63,7 @@
    25. Section spacing
    26. Page titles
    27. Partner map
+   28. What's new line
    ========================================================================== */
 
 /* ---------- 1. Fonts ------------------------------------------------------
@@ -1853,3 +1854,13 @@ main h2 { margin-bottom: 1.75rem; }
 .map__phx circle { fill: var(--amber); stroke: var(--navy-deep); stroke-width: 2; }
 .map__note { margin-top: 1rem; font-size: var(--small); color: var(--ink-2); }
 @media (max-width: 60rem) { .map__grid { grid-template-columns: minmax(0, 1fr); } .map__svg { max-width: 36rem; } }
+.map__n--online { background: var(--stock); color: var(--navy); border: 2px solid var(--navy); }
+
+/* ---------- 28. What's new line ------------------------------------------ */
+.whatsnew {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .9rem;
+  margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
+}
+.whatsnew__tag { font-size: var(--small); font-weight: 700; color: var(--navy); }
+
+.csteps__link { display: inline-block; padding-block: .3rem; font-weight: 600; color: var(--navy); }
