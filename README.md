@@ -133,9 +133,9 @@ For the next event:
   whenever a number changes.
 - **The guide picker** is a plain list of links (`.picker__all`) that the script
   turns into buttons. To add a guide, copy one `<li>`.
-- **Heard That Word?** is built but off. The words need a licensed health
-  professional's check first. To turn it on, change `data-live="no"` to `"yes"`
-  on `<section id="word">`. One line per day of the month.
+- **Heard That Word?** shows one word for each day of the month, one line per
+  word. A licensed health professional checks any new or changed word first. To
+  turn it off, change `data-live="yes"` to `"no"` on `<section id="word">`.
 
 ## In the news
 
