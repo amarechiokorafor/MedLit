@@ -611,9 +611,11 @@ outlines, so it loads nothing from outside and sets no cookies. A new partner
 needs a numbered dot and a list row with the same number; the comment above the
 map says how to turn a latitude and longitude into a position.
 
-The partner count on the home page is the number of cards plus `data-more` on
-`<ul class="partners">`, which holds confirmed partners who have no card yet.
-Lower it as cards are added, and remove the line under the grid at zero.
+The partner count on the home page is the number of cards. For a confirmed
+partner with no card yet, put `data-more="1"` on `<ul class="partners">`.
+
+**The "What's new" line** is under the counts in `index.html`. Change the month
+and the sentence every month.
 
 ## The ribbon
 

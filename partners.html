@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
-  <link rel="stylesheet" href="styles.css?v=44">
+  <link rel="stylesheet" href="styles.css?v=45">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -176,7 +176,25 @@
                 St. Anthony&rsquo;s Bread Food Pantry
               </button>
             </li>
-            </ul>
+              <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-mcfb">
+                Montgomery County Food Bank
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-medsearchr">
+                MedSearchr
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-bbush">
+                Barbara Bush Branch Library
+              </button>
+            </li>
+          </ul>
           <ul class="ribbon__set" role="list">
             <li>
               <button class="ribbon__name" type="button" tabindex="-1"
@@ -244,7 +262,25 @@
                 St. Anthony&rsquo;s Bread Food Pantry
               </button>
             </li>
-            </ul>
+              <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-mcfb">
+                Montgomery County Food Bank
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-medsearchr">
+                MedSearchr
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-bbush">
+                Barbara Bush Branch Library
+              </button>
+            </li>
+          </ul>
           <ul class="ribbon__set" role="list">
             <li>
               <button class="ribbon__name" type="button" tabindex="-1"
@@ -312,7 +348,25 @@
                 St. Anthony&rsquo;s Bread Food Pantry
               </button>
             </li>
-            </ul>
+              <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-mcfb">
+                Montgomery County Food Bank
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-medsearchr">
+                MedSearchr
+              </button>
+            </li>
+            <li>
+              <button class="ribbon__name" type="button" tabindex="-1"
+                      data-opens="p-bbush">
+                Barbara Bush Branch Library
+              </button>
+            </li>
+          </ul>
                   </div>
         </div>
 
@@ -325,9 +379,7 @@
       </div>
 
       <div class="wide">
-        <!-- data-more is the number of confirmed partners without a card yet.
-             Lower it (and edit the line under the grid) as cards are added. -->
-        <ul class="partners" role="list" data-more="2" data-reveal>
+        <ul class="partners" role="list" data-reveal>
 
           <li class="partner">
             <a class="pcard" href="#p-cyfair" data-opens="p-cyfair">
@@ -425,11 +477,40 @@
             </a>
           </li>
 
+          <li class="partner">
+            <a class="pcard" href="#p-mcfb" data-opens="p-mcfb">
+              <span class="pcard__logo" aria-hidden="true">MCFB</span>
+              <span class="pcard__name">Montgomery County Food Bank</span>
+              <span class="pcard__what">Food bank</span>
+              <span class="pcard__city">Conroe, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <li class="partner">
+            <a class="pcard" href="#p-medsearchr" data-opens="p-medsearchr">
+              <span class="pcard__logo" aria-hidden="true">MS</span>
+              <span class="pcard__name">MedSearchr</span>
+              <span class="pcard__what">Online resources for students</span>
+              <span class="pcard__city">Online</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
+          <li class="partner">
+            <a class="pcard" href="#p-bbush" data-opens="p-bbush">
+              <span class="pcard__logo" aria-hidden="true">BB</span>
+              <span class="pcard__name">Barbara Bush Branch Library</span>
+              <span class="pcard__what">Public library</span>
+              <span class="pcard__city">Spring, TX</span>
+              <span class="pcard__more">View details <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+
           <!-- ADD A NEW PARTNER HERE: one <li> with its .pcard, one matching
                .pdetail panel below sharing the same id, and the name in both
                ribbon lists above. -->
         </ul>
-        <p class="partners__more">Two more partners will be added to this list soon.</p>
 
         <!-- MAP. Drawn from U.S. Census outlines, so no outside map service and no
              cookies. The numbered list is the real content; the drawing is
@@ -446,74 +527,96 @@
             <text class="map__town map__big" x="462" y="431">Houston</text>
             <text class="map__town" x="366" y="94">The Woodlands</text>
             <text class="map__town" x="304" y="156">Tomball</text>
+            <text class="map__town" x="426" y="57">Conroe</text>
+            <text class="map__town" x="380" y="225">Spring</text>
             <text class="map__town" x="260" y="257">Cypress</text>
             <text class="map__town" x="139" y="405">Katy</text>
             <text class="map__town" x="274" y="554">Sugar Land</text>
             <text class="map__town" x="167" y="631">Rosenberg</text>
-            <a class="map__dot" href="#p-stanthonys" data-opens="p-stanthonys" tabindex="-1"><title>St. Anthony&rsquo;s Bread Food Pantry</title><circle cx="348" cy="60" r="11.5"/><text x="348" y="64">1</text></a>
-            <a class="map__dot" href="#p-team" data-opens="p-team" tabindex="-1"><title>Tomball Emergency Assistance Ministries</title><circle cx="287" cy="150" r="11.5"/><text x="287" y="154">2</text></a>
-            <a class="map__dot" href="#p-abbas" data-opens="p-abbas" tabindex="-1"><title>Abba&rsquo;s House</title><circle cx="209" cy="217" r="11.5"/><text x="209" y="221">3</text></a>
-            <a class="map__dot" href="#p-parkcreek" data-opens="p-parkcreek" tabindex="-1"><title>Park Creek Active Living</title><circle cx="244" cy="234" r="11.5"/><text x="244" y="238">4</text></a>
-            <a class="map__dot" href="#p-cyfair" data-opens="p-cyfair" tabindex="-1"><title>Cy-Fair Helping Hands</title><circle cx="343" cy="333" r="11.5"/><text x="343" y="337">5</text></a>
-            <a class="map__dot" href="#p-seton" data-opens="p-seton" tabindex="-1"><title>St. Elizabeth Ann Seton Catholic Church</title><circle cx="277" cy="334" r="11.5"/><text x="277" y="338">6</text></a>
-            <a class="map__dot" href="#p-mesa" data-opens="p-mesa" tabindex="-1"><title>MESA Outreach</title><circle cx="269" cy="355" r="11.5"/><text x="269" y="359">7</text></a>
-            <a class="map__dot" href="#p-trini" data-opens="p-trini" tabindex="-1"><title>Trini Mendenhall Community Center</title><circle cx="381" cy="397" r="11.5"/><text x="381" y="401">8</text></a>
-            <a class="map__dot" href="#p-fortbend" data-opens="p-fortbend" tabindex="-1"><title>Fort Bend Seniors Meals on Wheels</title><circle cx="151" cy="625" r="11.5"/><text x="151" y="629">9</text></a>
+            <a class="map__dot" href="#p-mcfb" data-opens="p-mcfb" tabindex="-1"><title>Montgomery County Food Bank</title><circle cx="409" cy="51" r="11.5"/><text x="409" y="55">1</text></a>
+            <a class="map__dot" href="#p-stanthonys" data-opens="p-stanthonys" tabindex="-1"><title>St. Anthony&rsquo;s Bread Food Pantry</title><circle cx="348" cy="60" r="11.5"/><text x="348" y="64">2</text></a>
+            <a class="map__dot" href="#p-team" data-opens="p-team" tabindex="-1"><title>Tomball Emergency Assistance Ministries</title><circle cx="282" cy="152" r="11.5"/><text x="282" y="156">3</text></a>
+            <a class="map__dot" href="#p-abbas" data-opens="p-abbas" tabindex="-1"><title>Abba&rsquo;s House</title><circle cx="209" cy="217" r="11.5"/><text x="209" y="221">4</text></a>
+            <a class="map__dot" href="#p-bbush" data-opens="p-bbush" tabindex="-1"><title>Barbara Bush Branch Library</title><circle cx="363" cy="219" r="11.5"/><text x="363" y="223">5</text></a>
+            <a class="map__dot" href="#p-parkcreek" data-opens="p-parkcreek" tabindex="-1"><title>Park Creek Active Living</title><circle cx="244" cy="234" r="11.5"/><text x="244" y="238">6</text></a>
+            <a class="map__dot" href="#p-cyfair" data-opens="p-cyfair" tabindex="-1"><title>Cy-Fair Helping Hands</title><circle cx="343" cy="333" r="11.5"/><text x="343" y="337">7</text></a>
+            <a class="map__dot" href="#p-seton" data-opens="p-seton" tabindex="-1"><title>St. Elizabeth Ann Seton Catholic Church</title><circle cx="277" cy="334" r="11.5"/><text x="277" y="338">8</text></a>
+            <a class="map__dot" href="#p-mesa" data-opens="p-mesa" tabindex="-1"><title>MESA Outreach</title><circle cx="269" cy="355" r="11.5"/><text x="269" y="359">9</text></a>
+            <a class="map__dot" href="#p-trini" data-opens="p-trini" tabindex="-1"><title>Trini Mendenhall Community Center</title><circle cx="381" cy="397" r="11.5"/><text x="381" y="401">10</text></a>
+            <a class="map__dot" href="#p-fortbend" data-opens="p-fortbend" tabindex="-1"><title>Fort Bend Seniors Meals on Wheels</title><circle cx="151" cy="625" r="11.5"/><text x="151" y="629">11</text></a>
             </svg>
             <div>
               <ol class="map__list" role="list">
               <li>
-                <a href="#p-stanthonys" data-opens="p-stanthonys">
+                <a href="#p-mcfb" data-opens="p-mcfb">
                   <span class="map__n" aria-hidden="true">1</span>
+                  <span><span class="map__name">Montgomery County Food Bank</span> <span class="map__city">Conroe</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="#p-stanthonys" data-opens="p-stanthonys">
+                  <span class="map__n" aria-hidden="true">2</span>
                   <span><span class="map__name">St. Anthony&rsquo;s Bread Food Pantry</span> <span class="map__city">The Woodlands</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-team" data-opens="p-team">
-                  <span class="map__n" aria-hidden="true">2</span>
+                  <span class="map__n" aria-hidden="true">3</span>
                   <span><span class="map__name">Tomball Emergency Assistance Ministries</span> <span class="map__city">Tomball</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-abbas" data-opens="p-abbas">
-                  <span class="map__n" aria-hidden="true">3</span>
+                  <span class="map__n" aria-hidden="true">4</span>
                   <span><span class="map__name">Abba&rsquo;s House</span> <span class="map__city">Cypress</span></span>
                 </a>
               </li>
               <li>
+                <a href="#p-bbush" data-opens="p-bbush">
+                  <span class="map__n" aria-hidden="true">5</span>
+                  <span><span class="map__name">Barbara Bush Branch Library</span> <span class="map__city">Spring</span></span>
+                </a>
+              </li>
+              <li>
                 <a href="#p-parkcreek" data-opens="p-parkcreek">
-                  <span class="map__n" aria-hidden="true">4</span>
+                  <span class="map__n" aria-hidden="true">6</span>
                   <span><span class="map__name">Park Creek Active Living</span> <span class="map__city">Cypress</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-cyfair" data-opens="p-cyfair">
-                  <span class="map__n" aria-hidden="true">5</span>
+                  <span class="map__n" aria-hidden="true">7</span>
                   <span><span class="map__name">Cy-Fair Helping Hands</span> <span class="map__city">Houston</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-seton" data-opens="p-seton">
-                  <span class="map__n" aria-hidden="true">6</span>
+                  <span class="map__n" aria-hidden="true">8</span>
                   <span><span class="map__name">St. Elizabeth Ann Seton Catholic Church</span> <span class="map__city">Houston</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-mesa" data-opens="p-mesa">
-                  <span class="map__n" aria-hidden="true">7</span>
+                  <span class="map__n" aria-hidden="true">9</span>
                   <span><span class="map__name">MESA Outreach</span> <span class="map__city">Houston</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-trini" data-opens="p-trini">
-                  <span class="map__n" aria-hidden="true">8</span>
+                  <span class="map__n" aria-hidden="true">10</span>
                   <span><span class="map__name">Trini Mendenhall Community Center</span> <span class="map__city">Houston</span></span>
                 </a>
               </li>
               <li>
                 <a href="#p-fortbend" data-opens="p-fortbend">
-                  <span class="map__n" aria-hidden="true">9</span>
+                  <span class="map__n" aria-hidden="true">11</span>
                   <span><span class="map__name">Fort Bend Seniors Meals on Wheels</span> <span class="map__city">Rosenberg</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="#p-medsearchr" data-opens="p-medsearchr">
+                  <span class="map__n map__n--online" aria-hidden="true">&bull;</span>
+                  <span><span class="map__name">MedSearchr</span> <span class="map__city">Online</span></span>
                 </a>
               </li>
               </ol>
@@ -908,7 +1011,7 @@
           </div>
           <div class="pdetail__block">
             <h4>Where they are</h4>
-            <p class="pdetail__addr">300 W. Main St.<br>Tomball, TX 77375</p>
+            <p class="pdetail__addr">831 Village Square Dr.<br>Tomball, TX 77375</p>
           </div>
 
           <div class="pdetail__block">
@@ -1347,6 +1450,109 @@
           </div>
         </div>
 
+        <!-- No deliveries yet. When there is one, copy the impact box and the
+             dated list from another panel. -->
+        <div class="pdetail" id="p-mcfb" aria-labelledby="h-mcfb">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <p class="pdetail__kind">Food bank</p>
+          <h3 class="pdetail__name" id="h-mcfb">Montgomery County Food Bank</h3>
+          <p class="pdetail__city">Conroe, TX</p>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>A food bank that supplies food pantries and other partners across Montgomery County.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>People in Montgomery County who need food. Their site has a map of places to find it.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Where they are</h4>
+            <p class="pdetail__addr">1 Food For Life Way<br>Conroe, TX 77385</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://mcfoodbank.org/">mcfoodbank.org</a></p>
+          </div>
+        </div>
+
+        <!-- No deliveries yet. When there is one, copy the impact box and the
+             dated list from another panel. -->
+        <div class="pdetail" id="p-medsearchr" aria-labelledby="h-medsearchr">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <p class="pdetail__kind">Online resources for students</p>
+          <h3 class="pdetail__name" id="h-medsearchr">MedSearchr</h3>
+          <p class="pdetail__city">Online</p>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>A free website with study guides, research resources and opportunities for students interested in healthcare. Co-hosting our January 12 panel.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Students who want to work in healthcare.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://medsearchr.org/">medsearchr.org</a></p>
+          </div>
+        </div>
+
+        <!-- No deliveries yet. When there is one, copy the impact box and the
+             dated list from another panel. -->
+        <div class="pdetail" id="p-bbush" aria-labelledby="h-bbush">
+          <button class="pdetail__x" type="button" hidden>
+            <span class="hidden">Close</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <p class="pdetail__kind">Public library</p>
+          <h3 class="pdetail__name" id="h-bbush">Barbara Bush Branch Library</h3>
+          <p class="pdetail__city">Spring, TX</p>
+
+          <div class="pdetail__block">
+            <h4>About</h4>
+            <p>A branch of Harris County Public Library.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Who they serve</h4>
+            <p>Anyone who visits the library.</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Where they are</h4>
+            <p class="pdetail__addr">6817 Cypresswood Dr.<br>Spring, TX 77379</p>
+          </div>
+
+          <div class="pdetail__block">
+            <h4>Find them</h4>
+            <p class="pdetail__link"><a href="https://hcpl.net/locations/CC/">hcpl.net</a></p>
+          </div>
+        </div>
+
         </div>
 
         <div class="where__ask" id="become-a-partner" data-reveal>
@@ -1434,7 +1640,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=44" onerror="document.documentElement.className=''"></script>
+  <script src="site.js?v=45" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->
