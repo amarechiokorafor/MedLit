@@ -1,6 +1,9 @@
 // MedLit: one script, shared by every page. Each block below checks that its
 // part of the page exists and does nothing if it does not. Without this file
 // every word is still readable and every link still works.
+//
+// Languages are in lang.js and the games are in games.js. Text written here
+// is in English; lang.js translates it as it lands on the page.
 
 // THE PHONE MENU.
 (function () {
@@ -46,6 +49,22 @@
   });
 })();
 
+// GLIDE TO THE RIGHT PLACE. A link to a section of another page would land
+// there with a jump. The page opens at its top instead, and once everything
+// has loaded the browser follows the # as if it had just been pressed, so the
+// stylesheet's smooth scrolling applies. Going back or reloading is left alone.
+(function () {
+  var id = location.hash.slice(1);
+  if (!id || !document.getElementById(id) || !history.replaceState) return;
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type !== 'navigate') return;
+  history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  window.addEventListener('load', function () {
+    setTimeout(function () { location.replace('#' + id); }, 60);
+  });
+})();
+
 // "Get a guide" in the phone header. On the home page it waits until the
 // big button in the photograph has scrolled away.
 (function () {
@@ -68,7 +87,7 @@
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
-      var el = e.target, words = el.textContent;
+      var el = e.target, words = el._words;
       var goal = parseInt(words.replace(/[^\d]/g, ''), 10), t0 = null;
       if (!goal) return;
       requestAnimationFrame(function step(t) {
@@ -80,7 +99,10 @@
       });
     });
   }, { threshold: .4 });
-  Array.prototype.forEach.call(document.querySelectorAll('.counts [data-count]'), function (n) { io.observe(n); });
+  Array.prototype.forEach.call(document.querySelectorAll('.counts [data-count]'), function (n) {
+    n._words = n.textContent;      // read before any other language is shown
+    io.observe(n);
+  });
 })();
 
 // Small helper for the round buttons used by the picker and the map.
@@ -154,24 +176,10 @@ function medlitChip(text, onPress) {
   });
   press(paperRow, 0);
   drawLangs();
+  MedLit.onChange(function (code) { lang = code; drawLangs(); });
 
   [paperRow, label, langRow, go].forEach(function (el) { box.appendChild(el); });
   all.parentNode.replaceChild(box, all);
-})();
-
-// HEARD THAT WORD? One word for each day of the month. Off until the
-// section on the home page says data-live="yes".
-(function () {
-  var box = document.getElementById('word');
-  if (!box || box.getAttribute('data-live') !== 'yes') return;
-  var words = box.querySelectorAll('.word__list li');
-  var today = words[(new Date().getDate() - 1) % words.length];
-  if (!today) return;
-  var bits = today.textContent.split('|');
-  box.querySelector('.word__word').textContent = bits[0].trim();
-  box.querySelector('.word__say').textContent = bits[1].trim();
-  box.querySelector('.word__means').textContent = bits[2].trim();
-  box.hidden = false;
 })();
 
 // LONG QUOTES fold after six lines, with a button for the rest.
@@ -196,6 +204,7 @@ function medlitChip(text, onPress) {
   function check() { folds.forEach(function (f) { f(); }); }
   check();
   window.addEventListener('resize', check);
+  MedLit.onChange(check);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
 })();
 
@@ -243,12 +252,31 @@ function medlitChip(text, onPress) {
         .catch(function (err) { if (err.name !== 'AbortError') copy(); });
     });
     pick.addEventListener('change', function () { said.textContent = ''; });
+    MedLit.onChange(function (code) {
+      Array.prototype.forEach.call(pick.options, function (o) { if (o.lang === code) pick.value = o.value; });
+    });
 
     var row = document.createElement('div');
     row.className = 'send__row';
     row.appendChild(pick); row.appendChild(btn);
     box.appendChild(label); box.appendChild(row); box.appendChild(said);
     card.querySelector('.guide__text').appendChild(box);
+  });
+})();
+
+// THE PICTURE ON A GUIDE'S CARD follows the language of the site. All of them
+// are fetched once the page has loaded, so a switch is instant.
+(function () {
+  var pics = document.querySelectorAll('[data-cover]');
+  if (!pics.length) return;
+  var open = MedLit.langs.filter(function (l) { return MedLit.isOpen(l.code); });
+  if (open.length < 2) return;
+  function src(img, code) { return 'assets/guides/' + img.getAttribute('data-cover') + '-' + code + '.webp'; }
+  Array.prototype.forEach.call(pics, function (img) {
+    window.addEventListener('load', function () {
+      open.forEach(function (l) { new Image().src = src(img, l.code); });
+    });
+    MedLit.onChange(function (code) { img.src = src(img, code); });
   });
 })();
 
@@ -311,16 +339,20 @@ function medlitChip(text, onPress) {
   function update() {
     var max = track.scrollWidth - track.clientWidth - 2;
     nav.hidden = false;
-    btns[0].disabled = track.scrollLeft <= 2;
-    btns[1].disabled = track.scrollLeft >= max;
+    // Right-to-left pages count scrollLeft down from zero.
+    var at = Math.abs(track.scrollLeft);
+    btns[0].disabled = at <= 2;
+    btns[1].disabled = at >= max;
   }
   Array.prototype.forEach.call(btns, function (b) {
     b.addEventListener('click', function () {
-      track.scrollBy({ left: step() * Number(b.getAttribute('data-dir')) });
+      var way = document.documentElement.dir === 'rtl' ? -1 : 1;
+      track.scrollBy({ left: way * step() * Number(b.getAttribute('data-dir')) });
     });
   });
   track.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
+  MedLit.onChange(function () { track.scrollTo({ left: 0, behavior: 'instant' }); update(); });
   update();
 })();
 
@@ -613,7 +645,11 @@ function medlitChip(text, onPress) {
     a.className = 'sent__row';
     a.href = '#' + r.id;
     a.setAttribute('data-opens', r.id);
-    var when = span('sent__when', MONTHS[d[1] - 1] + ' ' + Number(d[2]) + (d[0] === newest ? '' : ', ' + d[0]));
+    var when = document.createElement('time');
+    when.className = 'sent__when';
+    when.setAttribute('datetime', r.date);
+    if (d[0] === newest) when.setAttribute('data-fmt', 'short');   // for the other languages
+    when.textContent = MONTHS[d[1] - 1] + ' ' + Number(d[2]) + (d[0] === newest ? '' : ', ' + d[0]);
     var bar = span('sent__bar'), fill = document.createElement('span');
     bar.setAttribute('aria-hidden', 'true');
     fill.style.width = (r.n / most * 100) + '%';
@@ -642,12 +678,6 @@ function medlitChip(text, onPress) {
     more.addEventListener('click', function () { set(more.getAttribute('aria-expanded') !== 'true'); });
   }
   box.hidden = false;
-  // The browser looked for this before it existed.
-  if (location.hash === '#deliveries') {
-    var jump = function () { box.scrollIntoView({ behavior: 'instant' }); };
-    jump();
-    window.addEventListener('load', jump);
-  }
 })();
 
 // ----------------------------------------------------------------

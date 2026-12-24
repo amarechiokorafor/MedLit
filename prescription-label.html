@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does my prescription label say? | MedLit</title>
+  <meta name="description" content="See what every part of your prescription label means, from the drug name to the refills. Free to read, print, or listen to, in five languages.">
+
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="canonical" href="https://medliterate.org/prescription-label">
+  <meta name="theme-color" content="#f4a838">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MedLit">
+  <meta property="og:title" content="What does my prescription label say? | MedLit">
+  <meta property="og:description" content="See what every part of your prescription label means, from the drug name to the refills. Free to read, print, or listen to, in five languages.">
+  <meta property="og:url" content="https://medliterate.org/prescription-label">
+  <meta property="og:image" content="https://medliterate.org/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Understanding your own health shouldn't be a privilege. Free workshops and free plain-language guides.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Bump ?v= on every page when styles.css or any script changes. -->
+  <link rel="stylesheet" href="styles.css?v=47">
+  <script>
+    if ('IntersectionObserver' in window) document.documentElement.className += ' js';
+  </script>
+  <script>
+    // Someone who picked another language last time: hold the page until it is ready.
+    (function (d) {
+      try {
+        var c = sessionStorage.getItem('medlit-lang') || localStorage.getItem('medlit-lang');
+        if (!c || c === 'en') return;
+        d.lang = c;
+        if (c === 'fa') d.dir = 'rtl';
+        d.className += ' tr-wait';
+        setTimeout(function () { d.classList.remove('tr-wait'); }, 2500);
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+</head>
+
+<!-- The header and footer are the same on every page. Change one, change all;
+     check_numbers.py fails if the menus differ. -->
+<body class="gpage-page">
+
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <!-- THE LINE AT THE TOP. The same on every page. It disappears by itself
+       after data-until. For the next event, change it on every page. -->
+  <p class="notice" data-until="2027-01-12T19:00:00-06:00">Free online panel on January 12. <a href="index.html#events">See how to join</a></p>
+
+  <header class="masthead">
+    <div class="wide masthead__inner">
+
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/medlit-logo.png"
+             alt="MedLit home" width="398" height="420">
+        <span class="brand__tagline">health made understandable.</span>
+      </a>
+
+      <a class="getguide" href="guides.html">Get a guide</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
+
+      <nav class="topnav" id="topnav" aria-label="Pages">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="chapter.html">Start a chapter</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ONE GUIDE. data-guide says which; the language buttons, the recording
+         and the part you can tap are built by games.js. Without scripts the
+         English PDF and the article are still here. -->
+    <section class="gpage" data-guide="label" aria-labelledby="guide-h">
+      <div class="wide gpage__grid">
+        <div>
+          <p class="gpage__up"><a href="guides.html">Guides</a></p>
+          <h1 id="guide-h">What does my prescription label say?</h1>
+          <p class="gpage__lede">See what every part of your label means, from the drug name to the refills.</p>
+          <div class="gpage__langs" role="group" aria-label="Guide language"></div>
+          <p class="gpage__acts">
+            <a class="action action--amber gpage__read" href="assets/guides/what-does-my-prescription-label-say.pdf">Read or print</a>
+            <button class="action action--ghost gpage__copy" type="button">Copy the link</button>
+          </p>
+          <p class="gpage__said" role="status"></p>
+        </div>
+        <img class="gpage__pic" src="assets/guides/label-en.webp"
+             alt="First page of the guide: a prescription label with numbered callouts, each explaining one part of it."
+             width="720" height="932" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="listen" id="listen" aria-labelledby="listen-h">
+      <div class="wide" data-reveal>
+        <h2 id="listen-h">Listen to it</h2>
+        <p class="listen__lede">The voice is AI.</p>
+        <div class="player"></div>
+      </div>
+    </section>
+
+    <section class="tap" id="tap" aria-labelledby="tap-h">
+      <div class="wide" data-reveal>
+        <h2 id="tap-h">Tap any part of the label</h2>
+        <p class="tap__lede">This label is made up. Yours may look different.</p>
+        <div class="papers" data-paper="label"></div>
+      </div>
+    </section>
+
+    <!-- Reviewed by a clinician. Have any change reviewed again, and change the date. -->
+    <section class="article" aria-labelledby="article-h">
+      <div class="read" data-reveal>
+          <h2 id="article-h">How to read a prescription label</h2>
+          <p class="article__by">By MedLit. Clinician reviewed December 24, 2026.</p>
+          <p>The label on your medicine bottle is small, but it answers four big questions: Is this mine? What is it? How do I take it? How do I get more?</p>
+          <h3>Is this bottle yours?</h3>
+          <p>Check before you leave the pharmacy. The label should have your name and the directions your doctor gave you. If it doesn&rsquo;t, don&rsquo;t take the medicine, and talk to your pharmacist.</p>
+          <h3>What does each line mean?</h3>
+          <p>Here is a made-up example:</p>
+          <div class="article__table" tabindex="0" role="region" aria-labelledby="article-h">
+          <table>
+          <thead>
+          <tr>
+          <th>What the label says</th><th>What it means</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+          <td>Lisinopril 10 mg tablets</td><td>The medicine, and how much is in each tablet</td></tr>
+          <tr>
+          <td>Generic for Zestril</td><td>The brand name of the same medicine</td></tr>
+          <tr>
+          <td>Take 1 tablet by mouth once daily</td><td>How much to take, how to take it, and how often</td></tr>
+          <tr>
+          <td>30 tablets</td><td>How many are in the bottle</td></tr>
+          <tr>
+          <td>Rx #: 4827193</td><td>The number the pharmacy uses to find your prescription</td></tr>
+          <tr>
+          <td>Refills: 2</td><td>How many more times you can get it filled</td></tr>
+          <tr>
+          <td>Discard after: 07/24/2027</td><td>Don&rsquo;t use this medicine after the discard date. If you still need it, ask your pharmacist for a refill before then.</td></tr>
+          </tbody>
+          </table>
+          </div>
+          <h3>Why doesn&rsquo;t the name match what my doctor said?</h3>
+          <p>You may have the generic medicine. A generic medicine has the same active ingredient as the brand-name one and works the same way in your body. Many labels list both names. If you don&rsquo;t see a name you know, ask your pharmacist before you take it.</p>
+          <h3>How do I take it?</h3>
+          <p>The directions are the most important line on the label. Follow them exactly. Don&rsquo;t take a bigger dose, and don&rsquo;t skip or cut doses to make the bottle last longer.</p>
+          <p>Some directions aren&rsquo;t as clear as they look. For example, &ldquo;four times a day&rdquo; could mean every six hours, or only while you&rsquo;re awake. If you&rsquo;re not sure, ask.</p>
+          <p>Don&rsquo;t chew, break, or crush a tablet until you&rsquo;ve asked if that&rsquo;s okay. It can change how some medicines work.</p>
+          <h3>What if I&rsquo;m almost out?</h3>
+          <p>Look at the refills. If there&rsquo;s at least one left, call the pharmacy and give them the Rx number. If it says 0, contact your pharmacist or doctor before you run out. You may need a new prescription. Don&rsquo;t stop a medicine early unless your doctor tells you to.</p>
+          <h3>What should I ask my pharmacist?</h3>
+          <ul>
+          <li>What time of day should I take this? Should I take it with food?</li>
+          <li>What does &ldquo;as needed&rdquo; mean for this medicine?</li>
+          <li>What should I do if I forget a dose?</li>
+          <li>Is there anything I shouldn&rsquo;t eat, drink, or take with it?</li>
+          <li>Is it safe to drive while I&rsquo;m taking it?</li>
+          <li>How do I get rid of what&rsquo;s left?</li>
+          </ul>
+          <p>If the print is too small, ask for a label with bigger type.</p>
+          <p class="article__fine"><em>This is general health information, not medical advice. Ask your doctor or pharmacist about your own medicines.</em></p>
+          <h3>Sources</h3>
+          <ul>
+          <li><a href="https://www.nia.nih.gov/health/medicines-and-medication-management/taking-medicines-safely-you-age" target="_blank" rel="noopener" lang="en">Taking Medicines Safely as You Age</a>, <span lang="en">National Institute on Aging</span></li>
+          <li><a href="https://www.fda.gov/drugs/generic-drugs/generic-drugs-questions-answers" target="_blank" rel="noopener" lang="en">Generic Drugs: Questions &amp; Answers</a>, <span lang="en">U.S. Food and Drug Administration</span></li>
+          </ul>
+      </div>
+    </section>
+
+    <!-- DID OUR GUIDE MAKE SENSE? The same boxes are on both guide pages and on
+         feedback.html. Change one, change all. -->
+    <section class="sense" id="feedback" aria-labelledby="sense-h">
+      <div class="wide" data-reveal>
+        <h2 id="sense-h">Did our guide make sense?</h2>
+        <p class="sense__lede">Tell us what you think. We don&rsquo;t ask for your name or email.</p>
+        <ul class="sense__list" role="list">
+          <li>
+            <h3>Was the guide clear?</h3>
+            <p>What confused you? What should we explain next?</p>
+            <p>There are five short questions, and they take about a minute.</p>
+            <p class="only-other">This form is only in English for now.</p>
+            <a class="action action--solid" href="https://docs.google.com/forms/d/e/1FAIpQLSeJ3K9s1WKp4OYqo2eKWYq9R_4z9Ah15-h5_TPtrVNxWVrQag/viewform" target="_blank" rel="noopener" data-goatcounter-click="feedback-prescription-label">Give feedback</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wide foot__inner">
+
+      <div class="foot__brand">
+        <!-- The wordmark is navy, so it sits on a white chip rather than
+             straight on the navy footer, where it would disappear. -->
+        <span class="foot__chip">
+          <img src="assets/medlit-logo.png" alt="MedLit" width="398" height="420">
+        </span>
+        <p class="foot__tagline">health made understandable.</p>
+        <p class="foot__founders">Founded in May 2026 by four students: Amarechi Okorafor, Prachi Padhy, Jayden Lin, and Jefferson Le.</p>
+      </div>
+
+      <div class="foot__contact">
+        <h2>Contact</h2>
+        <!-- The marks are decorative — every link still carries its full text
+             label, so nothing depends on reading an icon. -->
+        <ul role="list">
+          <li>
+            <a href="mailto:medliterateofficial@gmail.com">
+              <svg class="foot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+                <path d="m3.2 6.4 8.8 6.1 8.8-6.1"/>
+              </svg>
+              medliterateofficial@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/med.literate/" target="_blank" rel="noopener">
+              <svg class="foot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/>
+                <circle cx="12" cy="12" r="4.1"/>
+                <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/>
+              </svg>
+              Instagram: @med.literate
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@med.literate" target="_blank" rel="noopener">
+              <svg class="foot__icon" viewBox="0 0 24 24" fill="currentColor"
+                   aria-hidden="true" focusable="false">
+                <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5
+                         2.59 2.59 0 1 1 .77-5.06V9.7a5.67 5.67 0 0 0-.77-.05A5.67 5.67 0 1 0
+                         15.54 15.3V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48Z"/>
+              </svg>
+              TikTok: @med.literate
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="wide">
+      <p class="foot__note">
+        MedLit provides general health education, not medical advice. Always talk to
+        your doctor or pharmacist about your specific medications.
+      </p>
+    </div>
+  </footer>
+
+  <script src="lang.js?v=47"></script>
+  <script src="games.js?v=47"></script>
+  <script src="site.js?v=47" onerror="document.documentElement.className=''"></script>
+
+  <!-- Visit and download counts through GoatCounter: no cookies, no personal
+       data. To count a link, add data-goatcounter-click="some-name". -->
+  <script data-goatcounter="https://medlit.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How do I read a lab report? | MedLit</title>
+  <meta name="description" content="Find your result, the units, the reference range, and any flag on your lab report. Free to read, print, or listen to, in five languages.">
+
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="canonical" href="https://medliterate.org/lab-report">
+  <meta name="theme-color" content="#f4a838">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MedLit">
+  <meta property="og:title" content="How do I read a lab report? | MedLit">
+  <meta property="og:description" content="Find your result, the units, the reference range, and any flag on your lab report. Free to read, print, or listen to, in five languages.">
+  <meta property="og:url" content="https://medliterate.org/lab-report">
+  <meta property="og:image" content="https://medliterate.org/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Understanding your own health shouldn't be a privilege. Free workshops and free plain-language guides.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Bump ?v= on every page when styles.css or any script changes. -->
+  <link rel="stylesheet" href="styles.css?v=47">
+  <script>
+    if ('IntersectionObserver' in window) document.documentElement.className += ' js';
+  </script>
+  <script>
+    // Someone who picked another language last time: hold the page until it is ready.
+    (function (d) {
+      try {
+        var c = sessionStorage.getItem('medlit-lang') || localStorage.getItem('medlit-lang');
+        if (!c || c === 'en') return;
+        d.lang = c;
+        if (c === 'fa') d.dir = 'rtl';
+        d.className += ' tr-wait';
+        setTimeout(function () { d.classList.remove('tr-wait'); }, 2500);
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+</head>
+
+<!-- The header and footer are the same on every page. Change one, change all;
+     check_numbers.py fails if the menus differ. -->
+<body class="gpage-page">
+
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <!-- THE LINE AT THE TOP. The same on every page. It disappears by itself
+       after data-until. For the next event, change it on every page. -->
+  <p class="notice" data-until="2027-01-12T19:00:00-06:00">Free online panel on January 12. <a href="index.html#events">See how to join</a></p>
+
+  <header class="masthead">
+    <div class="wide masthead__inner">
+
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/medlit-logo.png"
+             alt="MedLit home" width="398" height="420">
+        <span class="brand__tagline">health made understandable.</span>
+      </a>
+
+      <a class="getguide" href="guides.html">Get a guide</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
+
+      <nav class="topnav" id="topnav" aria-label="Pages">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="chapter.html">Start a chapter</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ONE GUIDE. data-guide says which; the language buttons, the recording
+         and the part you can tap are built by games.js. Without scripts the
+         English PDF and the article are still here. -->
+    <section class="gpage" data-guide="lab" aria-labelledby="guide-h">
+      <div class="wide gpage__grid">
+        <div>
+          <p class="gpage__up"><a href="guides.html">Guides</a></p>
+          <h1 id="guide-h">How do I read a lab report?</h1>
+          <p class="gpage__lede">Find your result, the units, the reference range, and any flag.</p>
+          <div class="gpage__langs" role="group" aria-label="Guide language"></div>
+          <p class="gpage__acts">
+            <a class="action action--amber gpage__read" href="assets/guides/how-do-i-read-a-lab-report.pdf">Read or print</a>
+            <button class="action action--ghost gpage__copy" type="button">Copy the link</button>
+          </p>
+          <p class="gpage__said" role="status"></p>
+        </div>
+        <img class="gpage__pic" src="assets/guides/lab-en.webp"
+             alt="First page of the guide: a sample lab report with numbered callouts, each explaining one part of it."
+             width="720" height="900" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="listen" id="listen" aria-labelledby="listen-h">
+      <div class="wide" data-reveal>
+        <h2 id="listen-h">Listen to it</h2>
+        <p class="listen__lede">The voice is AI.</p>
+        <div class="player"></div>
+      </div>
+    </section>
+
+    <section class="tap" id="tap" aria-labelledby="tap-h">
+      <div class="wide" data-reveal>
+        <h2 id="tap-h">Tap any part of the lab report</h2>
+        <p class="tap__lede">This report is made up. Yours may look different. Ask your doctor or nurse what your own results mean.</p>
+        <div class="papers" data-paper="lab"></div>
+      </div>
+    </section>
+
+    <!-- Reviewed by a clinician. Have any change reviewed again, and change the date. -->
+    <section class="article" aria-labelledby="article-h">
+      <div class="read" data-reveal>
+          <h2 id="article-h">How to read a lab report</h2>
+          <p class="article__by">By MedLit. Clinician reviewed December 24, 2026.</p>
+          <p>A lab report can look like a wall of numbers, but for each test, you really only need to find four things: your result, the units, the reference range, and any flag.</p>
+          <h3>Is this report yours?</h3>
+          <p>Check your name and date of birth first. Then look for two dates:</p>
+          <ul>
+          <li><strong>Collected</strong> is the day your sample was taken.</li>
+          <li><strong>Report date</strong> is when the lab put the report together. It can be days later.</li>
+          </ul>
+          <p>The collected date tells you when the sample was taken and what point in time your results reflect. If you started a new medicine after your sample was taken, these results can&rsquo;t show whether it&rsquo;s working.</p>
+          <h3>What do the numbers mean?</h3>
+          <p>Each test usually gets its own line. Here is a made-up example:</p>
+          <div class="article__table" tabindex="0" role="region" aria-labelledby="article-h">
+          <table>
+          <thead>
+          <tr>
+          <th>Test</th><th>Result</th><th>Units</th><th>Reference range</th><th>Flag</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+          <td>Hemoglobin</td><td>12.8</td><td>g/dL</td><td>11.5 to 15.5</td><td>---</td></tr>
+          </tbody>
+          </table>
+          </div>
+          <ul>
+          <li><strong>Result</strong> is what the lab found in your sample.</li>
+          <li><strong>Units</strong> tell you how the result is measured.</li>
+          <li><strong>Reference range</strong> is where results usually fall for most healthy people.</li>
+          <li><strong>Flag</strong> usually marks a result outside the range. It&rsquo;s often an H for high or an L for low.</li>
+          </ul>
+          <p>In this example, 12.8 is between 11.5 and 15.5, so the lab didn&rsquo;t flag it.</p>
+          <h3>Does a flag mean something is wrong?</h3>
+          <p>Not always. An H or L usually means your result is above or below the reference range, and that&rsquo;s common even in healthy people. Sometimes the cause is simple, like something you ate, a medicine or supplement you take, or hard exercise before the test.</p>
+          <p>That&rsquo;s why your doctor doesn&rsquo;t judge a flag by itself. They look at it next to your symptoms, your health history, and everything you take, so tell them about all of your medicines, vitamins, and supplements. If the result still isn&rsquo;t clear, they may repeat the test.</p>
+          <p>The opposite is true, too. A result with no flag doesn&rsquo;t always mean you&rsquo;re healthy. If you still feel sick, tell your doctor, even if every result is inside the range.</p>
+          <p>Until you&rsquo;ve talked to your doctor or nurse, don&rsquo;t start, stop, or change a medicine because of a flag. But if you feel very sick, don&rsquo;t wait for a call about your results. Call your doctor, or call 911 in an emergency.</p>
+          <p>If a result says &ldquo;critical,&rdquo; or your doctor or lab tells you to get help right away, follow those instructions immediately, even if you feel fine.</p>
+          <h3>Can I compare this report to an old one?</h3>
+          <p>Be careful if the reports came from two different labs. Labs often use different testing methods, so their ranges can be different too. Compare each result only to the range printed on the same report, not to a range you find online.</p>
+          <p>Check the units as well. The same test can be measured in mg/dL on one report and mmol/L on another. Those numbers won&rsquo;t match, even if nothing about your health has changed.</p>
+          <p>If your doctor is tracking a result over time, ask if you can use the same lab each time.</p>
+          <h3>What should I ask my doctor or nurse?</h3>
+          <ul>
+          <li>What was this test looking for?</li>
+          <li>Are any of my results outside the range? What could cause that?</li>
+          <li>How do these results compare with my past ones?</li>
+          <li>Do I need to repeat the test or do anything next?</li>
+          </ul>
+          <p class="article__fine"><em>This is general health information, not medical advice. Ask your doctor or nurse what your own results mean.</em></p>
+          <h3>Sources</h3>
+          <ul>
+          <li><a href="https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/" target="_blank" rel="noopener" lang="en">How to Understand Your Lab Results</a>, <span lang="en">MedlinePlus, National Library of Medicine</span></li>
+          </ul>
+      </div>
+    </section>
+
+    <!-- DID OUR GUIDE MAKE SENSE? The same boxes are on both guide pages and on
+         feedback.html. Change one, change all. -->
+    <section class="sense" id="feedback" aria-labelledby="sense-h">
+      <div class="wide" data-reveal>
+        <h2 id="sense-h">Did our guide make sense?</h2>
+        <p class="sense__lede">Test yourself, or tell us what you think. We don&rsquo;t ask for your name or email.</p>
+        <ul class="sense__list" role="list">
+          <li class="sense__quiz">
+            <h3>Test yourself on the lab report guide</h3>
+            <p>Haven&rsquo;t read it yet? Take the quiz first. You&rsquo;ll answer some questions, read the guide, then answer a few more.</p>
+            <p>Already read it? You&rsquo;ll skip to the last part.</p>
+            <p>It takes about 10 minutes, or 5 if you&rsquo;ve read the guide. You need to be 18 or older.</p>
+            <p class="only-other">This form is only in English for now.</p>
+            <a class="action action--amber" href="https://docs.google.com/forms/d/e/1FAIpQLScIgl1ffNtcFFT3V6K4GiYy2s7eMjlXfYPxZoqD6N6qX37-kQ/viewform" target="_blank" rel="noopener" data-goatcounter-click="quiz-lab-report">Take the quiz</a>
+          </li>
+          <li>
+            <h3>Was the guide clear?</h3>
+            <p>What confused you? What should we explain next?</p>
+            <p>There are five short questions, and they take about a minute.</p>
+            <p class="only-other">This form is only in English for now.</p>
+            <a class="action action--solid" href="https://docs.google.com/forms/d/e/1FAIpQLSeJ3K9s1WKp4OYqo2eKWYq9R_4z9Ah15-h5_TPtrVNxWVrQag/viewform" target="_blank" rel="noopener" data-goatcounter-click="feedback-lab-report">Give feedback</a>
+          </li>
+        </ul>
+        <p class="sense__fine">The lab reports in the quiz are made up. Please don&rsquo;t share anything about your own health. If you have a question about your results, ask your doctor or nurse.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wide foot__inner">
+
+      <div class="foot__brand">
+        <!-- The wordmark is navy, so it sits on a white chip rather than
+             straight on the navy footer, where it would disappear. -->
+        <span class="foot__chip">
+          <img src="assets/medlit-logo.png" alt="MedLit" width="398" height="420">
+        </span>
+        <p class="foot__tagline">health made understandable.</p>
+        <p class="foot__founders">Founded in May 2026 by four students: Amarechi Okorafor, Prachi Padhy, Jayden Lin, and Jefferson Le.</p>
+      </div>
+
+      <div class="foot__contact">
+        <h2>Contact</h2>
+        <!-- The marks are decorative — every link still carries its full text
+             label, so nothing depends on reading an icon. -->
+        <ul role="list">
+          <li>
+            <a href="mailto:medliterateofficial@gmail.com">
+              <svg class="foot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+                <path d="m3.2 6.4 8.8 6.1 8.8-6.1"/>
+              </svg>
+              medliterateofficial@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/med.literate/" target="_blank" rel="noopener">
+              <svg class="foot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/>
+                <circle cx="12" cy="12" r="4.1"/>
+                <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/>
+              </svg>
+              Instagram: @med.literate
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@med.literate" target="_blank" rel="noopener">
+              <svg class="foot__icon" viewBox="0 0 24 24" fill="currentColor"
+                   aria-hidden="true" focusable="false">
+                <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5
+                         2.59 2.59 0 1 1 .77-5.06V9.7a5.67 5.67 0 0 0-.77-.05A5.67 5.67 0 1 0
+                         15.54 15.3V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48Z"/>
+              </svg>
+              TikTok: @med.literate
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="wide">
+      <p class="foot__note">
+        MedLit provides general health education, not medical advice. Always talk to
+        your doctor or pharmacist about your specific medications.
+      </p>
+    </div>
+  </footer>
+
+  <script src="lang.js?v=47"></script>
+  <script src="games.js?v=47"></script>
+  <script src="site.js?v=47" onerror="document.documentElement.className=''"></script>
+
+  <!-- Visit and download counts through GoatCounter: no cookies, no personal
+       data. To count a link, add data-goatcounter-click="some-name". -->
+  <script data-goatcounter="https://medlit.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+
+</body>
+</html>

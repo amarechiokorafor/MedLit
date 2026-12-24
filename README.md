@@ -1,6 +1,6 @@
 # MedLit — website
 
-Static site for MedLit, seven pages. Plain HTML + CSS, no frameworks and no build
+Static site for MedLit, eleven pages. Plain HTML + CSS, no frameworks and no build
 step, so it deploys as-is.
 
 ```
@@ -11,14 +11,25 @@ partners.html                    partner cards and every dated delivery
 workshops.html                   workshops, and hosting one
 contact.html                     email, and volunteering
 chapter.html                     Start a chapter
+games.html                       four games, played as often as you like
+prescription-label.html          one guide: PDF, recording, tap any part, article
+lab-report.html                  one guide: the same
+feedback.html                    quiz and feedback boxes, for the QR code (not in the menu)
 site.js                          the script, shared by every page
+games.js                         the words, the lines, the games and the guide pages
+lang.js                          the language menu, and which languages are on
+lang/                            the translations the site reads (made, not edited)
+translations/                    the sheet they are made from, and build.py
 styles.css                       the whole stylesheet
 assets/medlit-logo.png           stacked lockup — header and footer
 assets/medlit-logo-vertical.png  full lockup with tagline — source for the icons
 assets/favicon.png               browser tab icon
 assets/apple-touch-icon.png      iOS home-screen icon
 assets/fonts/                    self-hosted woff2 (2 files, ~65 KB total)
-assets/guides/                   guide PDFs and their cover images
+assets/guides/                   guide PDFs, and a picture of each in every language
+assets/audio/                    recordings: one per word, one per guide and language
+assets/chapter/                  the starter kit and the templates
+assets/flags/                    the flags in the language menu
 assets/events/                   calendar files for events
 tools/repair-logo-interior.py    one-off: restores the white inside the mark
 ```
@@ -84,22 +95,64 @@ confirmation. That file has its own setup notes at the top.
 ## Working across pages
 
 - **The header and footer are copied into every page.** Change one, change all
-  seven. `check_numbers.py` fails if the menus differ.
-- **Bump `?v=` on `styles.css` and `site.js` in every page** when either changes.
+  eleven. `check_numbers.py` fails if the menus differ.
+- **Bump `?v=` in every page** when `styles.css`, any script, or anything in
+  `lang/` changes.
+- **Links to other sites open in a new tab:** `target="_blank" rel="noopener"`.
+  Our own pages and PDFs stay in the same tab.
 - **The home page counts are typed in `index.html`.** The real figures are the
   dated deliveries on `partners.html`. After adding a delivery or a partner, run
   `python3 .github/scripts/check_numbers.py`; it says what to change.
 - Old links to sections of the one-page site, such as `/#guides`, are sent to
   the right page by a small script in the head of `index.html`.
 
+## Languages
+
+The pages are written in English. `lang.js` swaps the words when someone picks
+another language, and remembers the choice in that browser.
+
+**To check a language that is still off,** open
+<https://medliterate.org/?languages=all>. The menu then shows every language, in
+that tab only.
+
+**To turn a language on,** change its `live: false` to `live: true` at the top of
+`lang.js` and bump `?v=`. The menu appears by itself. This also turns on that
+language's recordings on the guide pages.
+
+**To fix a translation,** put it in the "Your fix" column of
+`translations/MedLit Translations.xlsx`, run `python3 translations/build.py`, and
+bump `?v=`. `extra.csv` has the short lines the sheet does not cover, such as
+"In {n} days"; those were drafted here and need checking too.
+
+**When English words change on a page,** change them in the sheet as well.
+A line with no match simply stays in English.
+
+**To add a language:** a tab in the sheet, a column in `extra.csv`, its words in
+`links.json`, a line in `TABS` in `build.py`, a line in `LANGS` in `lang.js`, then
+its flag, guide PDFs, pictures and recordings, and its PDF names in `games.js`.
+
+## The games
+
+All the words, lines and label parts are at the top of `games.js`. The word and
+the daily question go by the day of the month. A licensed health professional
+checks any new or changed one first. The word stays in English in every language.
+
+The daily question gives one try a day, kept in the visitor's browser. The wheel
+shows real players only, from `/api/plays`. If that cannot be reached the wheel
+stays hidden.
+
 ## The chapter page
 
 `chapter.html` is for someone starting MedLit where they live. Its own rules are
 section 23 of `styles.css`.
 
-The interest form, starter kit, shareable volunteer form and monthly check-in
-have no links yet, so the page shows none. Each spot has a short comment in
-`chapter.html` saying what goes there.
+**To update the starter kit or the templates,** replace the file in
+`assets/chapter/` and keep its name, so old links still work. Then change the
+"Updated" line under the buttons.
+
+The interest form, shareable volunteer form and monthly check-in have no links
+yet, so the page shows none. Each spot has a short comment in `chapter.html`
+saying what goes there.
 
 Two notes worth keeping:
 
@@ -109,9 +162,6 @@ Two notes worth keeping:
 - Form 4 should collect the same fields a partner card shows — date, partner,
   total, and the split by language — or a check-in cannot be turned into a
   distribution row without emailing the chapter back.
-
-If the starter kit lands as a file in this repository rather than a Drive
-link, put it at `assets/chapter/medlit-chapter-starter-kit.pdf`.
 
 ## The events section
 
@@ -133,9 +183,7 @@ For the next event:
   whenever a number changes.
 - **The guide picker** is a plain list of links (`.picker__all`) that the script
   turns into buttons. To add a guide, copy one `<li>`.
-- **Heard That Word?** shows one word for each day of the month, one line per
-  word. A licensed health professional checks any new or changed word first. To
-  turn it off, change `data-live="yes"` to `"no"` on `<section id="word">`.
+- **Today's games** come from `games.js`. See "The games".
 
 ## In the news
 
@@ -525,14 +573,14 @@ is a badge on the card and not a second card. Pressing a badge downloads that
 language's PDF — nobody should open a page and then hunt for the file.
 
 1. Put the PDF in `assets/guides/`.
-2. Make a cover image from its first page, about 620px wide, saved as `.jpg`
-   next to the PDF. With no `pdftoppm` on the machine, macOS does it alone:
-   `sips -s format png guide.pdf --out cover.png`, then
-   `sips -s format jpeg -s formatOptions 85 -Z 1240 cover.png --out guide.jpg`.
+2. Add a picture of its first page for each language, 720px wide, named like
+   `label-en.webp`. Then copy `lab-report.html` for the guide's own page, and add
+   its parts, questions and PDF names to `games.js`.
 3. In `guides.html`, find `<!-- ADD NEW GUIDE CARDS HERE -->` and copy the
    `<li class="guide">` block above it.
 4. Change the title, the alt text, the description, the `<dd>` facts, the cover
-   `src`, and the `href` on every link. Give each link its own
+   `src`, `data-cover`, and the `href` on every link. The picture
+   and title open the guide's page; the badges open PDFs. Give each badge its own
    `data-goatcounter-click` name.
 5. Set `data-topic` (`medications`, `lab-results`, `insurance`,
    `chronic-conditions`) and `data-keywords` — the words someone would actually

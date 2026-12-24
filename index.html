@@ -23,10 +23,23 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
-  <link rel="stylesheet" href="styles.css?v=46">
+  <!-- Bump ?v= on every page when styles.css or any script changes. -->
+  <link rel="stylesheet" href="styles.css?v=47">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
+  </script>
+  <script>
+    // Someone who picked another language last time: hold the page until it is ready.
+    (function (d) {
+      try {
+        var c = sessionStorage.getItem('medlit-lang') || localStorage.getItem('medlit-lang');
+        if (!c || c === 'en') return;
+        d.lang = c;
+        if (c === 'fa') d.dir = 'rtl';
+        d.className += ' tr-wait';
+        setTimeout(function () { d.classList.remove('tr-wait'); }, 2500);
+      } catch (e) {}
+    })(document.documentElement);
   </script>
   <!-- Everything used to be on this page. Old links such as /#guides still work. -->
   <script>
@@ -93,6 +106,7 @@
         <ul>
           <li><a href="about.html">About</a></li>
           <li><a href="guides.html">Guides</a></li>
+          <li><a href="games.html">Games</a></li>
           <li><a href="partners.html">Partners</a></li>
           <li><a href="workshops.html">Workshops</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -266,7 +280,7 @@
             <div class="event__say">
               <p class="events__when">
                 <time datetime="2027-01-12T18:00:00-06:00">Tuesday, January 12, 2027</time>
-                <span class="events__time">6:00&ndash;7:00 PM Central</span>
+                <span class="events__time">6:00 to 7:00 PM Central</span>
               </p>
               <h3>A virtual panel on health literacy</h3>
               <p>
@@ -279,63 +293,13 @@
             <div class="event__act">
               <a class="action action--solid"
                  href="https://medsearchr.org/events.html#first-webinar"
-                 data-goatcounter-click="panel-register">Register on MedSearchr</a>
+                 data-goatcounter-click="panel-register" target="_blank" rel="noopener">Register on MedSearchr</a>
               <p class="event__cal">Add it to
-                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=MedLit%20panel%20on%20health%20literacy&amp;dates=20270113T000000Z/20270113T010000Z&amp;location=Online&amp;details=Dr.%20Teresa%20Wagner%20of%20UNT%20Health%20explains%20why%20medical%20paperwork%20is%20so%20hard%20to%20read%2C%20and%20what%20helps.%20Sign%20up%3A%20https%3A//medsearchr.org/events.html%23first-webinar" data-goatcounter-click="panel-google-calendar">Google Calendar</a> or
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=MedLit%20panel%20on%20health%20literacy&amp;dates=20270113T000000Z/20270113T010000Z&amp;location=Online&amp;details=Dr.%20Teresa%20Wagner%20of%20UNT%20Health%20explains%20why%20medical%20paperwork%20is%20so%20hard%20to%20read%2C%20and%20what%20helps.%20Sign%20up%3A%20https%3A//medsearchr.org/events.html%23first-webinar" data-goatcounter-click="panel-google-calendar" target="_blank" rel="noopener">Google Calendar</a> or
                 <a href="assets/events/2027-01-12-panel.ics" data-goatcounter-click="panel-ics">Apple and Outlook</a></p>
             </div>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <!-- HEARD THAT WORD? A new word each day, chosen by the script. Have a
-         licensed health professional check any new or changed word. To turn
-         the box off, change data-live to "no".
-         One line per day of the month: word | how to say it | what it means. -->
-    <section class="word" id="word" data-live="yes" aria-labelledby="word-h" hidden>
-      <div class="wide" data-reveal>
-        <div class="word__box">
-          <h2 id="word-h">Heard That Word?</h2>
-          <div>
-            <p class="word__word"></p>
-            <p class="word__say"></p>
-            <p class="word__means"></p>
-          </div>
-        </div>
-        <ol class="word__list" hidden>
-          <li>Borborygmus | bor-buh-RIG-mus | Your stomach growling.</li>
-          <li>Syncope | SING-kuh-pee | Fainting.</li>
-          <li>Epistaxis | ep-ih-STAK-sis | A nosebleed.</li>
-          <li>Singultus | sing-GUL-tus | Hiccups.</li>
-          <li>Pruritus | proo-RY-tus | Itching.</li>
-          <li>Idiopathic | id-ee-oh-PATH-ik | Doctors don&rsquo;t know what caused it.</li>
-          <li>Bruxism | BRUK-siz-um | Grinding or clenching your teeth.</li>
-          <li>Cerumen | suh-ROO-mun | Earwax.</li>
-          <li>Paresthesia | pair-us-THEE-zhuh | A tingling, pins-and-needles feeling.</li>
-          <li>Nosocomial | noh-suh-KOH-mee-ul | Picked up while in the hospital, like an infection.</li>
-          <li>Sublingual | sub-LING-gwul | Goes under your tongue.</li>
-          <li>Diaphoresis | dy-uh-fuh-REE-sis | Heavy sweating.</li>
-          <li>Horripilation | hor-ip-uh-LAY-shun | Goosebumps.</li>
-          <li>Dyspnea | DISP-nee-uh | Shortness of breath.</li>
-          <li>Titrate | TY-trayt | To change a dose little by little until it works well for you.</li>
-          <li>Urticaria | ur-tih-KAIR-ee-uh | Hives.</li>
-          <li>Ecchymosis | ek-ih-MOH-sis | A bruise.</li>
-          <li>Prodrome | PROH-drohm | Early signs that show up before an illness fully starts.</li>
-          <li>Nocturia | nok-TOOR-ee-uh | Waking up at night to pee.</li>
-          <li>Xerostomia | zeer-uh-STOH-mee-uh | Dry mouth.</li>
-          <li>Dysphagia | dis-FAY-juh | Trouble swallowing.</li>
-          <li>Iatrogenic | eye-at-ruh-JEN-ik | Caused by medical care, like a side effect of a treatment.</li>
-          <li>Presbyopia | prez-bee-OH-pee-uh | Trouble seeing things up close as you get older.</li>
-          <li>Myalgia | my-AL-juh | Muscle pain.</li>
-          <li>Emesis | EM-uh-sis | Throwing up.</li>
-          <li>Erythema | air-uh-THEE-muh | Redness of the skin.</li>
-          <li>Polydipsia | pol-ee-DIP-see-uh | Being very thirsty much of the time.</li>
-          <li>Febrile | FEB-ryl | Having a fever.</li>
-          <li>Sequela | sih-KWEL-uh | A health problem left behind by an earlier illness or injury.</li>
-          <li>Malaise | muh-LAYZ | Feeling unwell overall, without one clear symptom.</li>
-          <li>Sphygmomanometer | sfig-moh-muh-NOM-ih-ter | The device with a cuff that checks your blood pressure.</li>
-        </ol>
       </div>
     </section>
 
@@ -420,7 +384,7 @@
         <h2 id="press-h">In the news.</h2>
         <a class="press__item"
            href="https://thekatynews.com/2026/12/03/bridgeland-high-school-senior-writes-free-health-guides-to-help-families-read-prescriptions-and-lab-results/"
-           data-goatcounter-click="press-katy-news">
+           data-goatcounter-click="press-katy-news" target="_blank" rel="noopener">
           <span class="press__meta">
             <span class="press__outlet">The Katy News</span>
             <time class="press__when" datetime="2026-12-03">December 3, 2026</time>
@@ -429,6 +393,46 @@
             Guides to Help Families Read Prescriptions and Lab Results</span>
           <span class="press__more">Read the article <span aria-hidden="true">&rarr;</span></span>
         </a>
+      </div>
+    </section>
+
+    <!-- TODAY'S GAMES. The words and lines are in games.js, one for each day of
+         the month. The section stays hidden unless that script runs. -->
+    <section class="today" id="today" aria-labelledby="today-h" hidden>
+      <div class="wide">
+        <div data-reveal>
+          <h2 id="today-h">Today&rsquo;s games</h2>
+          <p class="today__lede">Two quick games about words you might hear at the doctor. New ones every day.</p>
+        </div>
+
+        <div class="word" id="word" data-reveal>
+          <h2>Heard That Word?</h2>
+          <div class="word__top">
+            <p class="word__word" lang="en" dir="ltr" translate="no"></p>
+            <div class="game__row">
+              <button class="action action--plain word__hear" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>
+                Hear it
+              </button>
+              <button class="action action--solid word__show" type="button" aria-expanded="false" aria-controls="word-means">What does it mean?</button>
+            </div>
+          </div>
+          <p class="only-other">This is an English word you might hear at the doctor.</p>
+          <div class="word__fold" id="word-means"><div><div class="word__in"></div></div></div>
+          <p class="word__ai">The voice is AI. <span class="word__oops" role="status"></span></p>
+        </div>
+
+        <div class="game" id="news" data-reveal>
+          <h2>Good news or bad news?</h2>
+          <p class="game__lede">Some words mean something else at the doctor&rsquo;s office. What would you think if you heard this?</p>
+          <div class="game__two">
+            <div id="news-game"></div>
+            <div class="wheel" id="news-wheel" hidden></div>
+          </div>
+          <p class="game__fine">Study numbers come from a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9713608" target="_blank" rel="noopener">2022 study of 215 adults</a>. If you&rsquo;re not sure what your doctor means, ask.</p>
+        </div>
+
+        <p class="today__more"><a class="action action--solid" href="games.html">Play more games</a></p>
       </div>
     </section>
 
@@ -464,7 +468,7 @@
             </a>
           </li>
           <li>
-            <a href="https://www.instagram.com/med.literate/">
+            <a href="https://www.instagram.com/med.literate/" target="_blank" rel="noopener">
               <svg class="foot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
                    aria-hidden="true" focusable="false">
@@ -476,7 +480,7 @@
             </a>
           </li>
           <li>
-            <a href="https://www.tiktok.com/@med.literate">
+            <a href="https://www.tiktok.com/@med.literate" target="_blank" rel="noopener">
               <svg class="foot__icon" viewBox="0 0 24 24" fill="currentColor"
                    aria-hidden="true" focusable="false">
                 <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5
@@ -499,7 +503,9 @@
     </div>
   </footer>
 
-  <script src="site.js?v=46" onerror="document.documentElement.className=''"></script>
+  <script src="lang.js?v=47"></script>
+  <script src="games.js?v=47"></script>
+  <script src="site.js?v=47" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->

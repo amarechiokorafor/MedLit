@@ -1,0 +1,43 @@
+{
+  "_note": "Which words in a translated sentence are a link, bold or highlighted, in the same order as on the English page. If a sentence changes in the sheet, change its words here too. build.py says so when they no longer match.",
+  "Understanding your own health shouldn’t be a privilege": {
+    "es": ["privilegio"], "vi": ["đặc quyền"], "tr": ["ayrıcalık"], "fa": ["امتیاز"]
+  },
+  "We’re students who turn confusing medical paperwork into plain language. We write free one-page guides and run free workshops on prescription labels and lab reports. Our guides come in English, Spanish, Vietnamese, Turkish, and Persian.": {
+    "es": ["guías gratuitas de una página", "talleres gratuitos", "inglés, español, vietnamita, turco y persa"],
+    "vi": ["hướng dẫn một trang miễn phí", "buổi học miễn phí", "tiếng Anh, Tây Ban Nha, Việt, Thổ Nhĩ Kỳ và Ba Tư"],
+    "tr": ["Tek sayfalık ücretsiz rehberler", "ücretsiz atölyeler", "İngilizce, İspanyolca, Vietnamca, Türkçe ve Farsça"],
+    "fa": ["راهنماهای رایگان یک‌صفحه‌ای", "کارگاه‌های رایگان", "انگلیسی، اسپانیایی، ویتنامی، ترکی و فارسی"]
+  },
+  "We started in Greater Houston. Now we have a chapter in Phoenix, Arizona, too.": {
+    "es": ["Phoenix, Arizona"], "vi": ["Phoenix, Arizona"], "tr": ["Phoenix, Arizona"], "fa": ["فینیکس، آریزونا"]
+  },
+  "We’re students. We started MedLit in Greater Houston in May 2026, and now we have a chapter in Phoenix, Arizona, too.": {
+    "es": ["Phoenix, Arizona"], "vi": ["Phoenix, Arizona"], "tr": ["Phoenix, Arizona"], "fa": ["فینیکس، آریزونا"]
+  },
+  "Add it to Google Calendar or Apple and Outlook": {
+    "es": ["Google Calendar", "Apple y Outlook"], "vi": ["Google Calendar", "Apple và Outlook"],
+    "tr": ["Google Takvim", "Apple ve Outlook"], "fa": ["Google Calendar", "Apple و Outlook"]
+  },
+  "No fees. You print your own guides.": {
+    "es": ["Sin cuotas."], "vi": ["Không thu phí."], "tr": ["Ücret yok."], "fa": ["بدون هزینه عضویت."]
+  },
+  "Collected is the day your sample was taken.": {
+    "es": ["Fecha de recolección"], "vi": ["Ngày lấy mẫu"], "tr": ["Alınma tarihi"], "fa": ["تاریخ نمونه‌گیری"]
+  },
+  "Report date is when the lab put the report together. It can be days later.": {
+    "es": ["Fecha del informe"], "vi": ["Ngày báo cáo"], "tr": ["Rapor tarihi"], "fa": ["تاریخ گزارش"]
+  },
+  "Result is what the lab found in your sample.": {
+    "es": ["Resultado"], "vi": ["Kết quả"], "tr": ["Sonuç"], "fa": ["نتیجه"]
+  },
+  "Units tell you how the result is measured.": {
+    "es": ["Unidades"], "vi": ["Đơn vị"], "tr": ["Birim"], "fa": ["واحد"]
+  },
+  "Reference range is where results usually fall for most healthy people.": {
+    "es": ["Rango de referencia"], "vi": ["Khoảng tham chiếu"], "tr": ["Referans aralığı"], "fa": ["محدوده مرجع"]
+  },
+  "Flag usually marks a result outside the range. It’s often an H for high or an L for low.": {
+    "es": ["Indicador"], "vi": ["Ký hiệu"], "tr": ["İşaret"], "fa": ["علامت"]
+  }
+}

@@ -23,10 +23,23 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Bump ?v= on styles.css and site.js, on every page, when either changes. -->
-  <link rel="stylesheet" href="styles.css?v=46">
+  <!-- Bump ?v= on every page when styles.css or any script changes. -->
+  <link rel="stylesheet" href="styles.css?v=47">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
+  </script>
+  <script>
+    // Someone who picked another language last time: hold the page until it is ready.
+    (function (d) {
+      try {
+        var c = sessionStorage.getItem('medlit-lang') || localStorage.getItem('medlit-lang');
+        if (!c || c === 'en') return;
+        d.lang = c;
+        if (c === 'fa') d.dir = 'rtl';
+        d.className += ' tr-wait';
+        setTimeout(function () { d.classList.remove('tr-wait'); }, 2500);
+      } catch (e) {}
+    })(document.documentElement);
   </script>
 </head>
 
@@ -56,6 +69,7 @@
         <ul>
           <li><a href="about.html">About</a></li>
           <li><a href="guides.html">Guides</a></li>
+          <li><a href="games.html">Games</a></li>
           <li><a href="partners.html">Partners</a></li>
           <li><a href="workshops.html">Workshops</a></li>
           <li><a href="contact.html" aria-current="page">Contact</a></li>
@@ -99,7 +113,7 @@
             You can print guides, drop them off, write new ones, or check our translations. If you explain things well or speak a second language, we&rsquo;d love your help.
           </p>
           <p class="act">
-            <a class="action action--solid" href="https://docs.google.com/forms/d/e/1FAIpQLSfiFyv2s3vsLOwoBu9zVPn5o7HKVHfSNGqbgufhjphpZy_h0g/viewform">
+            <a class="action action--solid" href="https://docs.google.com/forms/d/e/1FAIpQLSfiFyv2s3vsLOwoBu9zVPn5o7HKVHfSNGqbgufhjphpZy_h0g/viewform" target="_blank" rel="noopener">
               Volunteer with MedLit
             </a>
           </p>
@@ -109,7 +123,7 @@
           <p class="volunteer__hours">
             Already volunteering?
             <a href="https://docs.google.com/forms/d/e/1FAIpQLScLH6j8_-dfggbeB2p0WIYp7nVSYbpSfJ5AvShFJ3h5CY5QYw/viewform"
-               data-goatcounter-click="volunteer-hours">Log your hours</a>.
+               data-goatcounter-click="volunteer-hours" target="_blank" rel="noopener">Log your hours</a>.
           </p>
           <!-- The step up from volunteering, so it sits under it rather than
                competing with the button above. -->
@@ -167,7 +181,7 @@
             </a>
           </li>
           <li>
-            <a href="https://www.instagram.com/med.literate/">
+            <a href="https://www.instagram.com/med.literate/" target="_blank" rel="noopener">
               <svg class="foot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
                    aria-hidden="true" focusable="false">
@@ -179,7 +193,7 @@
             </a>
           </li>
           <li>
-            <a href="https://www.tiktok.com/@med.literate">
+            <a href="https://www.tiktok.com/@med.literate" target="_blank" rel="noopener">
               <svg class="foot__icon" viewBox="0 0 24 24" fill="currentColor"
                    aria-hidden="true" focusable="false">
                 <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5
@@ -202,7 +216,8 @@
     </div>
   </footer>
 
-  <script src="site.js?v=46" onerror="document.documentElement.className=''"></script>
+  <script src="lang.js?v=47"></script>
+  <script src="site.js?v=47" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->
