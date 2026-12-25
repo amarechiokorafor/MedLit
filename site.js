@@ -194,7 +194,16 @@ function medlitChip(text, onPress) {
       b.setAttribute('aria-expanded', open);
       b.textContent = open ? 'Show less' : 'Read more';
     }
-    b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') !== 'true', from = p.offsetHeight;
+      set(open);
+      var to = p.offsetHeight;
+      // Closing: keep every line showing until the box has shrunk.
+      if (!open) p.classList.remove('is-folded');
+      MedLit.move(p, [{ height: from + 'px', overflow: 'clip' }, { height: to + 'px', overflow: 'clip' }], 420, function () {
+        p.classList.toggle('is-folded', b.getAttribute('aria-expanded') !== 'true');
+      });
+    });
     set(false);
     return function () {
       if (b.getAttribute('aria-expanded') === 'true') return;
@@ -244,7 +253,7 @@ function medlitChip(text, onPress) {
       var url = pick.value;
       function failed() { said.textContent = url; }   // still there to copy by hand
       if (!navigator.clipboard) return failed();
-      navigator.clipboard.writeText(url).then(function () { said.textContent = 'Link copied.'; }, failed);
+      navigator.clipboard.writeText(url).then(function () { said.textContent = 'Link copied.'; MedLit.move(said, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }]); }, failed);
     }
     btn.addEventListener('click', function () {
       if (!canShare) return copy();
@@ -276,7 +285,7 @@ function medlitChip(text, onPress) {
     window.addEventListener('load', function () {
       open.forEach(function (l) { new Image().src = src(img, l.code); });
     });
-    MedLit.onChange(function (code) { img.src = src(img, code); });
+    MedLit.onChange(function (code) { img.src = src(img, code); MedLit.move(img, [{ opacity: .2 }, { opacity: 1 }], 450); });
   });
 })();
 
@@ -661,6 +670,7 @@ function medlitChip(text, onPress) {
     });
     li.appendChild(a);
     li.hidden = i >= SHOWN;
+    li.style.setProperty('--i', i < SHOWN ? i : Math.min(i - SHOWN, 12));
     list.appendChild(li);
   });
   box.querySelector('.sent__text').textContent = commas(total) + ' guides in ' + rows.length +
@@ -693,6 +703,7 @@ function medlitChip(text, onPress) {
   if (!svg) return;
   var dots = Array.prototype.slice.call(svg.querySelectorAll('.map__dot'));
   var rows = Array.prototype.slice.call(map.querySelectorAll('.map__list a[data-opens]'));
+  dots.forEach(function (a, i) { a.style.setProperty('--i', i); });     // they drop in one by one
 
   var names = {}, order = [], speaks = {};
   function add(id, code) {

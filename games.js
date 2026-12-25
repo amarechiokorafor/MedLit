@@ -185,6 +185,54 @@
     }
     return a;
   }
+  // A check or a cross that draws itself.
+  function tick(ok) {
+    var s = h('span', 'tick ' + (ok ? 'is-ok' : 'is-no'));
+    s.innerHTML = '<svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="12.5"/><path pathLength="1" d="' +
+      (ok ? 'M8.200 14.600l4 4 7.800-8.600' : 'M9.500 9.500l9 9M18.500 9.500l-9 9') + '"/></svg>';
+    return s;
+  }
+  // One dash per question: filled for right, hollow for wrong. The words
+  // beside it say the same thing, so screen readers skip it.
+  function pips(total, got, at) {
+    var row = h('div', 'pips');
+    row.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < total; i++) {
+      row.appendChild(h('span', got[i] === true ? 'is-ok' : got[i] === false ? 'is-no' : i === at ? 'is-now' : ''));
+    }
+    return row;
+  }
+  // THE RESULTS. A ring with one piece per question, in the order they were
+  // answered, and the score counting up in the middle.
+  function results(got, title, note) {
+    var n = got.length, s = got.filter(Boolean).length, around = 2 * Math.PI * 50, one = around / n;
+    var ring = h('div', 'ring'), svg = '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">';
+    got.forEach(function (ok, i) {
+      svg += '<circle class="' + (ok ? 'is-ok' : 'is-no') + '" style="--i:' + i + '" cx="60" cy="60" r="50" stroke-dasharray="' +
+        (one - 5) + ' ' + around + '" transform="rotate(' + (-90 + 360 / n * i) + ' 60 60)"/>';
+    });
+    ring.innerHTML = svg + '<text x="60" y="71" direction="ltr"></text></svg>';
+    var text = ring.querySelector('text'), t0 = null, ms = 300 + n * 90;
+    function put(x) { text.textContent = MedLit.number(x) + '/' + MedLit.number(n); }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) put(s);
+    else {
+      put(0);
+      requestAnimationFrame(function step(now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min((now - t0) / ms, 1);
+        put(Math.round(s * p));
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }
+    // A little paper in the air for a good round.
+    if (s / n >= .8) for (var i = 0; i < 16; i++) {
+      var bit = h('i', 'bit');
+      bit.setAttribute('aria-hidden', 'true');
+      bit.style.cssText = '--a:' + (i * 22.5 + Math.random() * 14) + 'deg;--d:' + (5.6 + Math.random() * 1.6) + 'rem;--t:' + Math.round(ms + Math.random() * 160) + 'ms';
+      ring.appendChild(bit);
+    }
+    return h('div', 'result', ring, h('div', 'result__say', mark(h('h3', '', title)), note && h('p', '', note)));
+  }
   var redraw = [];
   MedLit.onChange(function () { redraw.forEach(function (fn) { fn(); }); });
   function live(fn) { redraw.push(fn); fn(); }
@@ -213,16 +261,16 @@
       MedLit.lang() !== 'en' && h('p', 'game__en', t('In English') + ': ', english(NEWS[n][0])));
   }
   function newsAsk(n, onPick) {
-    return h('div', '', newsLine(n), h('div', 'game__row',
+    return h('div', 'is-ask', newsLine(n), h('div', 'game__row',
       button('action action--amber', t('Good news'), function () { onPick('good'); }),
       button('action action--amber', t('Bad news'), function () { onPick('bad'); })));
   }
   function newsAnswer(n, pick) {
     var x = NEWS[n], good = x[1] === 'good';
-    return h('div', '', newsLine(n),
-      mark(h('h3', '', t(pick === x[1]
+    return h('div', 'is-ans', newsLine(n),
+      mark(h('h3', 'verdict', tick(pick === x[1]), h('span', '', t(pick === x[1]
         ? (good ? 'Right. It’s good news.' : 'Right. It’s bad news.')
-        : (good ? 'Not quite. It’s good news.' : 'Not quite. It’s bad news.')))),
+        : (good ? 'Not quite. It’s good news.' : 'Not quite. It’s bad news.'))))),
       h('p', '', t(x[2])),
       x[3] && h('p', 'game__small', t(x[4] === 'knew'
         ? '{n}% of people in the study knew what this meant.'
@@ -356,7 +404,7 @@
           // The id is random, says nothing about the person, and only stops a
           // retry from being counted twice.
           if (!mine()) keep({ day: day, pick: pick, id: Math.random().toString(36).slice(2, 12) });
-          drawNews();
+          MedLit.resize(game, drawNews);
           land(game);
           report();
         }));
@@ -391,42 +439,61 @@
   })();
 
   // ------------------------------------------------- rounds of ten, Games page
-  function round(box, action, draw, answered, isRight, options) {
+  function round(box, action, draw, answered, isRight, again, options) {
     if (!box) return;
     var all = WORDS.map(function (w, i) { return i; });
-    var list, at, score, pick, extra;
+    var list, at, got, pick, extra, done;
     function next(first) {
-      if (first) { list = shuffle(all).slice(0, 10); at = 0; score = 0; } else at++;
-      pick = null;
+      if (first) { list = shuffle(all).slice(0, 10); at = 0; got = []; } else at++;
+      pick = null; done = false;
       extra = options && options(list[at]);
       show();
     }
     function show() {
       var last = at === 9, n = list[at];
-      var top = h('p', 'game__count', t('{a} of {b}', { a: at + 1, b: 10 }));
+      if (done) { finish(); return; }
+      var top = h('div', 'game__top', h('p', 'game__count', t('{a} of {b}', { a: at + 1, b: 10 })), pips(10, got, at));
       if (pick === null) {
         fill(box, top, draw(n, function (p) {
           pick = p;
-          if (isRight(n, p)) score++;
-          show(); land(box);
+          got[at] = isRight(n, p);
+          MedLit.resize(box, show); land(box);
         }, extra));
         return;
       }
       fill(box, top, answered(n, pick),
-        last && h('p', 'game__score', t('You got {s} of 10.', { s: score })),
-        h('div', 'game__row', button(action, t(last ? 'Play again' : 'Next one'), function () {
-          next(last);
-          mark(box.querySelector('blockquote')); land(box);
+        h('div', 'game__row', button(action, t(last ? 'See your results' : 'Next one'), function () {
+          if (last) { done = true; MedLit.resize(box, show); land(box); return; }
+          go(false);
         })));
+    }
+    function go(first) {
+      MedLit.resize(box, function () { next(first); });
+      mark(box.querySelector('blockquote')); land(box);
+    }
+    function finish() {
+      var s = got.filter(Boolean).length, missed = list.filter(function (n, i) { return !got[i]; });
+      var look = missed.length && h('div', 'missed', h('h4', '', t('Look at these again')));
+      missed.forEach(function (n) {
+        var x = again(n);
+        look.appendChild(h('details', '', h('summary', '', x[0]), h('p', '', x[1], x[2])));
+      });
+      fill(box,
+        results(got, t('You got {s} of 10.', { s: s }), t(s === 10 ? 'You got every one.' : s >= 7 ? 'Nice work.'
+          : 'These are hard. Play again and see how many you remember.')),
+        look, h('div', 'game__row', button(action, t('Play again'), function () { go(true); })));
+      // Scroll back if the last answer left the top of the results off screen.
+      if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'center' });
     }
     next(true);
     redraw.push(show);
   }
   round($('round-news'), 'action action--amber', newsAsk, newsAnswer,
-    function (n, p) { return p === NEWS[n][1]; });
+    function (n, p) { return p === NEWS[n][1]; },
+    function (n) { return [t(NEWS[n][0]), t(NEWS[n][1] === 'good' ? 'Good news' : 'Bad news') + '. ', t(NEWS[n][2])]; });
   round($('round-words'), 'action action--solid',
     function (n, onPick, choices) {
-      return h('div', '', h('blockquote', 'game__line', t(WORDS[n][3])),
+      return h('div', 'is-ask', h('blockquote', 'game__line', t(WORDS[n][3])),
         h.apply(null, ['div', 'game__row'].concat(choices.map(function (c) {
           var b = button('action action--plain', WORDS[c][0], function () { onPick(c); });
           b.lang = 'en'; b.dir = 'ltr'; b.setAttribute('translate', 'no');
@@ -435,11 +502,12 @@
     },
     function (n, p) {
       var w = WORDS[n];
-      return h('div', '', h('blockquote', 'game__line', t(w[3])),
-        mark(h('h3', '', sentence(p === n ? 'Right. It’s “{x}.”' : 'Not quite. It’s “{x}.”', english(w[0].toLowerCase())))),
+      return h('div', 'is-ans', h('blockquote', 'game__line', t(w[3])),
+        mark(h('h3', 'verdict', tick(p === n), sentence(p === n ? 'Right. It’s “{x}.”' : 'Not quite. It’s “{x}.”', english(w[0].toLowerCase())))),
         h('p', '', sentence('You say it {x}.', english(w[1])), ' ', t(w[4])));
     },
     function (n, p) { return p === n; },
+    function (n) { return [t(WORDS[n][3]), english(WORDS[n][0], 'strong'), english(' (' + WORDS[n][1] + ')')]; },
     // Two wrong words, of the same kind when there are enough of them.
     function (n) {
       var rest = shuffle(WORDS.map(function (w, i) { return i; }).filter(function (i) { return i !== n; }));
@@ -450,10 +518,12 @@
   // -------------------------------------------- tap any part, and "Find it"
   each(document.querySelectorAll('[data-paper]'), function (box) {
     var kind = box.getAttribute('data-paper'), asks = box.hasAttribute('data-find') && FIND[kind];
-    var paper = PAPER[kind], at = 0, sel = null;
+    var paper = PAPER[kind], at = 0, sel = null, got = [], seen = {}, end = false;
     var sheet = h('div', 'paper'), info = h('div', 'paper__info');
     var say = h('div', 'paper__say'), row = h('div', 'game__row');
     say.setAttribute('aria-live', 'polite');
+    var track = h('div', 'game__top');
+    info.appendChild(track);
     info.appendChild(say);
     function part(k) { return paper.parts.filter(function (p) { return p[0] === k; })[0]; }
     function tell(head, body) { fill(say, h('h3', '', head), h('p', '', body)); }
@@ -463,9 +533,10 @@
       var line = h('div', 'paper__row');
       r.forEach(function (k) {
         btns[k] = button('paper__part', '', function () {
-          if (asks && sel === asks[at][1]) return;      // already found
-          sel = k;
-          draw();
+          if (asks && (end || sel === asks[at][1])) return;      // already found
+          if (asks && got[at] === undefined) got[at] = k === asks[at][1];   // the first tap counts
+          sel = k; seen[k] = true;
+          MedLit.resize(info, draw);
         });
         line.appendChild(btns[k]);
       });
@@ -474,9 +545,14 @@
     var next = null;
     if (asks) {
       next = button('action action--solid', '', function () {
-        at = at === asks.length - 1 ? 0 : at + 1;
+        if (at === asks.length - 1 && !end) {
+          end = true; sel = null;
+          MedLit.resize(info, draw);
+          return;               // the button stays under the finger and says Play again
+        }
+        if (end) { at = 0; got = []; end = false; } else at++;
         sel = null;
-        draw();
+        MedLit.resize(info, draw);
         btns[paper.rows[0][0]].focus({ preventScroll: true });
       });
       row.appendChild(next);
@@ -490,20 +566,29 @@
 
     function draw() {
       Object.keys(btns).forEach(function (k) {
-        var on = sel === k;
+        var on = end ? asks.some(function (q) { return q[1] === k; }) : sel === k;
         fill(btns[k], paper.heads && h('small', '', t(paper.heads[k])), h('bdi', '', t(part(k)[1])));
-        btns[k].className = 'paper__part' + (!on ? '' : !asks ? ' is-on' : k === asks[at][1] ? ' is-right' : ' is-wrong');
+        btns[k].className = 'paper__part' + (!on ? '' : !asks ? ' is-on' : end || k === asks[at][1] ? ' is-right' : ' is-wrong');
         if (!asks) btns[k].setAttribute('aria-pressed', on);
       });
       var p = sel && part(sel);
       if (!asks) {
+        var all = paper.parts.length, n = Object.keys(seen).length, bar = pips(all, []);
+        for (var i = 0; i < n; i++) bar.children[i].className = 'is-ok';
+        fill(track, h('p', 'game__count', t('{a} of {b}', { a: n, b: all })), bar);
         if (p) tell(t(p[2]), t(p[3]));
         else tell(t('Start anywhere'), t('Tap a part to see what it means.'));
         return;
       }
+      fill(track, !end && pips(asks.length, got, at));
       var last = at === asks.length - 1, won = sel === asks[at][1];
-      next.hidden = !won;
-      next.textContent = t(last ? 'Play again' : 'Next');
+      next.hidden = !won && !end;
+      next.textContent = t(end ? 'Play again' : last ? 'See your results' : 'Next');
+      if (end) {
+        fill(say, results(got, t('You found all four'),
+          t('You found {s} of {b} on your first tap.', { s: got.filter(Boolean).length, b: asks.length })));
+        return;
+      }
       if (!p) tell(t('Question {a} of {b}', { a: at + 1, b: asks.length }), t(asks[at][0]) + ' ' + t('Tap it.'));
       else if (won) tell(t(last ? 'You found all four' : 'That’s it'), t(p[2]) + '. ' + t(p[3]));
       else tell(t('Not that one'), t('You tapped “{x}.”', { x: t(p[2]) }) + ' ' + t(asks[at][0]) + ' ' + t('Tap it.'));
@@ -565,6 +650,7 @@
       var title = page.querySelector('h1').textContent;
       play.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="' +
         (a.paused ? 'M8 5v14l11-7z' : 'M6 5h4v14H6zM14 5h4v14h-4z') + '"/></svg>';
+      play.classList.toggle('is-on', !a.paused);
       play.setAttribute('aria-label', t(a.paused ? 'Play' : 'Pause') + ': ' + title);
       slide.setAttribute('aria-label', title);
       name.textContent = title;
@@ -580,7 +666,11 @@
       read.href = 'assets/guides/' + PDFS[kind][code] + '.pdf';
       read.setAttribute('data-goatcounter-click', 'guide-open-' + (kind === 'lab' ? 'lab-' : '') + code);
       var s = shot(code);
-      function swap() { if (lang === code) pic.src = s.src; }
+      function swap() {
+        if (lang !== code || pic.src === s.src) return;
+        pic.src = s.src;
+        MedLit.move(pic, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 450);
+      }
       if (s.complete) swap(); else s.addEventListener('load', swap, { once: true });
       said.textContent = '';
       // The PDFs are out already. A recording waits until its language has
@@ -595,7 +685,7 @@
     page.querySelector('.gpage__copy').addEventListener('click', function () {
       function failed() { said.textContent = read.href; }      // still there to copy by hand
       if (!navigator.clipboard) return failed();
-      navigator.clipboard.writeText(read.href).then(function () { said.textContent = t('Link copied'); }, failed);
+      navigator.clipboard.writeText(read.href).then(function () { said.textContent = t('Link copied'); MedLit.move(said, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }]); }, failed);
     });
     live(function () { pick(MedLit.lang()); });
   })();
