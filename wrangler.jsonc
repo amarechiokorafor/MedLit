@@ -1,0 +1,15 @@
+{
+  // Tells Cloudflare how to publish the site: every file in this folder, plus
+  // the small program that counts players. README.md explains it.
+  "name": "medlit",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "PLAYS", "class_name": "Plays" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Plays"] }]
+}
