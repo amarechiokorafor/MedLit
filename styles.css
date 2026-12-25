@@ -2240,6 +2240,8 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
 .word h2 { margin-bottom: 0; }
 .word__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 2rem; }
 .word__word { margin: 0; font-size: var(--t2); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.word__how { margin: .15rem 0 0; font-size: var(--small); color: var(--navy-deep); }
+[dir="rtl"] :is(.word__word, .word__how) { text-align: right; }
 .word__top .game__row { margin-top: .4rem; }
 .word__hear.is-on { background: var(--amber); }
 .word__fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s var(--ease), visibility .4s; }

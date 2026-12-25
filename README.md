@@ -122,8 +122,7 @@ language's recordings on the guide pages.
 **To fix a translation,** put it in the "Your fix" column of
 `translations/MedLit Translations.xlsx`, run `python3 translations/build.py`, and
 bump `?v=`. `extra.csv` has the short lines the sheet does not cover, such as
-"In {n} days"; have any new one
-checked too.
+"In {n} days"; those were drafted here and need checking too.
 
 **When English words change on a page,** change them in the sheet as well.
 A line with no match simply stays in English.

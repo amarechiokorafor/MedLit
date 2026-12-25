@@ -13,10 +13,10 @@
 var MedLit = (function () {
   var LANGS = [
     { code: 'en', name: 'English', flag: 'us', live: true },
-    { code: 'es', name: 'Español', flag: 'es', live: true },
-    { code: 'vi', name: 'Tiếng Việt', flag: 'vn', live: true },
-    { code: 'tr', name: 'Türkçe', flag: 'tr', live: true },
-    { code: 'fa', name: 'فارسی', flag: 'ir', live: true, rtl: true }
+    { code: 'es', name: 'Español', flag: 'es', live: false },
+    { code: 'vi', name: 'Tiếng Việt', flag: 'vn', live: false },
+    { code: 'tr', name: 'Türkçe', flag: 'tr', live: false },
+    { code: 'fa', name: 'فارسی', flag: 'ir', live: false, rtl: true }
   ];
 
   var root = document.documentElement;
