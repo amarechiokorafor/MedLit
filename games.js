@@ -247,9 +247,10 @@
     function drawWord() {
       var w = WORDS[dayIndex(day)];
       word.querySelector('.word__word').textContent = w[0];
+      word.querySelector('.word__how').textContent = w[1];
       fill(out,
         h('div', '',
-          h('p', 'word__say', english(w[1], 'strong'), ' ', h('i', '', t(w[2]))),
+          h('p', 'word__say', h('i', '', t(w[2]))),
           h('p', 'word__mean', t(w[3])),
           h('p', 'word__eg', t(w[4]))),
         h('dl', 'word__more',
