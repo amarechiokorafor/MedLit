@@ -141,6 +141,15 @@ The daily question gives one try a day, kept in the visitor's browser. The wheel
 shows real players only, from `/api/plays`. If that cannot be reached the wheel
 stays hidden.
 
+### The player counter
+
+`worker/index.js` runs on Cloudflare, only for `/api/` addresses, and keeps two
+totals a day. `wrangler.jsonc` tells Cloudflare to publish the site with it, and
+`.assetsignore` lists the files that stay off the website. The deploy command in
+Cloudflare has to be `npx wrangler deploy`. If a build fails, the last good
+version of the site stays up. To take the counter out, revert the commit that
+added it; the wheel then hides itself.
+
 ## The chapter page
 
 `chapter.html` is for someone starting MedLit where they live. Its own rules are

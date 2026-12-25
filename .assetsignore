@@ -1,0 +1,17 @@
+# Files Cloudflare should not put on the website.
+.git
+.git/**
+.github
+.claude
+.gitignore
+.assetsignore
+.DS_Store
+.wrangler
+node_modules
+_incoming
+worker
+wrangler.jsonc
+tools
+translations
+README.md
+PRIVATE-NOTES.md
