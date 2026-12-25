@@ -141,6 +141,15 @@ The daily question gives one try a day, kept in the visitor's browser. The wheel
 shows real players only, from `/api/plays`. If that cannot be reached the wheel
 stays hidden.
 
+Each round ends on "See your results": a ring with one piece per question, the
+score, and the ones to look at again. In "Find it" only the first tap on each
+question counts.
+
+**Motion inside the blocks** is section 35 of `styles.css`, plus `MedLit.move()`
+and `MedLit.resize()` in `lang.js`. Anything that hides something first goes
+inside that section's `prefers-reduced-motion` block, so people who asked for
+less motion see it straight away.
+
 ### The player counter
 
 `worker/index.js` runs on Cloudflare, only for `/api/` addresses, and keeps two
@@ -664,10 +673,9 @@ publishing it.** A wrong link sends someone to a stranger.
 
 **Logos live in `assets/logos/`**, one PNG per partner, fitted inside 420x140
 and used in three places: the card, the pop-up and the ribbon. A partner with
-no logo keeps a navy monogram instead — St. Elizabeth Ann Seton sets its name
-as type in its own header and has no logo file, so it keeps "SE". Swap the
-`<span class="pcard__logo">` for an `<img class="pcard__logo">` the day one
-arrives.
+no logo gets a navy line drawing of what it is (a church, a loaf, a book) in the
+same white box on its card. Swap the `<span class="pcard__logo">` for an
+`<img class="pcard__logo">` the day a real logo arrives.
 
 **They come in every shape**, so both axes are capped and `object-fit:
 contain` does the rest: Fort Bend's is a 4:1 wordmark, Abba's House is square,

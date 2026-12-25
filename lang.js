@@ -324,6 +324,21 @@ var MedLit = (function () {
     t: t, number: number, langs: LANGS,
     lang: function () { return now; },
     isOpen: function (code) { return !!find(code); },
-    onChange: function (fn) { listeners.push(fn); }
+    onChange: function (fn) { listeners.push(fn); },
+    // A short movement on one element. Does nothing for people who asked
+    // their device for less motion.
+    move: function (el, frames, ms, done) {
+      var still = !el || !el.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still) { if (done) done(); return; }
+      var a = el.animate(frames, { duration: ms || 300, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+      if (done) a.onfinish = done;
+    },
+    // Runs change() and slides the box from its old height to its new one.
+    resize: function (box, change) {
+      var from = box.offsetHeight;
+      change();
+      var to = box.offsetHeight;
+      if (from && to && from !== to) MedLit.move(box, [{ height: from + 'px', overflow: 'clip' }, { height: to + 'px', overflow: 'clip' }], 420);
+    }
   };
 })();
