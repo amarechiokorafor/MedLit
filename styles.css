@@ -2252,7 +2252,7 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
 .word__more dd { margin-bottom: .9rem; }
 .word__more dd:last-child { margin-bottom: 0; }
 .word .only-other { margin-top: .6rem; }
-.word__ai { margin-top: 1rem; font-size: var(--small); color: var(--navy-deep); }
+.word__oops:not(:empty) { margin-top: 1rem; font-size: var(--small); color: var(--navy-deep); }
 
 .game { margin-top: 1.25rem; }
 .game, .play--navy {
@@ -2293,8 +2293,9 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
 .tap { background: linear-gradient(180deg, #f7f5ef, #f1eee6); }
 .tap--white { background: var(--stock); }
 .tap h2, .play h2, .listen h2, .sense :is(h1, h2)#sense-h { margin-bottom: .6rem; }
-.tap__lede, .play__lede, .listen__lede, .sense__lede { max-width: var(--read); margin-bottom: 1.6rem; font-size: var(--t3); }
-.tap__lede, .listen__lede, .sense__lede { color: var(--ink-2); }
+.listen h2 { margin-bottom: 1.4rem; }
+.tap__lede, .play__lede, .sense__lede { max-width: var(--read); margin-bottom: 1.6rem; font-size: var(--t3); }
+.tap__lede, .sense__lede { color: var(--ink-2); }
 .play--amber { background: var(--amber-lt); }
 .play__box { max-width: var(--read); }
 
