@@ -71,6 +71,7 @@
    33. Languages
    34. Games, and a page for each guide
    35. Motion inside the blocks, and the game results
+   36. Filling the wide screen: drawings, two-part headings, the footer menu
    ========================================================================== */
 
 /* ---------- 1. Fonts ------------------------------------------------------
@@ -1016,7 +1017,10 @@ a:hover { color: var(--navy-deep); }
   border: 1px solid var(--rule);
 }
 /* No logo yet: a navy line drawing in the same box. */
-.pcard__logo > svg { display: block; width: 2.1rem; height: 100%; margin-inline: auto; color: var(--navy); }
+.pcard__logo > svg, .pdetail__logo > svg { display: block; width: 2.1rem; height: 100%; margin-inline: auto; color: var(--navy); }
+.pdetail__logo > svg { width: 2.6rem; }
+.pdetail > span.pdetail__logo { width: fit-content; }
+.ribbon__logo > svg { display: block; width: 1.9rem; height: 1.9rem; color: var(--navy); }
 .pdetail__logo { height: 2.6rem; max-width: 11rem; margin-bottom: 1.1rem; }
 .pcard__name {
   font-family: var(--display); font-weight: 700;
@@ -2527,7 +2531,8 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
   :is(.chip, .send__btn, .sent__more):active { scale: .96; }
 
   /* Parts of a block that wait for the block to be on screen. */
-  .pcard:hover .pcard__logo > svg { animation: nod .5s ease; }
+  /* Every partner mark does this, a drawn icon and a real logo alike. */
+  :is(.pcard, .ribbon__name):hover :is(.pcard__logo, .ribbon__logo) { animation: nod .5s ease; }
   @keyframes nod { 30% { transform: rotate(-7deg) scale(1.06); } 65% { transform: rotate(5deg) scale(1.06); } }
   .sent__bar > span { clip-path: inset(0 0 0 0 round 999px); transition: clip-path .9s calc(var(--i, 0) * 70ms + .1s) var(--ease); }
   .map__dot { transition: opacity .2s var(--ease), scale .5s calc(var(--i, 0) * 55ms + .15s) cubic-bezier(.3, 1.6, .5, 1); }
@@ -2543,4 +2548,165 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
   .js [data-reveal]:not(.is-in):not(:focus-within) :is(.callout, .join__icon, .tile__day) { scale: .3; }
   .js .map:not(.is-in):not(:focus-within) .map__dot { scale: 0; }
   .js [data-reveal]:not(.is-in):not(:focus-within) .intro__hl { background-size: 0 .5em; }
+}
+
+/* ---------- 36. Filling the wide screen -----------------------------------
+   On a wide screen no block should be words on one side and nothing on the
+   other. Three ways to do that:
+
+     .duo      words on one side, a picture, a list or a drawing on the other
+     .headrow  a heading with its one line beside it, over a full-width block
+     .art      a drawing. For wide screens only: on a phone there is no gap to
+               fill, and it would only push the words down.
+
+   Long reading (the two articles) is centered instead.
+   -------------------------------------------------------------------------- */
+.art { display: none; }
+@media (min-width: 60rem) {
+  .duo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .duo > * { min-width: 0; }
+  .headrow { display: grid; grid-template-columns: minmax(0, var(--split, 1.15fr)) minmax(0, 1fr); gap: 1rem clamp(1.75rem, 4vw, 3.5rem); align-items: end; margin-bottom: 1.75rem; }
+  .headrow > :is(h2, p, div) { margin-bottom: 0 !important; }
+  .headrow > p { padding-bottom: .2rem; }
+  .tap .headrow { --split: 1.25fr; }   /* the same split as the papers under it */
+  .art { display: block; width: 100%; height: auto; }
+  .duo > .art:is(svg) { max-width: 34rem; justify-self: end; }
+}
+.guides__head, .where__head, .does__head { max-width: none; }
+.does__head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.art text { font-family: var(--sans); }
+.art--route text { paint-order: stroke; stroke: var(--stock); stroke-width: 7px; stroke-linejoin: round; }
+@media print { .art, .climb, .sofar { display: none !important; } }
+
+/* About: what has happened so far, on a line. */
+.story { list-style: none; margin: 0; }
+.story > li { position: relative; padding-inline-start: 2.4rem; padding-bottom: 1.35rem; }
+.story > li:last-child { padding-bottom: 0; }
+.story > li::before {
+  content: ''; position: absolute; inset-inline-start: 0; top: .3rem; width: 1.15rem; height: 1.15rem; box-sizing: border-box;
+  background: var(--stock); border: 4px solid var(--navy); border-radius: 50%;
+}
+.story > li:last-child::before { background: var(--amber); }
+.story > li:not(:last-child)::after {
+  content: ''; position: absolute; inset-inline-start: calc(.575rem - 1.5px); top: 1.6rem; bottom: -.15rem; width: 3px; background: #c9d4ec; border-radius: 2px;
+}
+.story strong { display: block; color: var(--navy); font-size: var(--small); }
+.story span { font-size: var(--t3); line-height: 1.35; }
+@media (max-width: 59.99rem) { .duo > .story { margin-top: 2.25rem; } }
+
+/* The guide covers: fanned out, checked, and peeking up beside the picker. */
+.art > img { display: block; height: auto; background: var(--stock); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 14px 30px -14px rgba(6, 37, 99, .5); }
+.fan, .peek { container-type: inline-size; }   /* the covers shrink with their column */
+.fan { position: relative; height: 15.5rem; }
+.fan > img {
+  --c: min(10rem, 29cqw); position: absolute; left: calc(50% - var(--c) / 2); top: 1.2rem; width: var(--c);
+  transform: translateX(calc(var(--n) * var(--c) * .53)) translateY(calc(var(--n) * var(--n) * .45rem)) rotate(calc(var(--n) * 6deg));
+  transform-origin: 50% 100%;
+}
+.checked { position: relative; height: 19rem; }
+.checked > img { position: absolute; width: 13rem; top: 1rem; left: calc(50% - 11rem); transform: rotate(-5deg); }
+.checked > img + img { left: calc(50% - 1.5rem); top: 1.6rem; transform: rotate(4deg); }
+.stamp { position: absolute; left: calc(50% - 3.25rem); bottom: 0; display: grid; place-items: center; width: 6.5rem; height: 6.5rem; background: #17784a; border: 6px solid #fff; border-radius: 50%; box-shadow: 0 10px 24px -8px rgba(6, 37, 99, .6); }
+.stamp svg { width: 4.4rem; }
+.stamp path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.picker { overflow: clip; }
+.peek { position: relative; align-self: stretch; }
+.peek > img {
+  --c: min(17rem, 58cqw); position: absolute; top: 1rem; left: calc(50% - var(--c) * .8); width: var(--c); transform: rotate(-6deg); opacity: .75;
+  transition: transform .5s var(--ease), left .5s var(--ease), top .5s var(--ease), opacity .3s var(--ease);
+}
+.peek > .is-front { z-index: 1; top: -1.5rem; left: calc(50% - var(--c) * .25); transform: rotate(3deg); opacity: 1; }
+
+/* A guide card: the words sit beside the cover when the card has room. */
+.guide { container-type: inline-size; gap: 0; }
+.guide__top { display: grid; gap: 1.6rem; margin-bottom: 1.5rem; }
+.guide__top > .guide__cover { width: 100%; margin-inline: auto; }
+.guide__top .facts > div { grid-template-columns: 6rem minmax(0, 1fr); }
+@container (min-width: 27rem) {
+  .guide__top { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); align-items: center; }
+}
+
+/* The score so far, and the results using the whole width. */
+.sofar { display: none; }
+@media (min-width: 60rem) {
+  .play__two { display: grid; grid-template-columns: minmax(0, var(--read)) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .sofar { display: grid; justify-items: center; gap: .6rem; }
+  .sofar .ring { width: 13rem; }
+  .sofar p { margin: 0; font-weight: 700; }
+  .play__two.is-end { grid-template-columns: minmax(0, 1fr); }
+  .is-end > .sofar { display: none; }
+  .is-end > .play__box { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.5rem clamp(2rem, 5vw, 4.5rem); }
+  .is-end .missed { grid-column: 2; grid-row: 1 / span 2; }
+  .is-end .missed h4 { margin-top: 0; }
+  .is-end .game__row { grid-column: 1; align-self: start; margin-top: 0; }
+  .is-perfect > .play__box { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+}
+.sofar .ring circle { animation: none; transition: stroke .4s var(--ease); }
+
+/* The box beside a made-up paper is as tall as the paper, with a drawing in
+   whatever room the words leave. */
+@media (min-width: 60rem) {
+  .papers { align-items: stretch; }
+  .paper { align-self: start; }
+  .paper__info { display: flex; flex-direction: column; }
+  .paper__art { flex: 1 1 0; min-height: 0; margin-top: 1rem; display: grid; place-items: center; container-type: size; }
+  .paper__art svg { display: block; height: min(100cqh, 13rem); max-width: 100%; }
+  @container (max-height: 6rem) { .paper__art svg { display: none; } }
+}
+@media (max-width: 59.99rem) { .paper__art { display: none; } }
+
+/* Partners: how the total grew. */
+.climb { margin-top: 1.5rem; max-width: 24rem; }
+.climb svg { display: block; width: 100%; overflow: visible; }
+.climb__fill { fill: var(--amber-lt); }
+.climb__line { fill: none; stroke: var(--navy); stroke-width: 3; stroke-linejoin: round; }
+.climb__base { stroke: var(--rule-firm); stroke-width: 1.5; }
+.climb circle { fill: var(--amber); stroke: var(--navy); stroke-width: 3; }
+.climb__ends { display: flex; justify-content: space-between; margin-top: .4rem; font-size: var(--small); color: var(--ink-2); }
+.climb__ends time { font-size: inherit; }
+[dir="rtl"] .climb svg { transform: scaleX(-1); }
+
+/* Drawings that sit under or inside words. */
+.workshops__say > .art--work { margin-top: 2rem; max-width: 32rem; }
+.cwhat__say > .art--kit { margin-top: 1.5rem; max-width: 20rem; }
+.csteps__list .art--mail { grid-column: 2; margin-top: 1.5rem; max-width: 20rem; }
+.sense .art--faces { max-width: 15rem; }
+.sense__list > li > .art--faces { margin: .4rem auto 1.4rem; }
+.duo .art--faces { margin-top: 2rem; }
+
+/* Centered: the articles, and the feedback headings. */
+.article .read { max-width: calc(var(--read) + 2 * var(--gutter)); }
+.sense--mid :is(#sense-h, .sense__lede, .sense__fine) { text-align: center; margin-inline: auto; }
+.sense__list > li { max-width: none; }
+.player { max-width: none; }
+@media (min-width: 60rem) { .host__grid { align-items: center; } .host h2 { margin-bottom: 0; } }
+
+/* The footer: who we are, the pages, how to reach us. */
+.foot__links h2 { font-size: var(--body); font-weight: 600; color: var(--amber); margin: 0 0 .8rem; }
+.foot__links ul { list-style: none; display: grid; grid-template-columns: repeat(2, auto); gap: .25rem 2.5rem; }
+.foot__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--stock); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); }
+.foot__links a:hover { color: var(--amber); text-decoration-color: var(--amber); }
+.foot__note { max-width: none; }
+@media print { .foot__links { display: none; } }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .bob { animation: bob 4.5s ease-in-out infinite; }
+  .b2 { animation-delay: -1.5s; }
+  .b3 { animation-delay: -3s; }
+  @keyframes bob { 50% { transform: translateY(-7px); } }
+  .route { animation: route 1.6s linear infinite; }
+  @keyframes route { to { stroke-dashoffset: -16; } }
+  .fan > img, .checked > img { transition: transform .8s calc(var(--n, 0) * 60ms + .15s) var(--ease); }
+  .js [data-reveal]:not(.is-in) .fan > img, .js .guides__head:not(.is-in) .fan > img { transform: none; }
+  .js [data-reveal]:not(.is-in) .checked > img { transform: none; }
+  .stamp { transition: scale .5s .5s cubic-bezier(.3, 1.6, .5, 1); }
+  .stamp path { stroke-dasharray: 1; transition: stroke-dashoffset .4s .8s ease-out; }
+  .js [data-reveal]:not(.is-in) .stamp { scale: 0; }
+  .js [data-reveal]:not(.is-in) .stamp path { stroke-dashoffset: 1; }
+  .climb__line { stroke-dasharray: 1; transition: stroke-dashoffset 1.6s .2s ease-out; }
+  .climb__fill, .climb circle { transition: opacity .6s 1.3s ease-out; }
+  .js .sent:not(.is-in) .climb__line { stroke-dashoffset: 1; }
+  .js .sent:not(.is-in) :is(.climb__fill, .climb circle) { opacity: 0; }
+  .story > li::before { transition: scale .5s calc(var(--i, 0) * 1s + .2s) cubic-bezier(.3, 1.6, .5, 1); }
+  .js [data-reveal]:not(.is-in) .story > li::before { scale: 0; }
 }

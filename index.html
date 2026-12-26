@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on every page when styles.css or any script changes. -->
-  <link rel="stylesheet" href="styles.css?v=53">
+  <link rel="stylesheet" href="styles.css?v=54">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -179,10 +179,11 @@
          its links. The script turns this list into buttons; without it the
          links simply work as they are. -->
     <section class="picker" id="pick" aria-labelledby="pick-h">
-      <div class="wide" data-reveal>
+      <div class="wide duo" data-reveal>
+        <div>
         <h2 id="pick-h">What are you trying to read?</h2>
         <ul class="picker__all" role="list">
-          <li>
+          <li data-pic="label">
             <h3>A prescription label</h3>
             <p>
               <a href="assets/guides/what-does-my-prescription-label-say.pdf" data-lang="en">English</a>
@@ -192,7 +193,7 @@
               <a href="assets/guides/barchasb-noskhe-man-che-miguyad.pdf" data-lang="fa" lang="fa" dir="rtl">فارسی</a>
             </p>
           </li>
-          <li>
+          <li data-pic="lab">
             <h3>A lab report</h3>
             <p>
               <a href="assets/guides/how-do-i-read-a-lab-report.pdf" data-lang="en">English</a>
@@ -203,6 +204,12 @@
             </p>
           </li>
         </ul>
+        </div>
+        <!-- The guide you picked, in front. The script changes the picture. -->
+        <div class="art peek" aria-hidden="true">
+          <img src="assets/guides/lab-en.webp" data-peek="lab" alt="" width="720" height="932" loading="lazy">
+          <img class="is-front" src="assets/guides/label-en.webp" data-peek="label" alt="" width="720" height="932" loading="lazy">
+        </div>
       </div>
     </section>
 
@@ -230,7 +237,7 @@
          ============================================================ -->
     <section class="does" id="what-we-do" aria-labelledby="what-we-do-h">
       <div class="wide">
-        <div class="does__head" data-reveal>
+        <div class="does__head headrow" data-reveal>
           <h2 id="what-we-do-h">What we do</h2>
           <p class="does__lede">
             We explain the paperwork you get from the pharmacy and the lab. Read it in a guide, or learn it in a workshop.
@@ -400,7 +407,7 @@
          the month. The section stays hidden unless that script runs. -->
     <section class="today" id="today" aria-labelledby="today-h" hidden>
       <div class="wide">
-        <div data-reveal>
+        <div class="headrow" data-reveal>
           <h2 id="today-h">Today&rsquo;s games</h2>
           <p class="today__lede">Two quick games about words you might hear at the doctor. New ones every day.</p>
         </div>
@@ -454,6 +461,21 @@
         <p class="foot__founders">Founded in May 2026 by four students: Amarechi Okorafor, Jefferson Le, Prachi Padhy, and Jayden Lin.</p>
       </div>
 
+      <!-- The same pages as the menu at the top. Change both. -->
+      <nav class="foot__links" aria-label="More pages">
+        <h2>Menu</h2>
+        <ul role="list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="chapter.html">Start a chapter</a></li>
+          <li><a href="contact.html#volunteer">Volunteer</a></li>
+        </ul>
+      </nav>
+
       <div class="foot__contact">
         <h2>Contact</h2>
         <!-- The marks are decorative — every link still carries its full text
@@ -506,9 +528,9 @@
     </div>
   </footer>
 
-  <script src="lang.js?v=53"></script>
-  <script src="games.js?v=53"></script>
-  <script src="site.js?v=53" onerror="document.documentElement.className=''"></script>
+  <script src="lang.js?v=54"></script>
+  <script src="games.js?v=54"></script>
+  <script src="site.js?v=54" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->

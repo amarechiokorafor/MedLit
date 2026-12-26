@@ -674,8 +674,9 @@ publishing it.** A wrong link sends someone to a stranger.
 **Logos live in `assets/logos/`**, one PNG per partner, fitted inside 420x140
 and used in three places: the card, the pop-up and the ribbon. A partner with
 no logo gets a navy line drawing of what it is (a church, a loaf, a book) in the
-same white box on its card. Swap the `<span class="pcard__logo">` for an
-`<img class="pcard__logo">` the day a real logo arrives.
+same white box in all three. Swap each `<span class="…__logo">` for an
+`<img class="…__logo">` the day a real logo arrives. Icons and logos move the
+same way on hover: do not give one something the other does not have.
 
 **They come in every shape**, so both axes are capped and `object-fit:
 contain` does the rest: Fort Bend's is a 4:1 wordmark, Abba's House is square,
@@ -784,6 +785,23 @@ Practical notes:
 - Alt text describes what is happening, not what the file is: "A MedLit
   volunteer and a participant reading a prescription label together at a table",
   not "workshop photo".
+
+## No empty half
+
+On a wide screen, no block should have words on one side and nothing on the
+other (section 36 of `styles.css`):
+
+- `.duo`: words on one side, a picture, list or drawing on the other.
+- `.headrow`: a heading with its one line beside it, over a full-width block.
+- `.art`: a drawing. Hidden under 60rem, where there is no gap to fill, and
+  always `aria-hidden`. Anything people need to read goes in the words.
+- The two articles are centered instead.
+
+The picture beside the home page picker, the score ring on the Games page and
+the growth chart on the partners page are drawn by the scripts from what is
+already on the page, so there is nothing to update. The story on the about page
+is a plain list: add a line when something big happens. The footer menu repeats
+the top menu on all 11 pages.
 
 ## Adding a section
 

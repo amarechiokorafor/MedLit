@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on every page when styles.css or any script changes. -->
-  <link rel="stylesheet" href="styles.css?v=53">
+  <link rel="stylesheet" href="styles.css?v=54">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -83,13 +83,22 @@
   <main id="main">
 
     <section class="chead">
-      <div class="wide chead__inner" data-reveal>
-        <p class="kicker">About</p>
-        <h1>Health information you can&nbsp;use.</h1>
-        <p class="chead__lede">
-          We&rsquo;re students. We started MedLit in Greater Houston in May 2026,
-          and now we have a chapter in <a href="chapter.html">Phoenix, Arizona</a>, too.
-        </p>
+      <div class="wide duo" data-reveal>
+        <div class="chead__inner">
+          <p class="kicker">About</p>
+          <h1>Health information you can&nbsp;use.</h1>
+          <p class="chead__lede">
+            We&rsquo;re students. We started MedLit in Greater Houston in May 2026,
+            and now we have a chapter in <a href="chapter.html">Phoenix, Arizona</a>, too.
+          </p>
+        </div>
+        <!-- OUR STORY SO FAR. Add a line when something big happens. -->
+        <ol class="story" role="list">
+          <li><strong>May 2026</strong> <span>Four students start MedLit.</span></li>
+          <li><strong>September 2026</strong> <span>Our first guides go to Cy-Fair Helping Hands.</span></li>
+          <li><strong>October 2026</strong> <span>We hold our first workshop.</span></li>
+          <li><strong>December 2026</strong> <span>We passed 2,000 guides handed out.</span></li>
+        </ol>
       </div>
     </section>
 
@@ -156,22 +165,25 @@
 
     <!-- HOW WE CHECK IT -->
     <section class="review" id="review" aria-labelledby="review-h">
-      <div class="read" data-reveal>
-        <h2 id="review-h">We check every guide.</h2>
-        <ul class="checks" role="list">
-          <li>
-            <span class="callout" aria-hidden="true">01</span>
-            <h3>Reviewed before release</h3>
-            <p>
-              A licensed healthcare professional reviews every guide before we share it.
-            </p>
-          </li>
-          <li>
-            <span class="callout" aria-hidden="true">02</span>
-            <h3>Before and after</h3>
-            <p>We plan to check what people understand before and after every workshop.</p>
-          </li>
-        </ul>
+      <div class="wide duo" data-reveal>
+        <div>
+          <h2 id="review-h">We check every guide.</h2>
+          <ul class="checks" role="list">
+            <li>
+              <span class="callout" aria-hidden="true">01</span>
+              <h3>Reviewed before release</h3>
+              <p>
+                A licensed healthcare professional reviews every guide before we share it.
+              </p>
+            </li>
+            <li>
+              <span class="callout" aria-hidden="true">02</span>
+              <h3>Before and after</h3>
+              <p>We plan to check what people understand before and after every workshop.</p>
+            </li>
+          </ul>
+        </div>
+        <div class="art checked" aria-hidden="true"><img src="assets/guides/label-en.webp" alt="" width="720" height="932" loading="lazy"><img src="assets/guides/lab-en.webp" alt="" width="720" height="932" loading="lazy"><span class="stamp"><svg viewBox="0 0 28 28" focusable="false"><path pathLength="1" d="M7.5 14.600l4.500 4.500 8.500-9.500"/></svg></span></div>
       </div>
     </section>
 
@@ -189,6 +201,21 @@
         <p class="foot__tagline">health made understandable.</p>
         <p class="foot__founders">Founded in May 2026 by four students: Amarechi Okorafor, Jefferson Le, Prachi Padhy, and Jayden Lin.</p>
       </div>
+
+      <!-- The same pages as the menu at the top. Change both. -->
+      <nav class="foot__links" aria-label="More pages">
+        <h2>Menu</h2>
+        <ul role="list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="chapter.html">Start a chapter</a></li>
+          <li><a href="contact.html#volunteer">Volunteer</a></li>
+        </ul>
+      </nav>
 
       <div class="foot__contact">
         <h2>Contact</h2>
@@ -242,8 +269,8 @@
     </div>
   </footer>
 
-  <script src="lang.js?v=53"></script>
-  <script src="site.js?v=53" onerror="document.documentElement.className=''"></script>
+  <script src="lang.js?v=54"></script>
+  <script src="site.js?v=54" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->

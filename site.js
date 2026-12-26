@@ -123,7 +123,7 @@ function medlitChip(text, onPress) {
   var all = document.querySelector('.picker__all');
   if (!all) return;
   var papers = Array.prototype.map.call(all.children, function (li) {
-    return { name: li.querySelector('h3').textContent, links: Array.prototype.slice.call(li.querySelectorAll('a')) };
+    return { name: li.querySelector('h3').textContent, pic: li.getAttribute('data-pic'), links: Array.prototype.slice.call(li.querySelectorAll('a')) };
   });
 
   var paper = papers[0], lang = 'en';
@@ -170,6 +170,16 @@ function medlitChip(text, onPress) {
     press(langRow, i);
     go.href = a.getAttribute('href');
     go.setAttribute('data-goatcounter-click', 'pick-' + go.href.split('/').pop());
+    // The picture beside the buttons: this guide in front, in this language.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-peek]'), function (img) {
+      var kind = img.getAttribute('data-peek'), front = kind === paper.pic;
+      var src = 'assets/guides/' + kind + '-' + a.getAttribute('data-lang') + '.webp';
+      if (img.getAttribute('src') !== src) {
+        img.src = src;
+        if (front) MedLit.move(img, [{ opacity: .2 }, { opacity: 1 }], 450);
+      }
+      img.classList.toggle('is-front', front);
+    });
   }
   papers.forEach(function (p, i) {
     paperRow.appendChild(medlitChip(p.name, function () { paper = p; press(paperRow, i); drawLangs(); }));
@@ -269,7 +279,7 @@ function medlitChip(text, onPress) {
     row.className = 'send__row';
     row.appendChild(pick); row.appendChild(btn);
     box.appendChild(label); box.appendChild(row); box.appendChild(said);
-    card.querySelector('.guide__text').appendChild(box);
+    card.querySelector('.guide__get').appendChild(box);
   });
 })();
 
@@ -675,6 +685,26 @@ function medlitChip(text, onPress) {
   });
   box.querySelector('.sent__text').textContent = commas(total) + ' guides in ' + rows.length +
     ' deliveries, newest first. Choose one to see the partner.';
+
+  // How the total has grown, drawn from the same dates. One step per delivery.
+  (function () {
+    var climb = box.querySelector('.climb'), old = rows.slice().reverse();
+    if (!climb || old.length < 3) return;
+    function day(r) { return Date.parse(r.date) / 864e5; }
+    var W = 320, H = 150, from = day(old[0]), long = day(old[old.length - 1]) - from || 1;
+    var x = 8, y = H, line = 'M8 ' + H;
+    old.forEach(function (r) {
+      x = 8 + (day(r) - from) / long * (W - 20);
+      y = H - r.sofar / total * (H - 14);
+      line += 'H' + x.toFixed(1) + 'V' + y.toFixed(1);
+    });
+    climb.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + (H + 4) + '" focusable="false"><path class="climb__fill" d="' + line + 'V' + H + 'z"/>' +
+      '<path class="climb__line" pathLength="1" d="' + line + '"/><path class="climb__base" d="M0 ' + (H + 2) + 'H' + W + '"/>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6"/></svg>';
+    var ends = span('climb__ends');
+    [rows.length - 1, 0].forEach(function (i) { ends.appendChild(list.children[i].querySelector('time').cloneNode(true)); });
+    climb.appendChild(ends);
+  })();
 
   var more = box.querySelector('.sent__more');
   function set(open) {

@@ -149,6 +149,12 @@
     }
     return el;
   }
+  // The drawing under the question in "Find it" and "Tap any part". It only
+  // shows while there is room for it: see .paper__art in the stylesheet.
+  var ART = {
+    label: '<svg viewBox="0 0 200 170"><path d="M52 40h96v112a10 10 0 0 1-10 10H62a10 10 0 0 1-10-10z" fill="#f4a838"/><path d="M52 62h96v74H52z" fill="#fff"/><path d="M42 12h116a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H42a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z" fill="#0b3ea0"/><path d="M58 14v24M76 14v24M94 14v24M112 14v24M130 14v24M146 14v24" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><path d="M64 78h52" stroke="#0b3ea0" stroke-width="7" stroke-linecap="round"/><path d="M64 95h72M64 108h60M64 121h40" stroke="#c9d4ec" stroke-width="6" stroke-linecap="round"/><g class="bob"><rect x="162" y="128" width="34" height="17" rx="8.5" fill="#0b3ea0"/><path d="M179 128h8.5a8.500 8.500 0 0 1 0 17H179z" fill="#ffe0a8"/></g><g class="bob b2"><circle cx="20" cy="140" r="12" fill="#c9d4ec"/><path d="M13 140h14" stroke="#0b3ea0" stroke-width="3" stroke-linecap="round"/></g></svg>',
+    lab: '<svg viewBox="0 0 200 170"><g fill="#fff" stroke="#0b3ea0" stroke-width="4"><path d="M44 22h26v96a13 13 0 0 1-26 0zM87 22h26v96a13 13 0 0 1-26 0zM130 22h26v96a13 13 0 0 1-26 0z"/></g><path d="M46 70h22v47a11 11 0 0 1-22 0z" fill="#f4a838"/><path d="M89 50h22v67a11 11 0 0 1-22 0z" fill="#c9d4ec"/><path d="M132 84h22v33a11 11 0 0 1-22 0z" fill="#ffc870"/><path d="M38 14h38v12H38zM81 14h38v12H81zM124 14h38v12h-38z" fill="#0b3ea0"/><path d="M22 92h156M22 154h156M30 92v62M170 92v62" stroke="#062563" stroke-width="7" stroke-linecap="round" fill="none"/></svg>'
+  };
   function button(cls, text, fn) {
     var b = h('button', cls, text);
     b.type = 'button';
@@ -443,6 +449,28 @@
     if (!box) return;
     var all = WORDS.map(function (w, i) { return i; });
     var list, at, got, pick, extra, done;
+    // The score so far, beside the question on a wide screen. The dashes
+    // above the question say the same thing on a phone.
+    var two = h('div', 'play__two'), side = h('div', 'sofar'), ring = h('div', 'ring'), note = h('p', '');
+    var one = 2 * Math.PI * 50 / 10, svg = '<svg viewBox="0 0 120 120" focusable="false">';
+    for (var i = 0; i < 10; i++) {
+      svg += '<circle cx="60" cy="60" r="50" stroke-dasharray="' + (one - 5) + ' ' + one * 10 + '" transform="rotate(' + (-90 + 36 * i) + ' 60 60)"/>';
+    }
+    ring.innerHTML = svg + '<text x="60" y="71"></text></svg>';
+    side.setAttribute('aria-hidden', 'true');
+    side.appendChild(ring); side.appendChild(note);
+    box.parentNode.insertBefore(two, box);
+    two.appendChild(box); two.appendChild(side);
+    function sofar() {
+      each(ring.querySelectorAll('circle'), function (c, i) {
+        c.setAttribute('class', got[i] === true ? 'is-ok' : got[i] === false ? 'is-no' : '');
+      });
+      var s = MedLit.number(got.filter(Boolean).length), n = ring.querySelector('text');
+      if (n.textContent !== s) { n.textContent = s; if (got.length) MedLit.move(n, [{ opacity: 0 }, { opacity: 1 }], 400); }
+      note.textContent = t('Right so far');
+      two.classList.toggle('is-end', done);
+      two.classList.toggle('is-perfect', done && got.every(Boolean));
+    }
     function next(first) {
       if (first) { list = shuffle(all).slice(0, 10); at = 0; got = []; } else at++;
       pick = null; done = false;
@@ -451,6 +479,7 @@
     }
     function show() {
       var last = at === 9, n = list[at];
+      sofar();
       if (done) { finish(); return; }
       var top = h('div', 'game__top', h('p', 'game__count', t('{a} of {b}', { a: at + 1, b: 10 })), pips(10, got, at));
       if (pick === null) {
@@ -566,6 +595,10 @@
       row.appendChild(go);
     }
     info.appendChild(row);
+    var art = h('div', 'paper__art');
+    art.setAttribute('aria-hidden', 'true');
+    art.innerHTML = ART[kind];
+    info.appendChild(art);
 
     function draw() {
       Object.keys(btns).forEach(function (k) {
