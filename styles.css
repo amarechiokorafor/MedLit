@@ -2313,8 +2313,9 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
 
 .paper__part small { display: block; font-size: var(--badge); font-weight: 700; color: var(--ink-2); overflow-wrap: normal; }
 .paper__part:hover { background: #eef3fc; }
-.paper__part.is-on, .paper__part.is-right { background: var(--amber-lt); border-color: var(--amber); font-weight: 700; }
-.paper__part.is-wrong { background: #eef3fc; border-color: var(--rule-firm); border-style: dashed; }
+.paper__part.is-on { background: var(--amber-lt); border-color: var(--amber); font-weight: 700; }
+.paper__part.is-right { background: #dcf3e6; border-color: #17784a; font-weight: 700; }
+.paper__part.is-wrong { background: #fde6e4; border-color: #c02b2b; border-style: dashed; }
 .paper__info { padding: clamp(1.25rem, 2.5vw, 1.9rem); background: #eef3fc; border-radius: 10px; min-height: 12rem; }
 .paper__info h3 { margin-bottom: .5rem; font-size: 1.45rem; }
 .paper__info p { font-size: var(--t3); line-height: 1.5; }
@@ -2392,9 +2393,11 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
    for screens only and off for people who asked for less motion.
    -------------------------------------------------------------------------- */
 /* The dashes above a question, and the check or cross beside an answer.
-   --mk is the strong colour, --mk-in what sits on it. */
-.game, .play--navy { --mk: var(--amber); --mk-in: var(--ink); --mk-off: rgba(255, 255, 255, .28); --mk-no: var(--on-navy); }
-.play--amber, .paper__info { --mk: var(--navy); --mk-in: var(--stock); --mk-off: rgba(11, 62, 160, .2); --mk-no: var(--navy-deep); }
+   Green is right and red is wrong, always with a check or a cross and words,
+   never the colour alone. --ok and --no are the pair that shows up on each
+   ground; the answer strip is the same solid pair everywhere, white on both. */
+.game, .play--navy { --ok: #5fdc9c; --no: #ff8f86; --mk: var(--amber); --mk-off: rgba(255, 255, 255, .28); }
+.play--amber, .paper__info { --ok: #17784a; --no: #c02b2b; --mk: var(--navy); --mk-off: rgba(11, 62, 160, .2); }
 .game__top { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin-bottom: 1rem; }
 .game__top:empty { display: none; }
 .game__top .game__count { margin: 0; font-size: var(--small); line-height: 1.3; }
@@ -2402,17 +2405,23 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
 .pips > span {
   flex: 1; height: .5rem; box-sizing: border-box; border-radius: 999px; background: var(--mk-off);
 }
-.pips > .is-ok { background: var(--mk); }
-.pips > .is-no { background: none; border: 2px solid var(--mk-no); }
+.pips > .is-seen { background: var(--mk); }
+.pips > .is-ok { background: var(--ok); }
+.pips > .is-no { background: var(--no); }
 .pips > .is-now { box-shadow: 0 0 0 2px var(--mk); }
 
-.verdict { display: flex; align-items: center; gap: .7rem; }
+.game .verdict, .play .verdict, .paper__info .verdict {
+  display: flex; align-items: center; gap: .75rem; width: fit-content; max-width: 100%;
+  margin: 1rem 0 .8rem; padding-block: .7rem; padding-inline: .8rem 1.2rem; border-radius: 10px;
+  font-size: var(--t3); line-height: 1.3; color: #fff; background: #17784a;
+}
+.paper__info .verdict { margin-top: 0; }
+:is(.game, .play, .paper__info) .verdict.is-no { background: #c02b2b; }
 .tick { flex: none; width: 1.9rem; height: 1.9rem; }
 .tick svg { display: block; width: 100%; }
-.tick circle { fill: var(--mk); stroke: var(--mk); stroke-width: 2; }
-.tick path { fill: none; stroke: var(--mk-in); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.tick.is-no circle { fill: none; stroke: var(--mk-no); }
-.tick.is-no path { stroke: var(--mk-no); }
+.tick circle { fill: #fff; }
+.tick path { fill: none; stroke: #17784a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.tick.is-no path { stroke: #c02b2b; }
 
 /* The results: the ring, the line beside it, then what to look at again. */
 .result { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; }
@@ -2424,7 +2433,8 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
 .paper__info .ring { width: 9rem; }
 .ring svg { display: block; width: 100%; }
 .ring circle { fill: none; stroke-width: 12; stroke: var(--mk-off); }
-.ring .is-ok { stroke: var(--mk); }
+.ring .is-ok { stroke: var(--ok); }
+.ring .is-no { stroke: var(--no); }
 .ring text { fill: currentColor; font-family: var(--sans); font-size: 32px; font-weight: 700; text-anchor: middle; }
 .bit { display: none; }
 .play .missed h4 { margin: 1.75rem 0 .5rem; font-size: var(--t3); color: inherit; }
@@ -2470,8 +2480,8 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
   .is-ans > :not(:first-child) { animation: rise .45s var(--ease) backwards; }
   .is-ans > :nth-child(n+3) { animation-delay: .12s; }
   .is-ans + .game__row { animation: rise .45s .2s var(--ease) backwards; }
-  .tick { animation: pop .4s var(--ease) backwards; }
-  .tick.is-no { animation: shake .4s ease; }
+  .is-ans > .verdict, .paper__say > .verdict { animation: pop .45s var(--ease) backwards; }
+  .is-ans > .verdict.is-no, .paper__say > .verdict.is-no { animation: pop .3s var(--ease) backwards, shake .4s .25s ease; }
   .tick path { stroke-dasharray: 1; animation: draw .35s .2s ease-out backwards; }
   .paper__say > * { animation: rise .4s var(--ease) backwards; }
   .paper__say > :nth-child(2) { animation-delay: .06s; }
@@ -2481,7 +2491,7 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
   .paper__info .action:not([hidden]) { animation: rise .4s var(--ease) backwards; }
 
   /* Results. */
-  .ring circle.is-ok { animation: light .3s calc(var(--i) * 90ms + .15s) ease-out backwards; }
+  .ring circle { animation: light .3s calc(var(--i) * 90ms + .15s) ease-out backwards; }
   .result__say > * { animation: rise .5s .25s var(--ease) backwards; }
   .missed { animation: rise .5s .5s var(--ease) backwards; }
   .missed [open] > p { animation: drop .35s var(--ease); }

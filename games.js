@@ -192,7 +192,7 @@
       (ok ? 'M8.200 14.600l4 4 7.800-8.600' : 'M9.500 9.500l9 9M18.500 9.500l-9 9') + '"/></svg>';
     return s;
   }
-  // One dash per question: filled for right, hollow for wrong. The words
+  // One dash per question: green for right, red for wrong. The words
   // beside it say the same thing, so screen readers skip it.
   function pips(total, got, at) {
     var row = h('div', 'pips');
@@ -268,7 +268,7 @@
   function newsAnswer(n, pick) {
     var x = NEWS[n], good = x[1] === 'good';
     return h('div', 'is-ans', newsLine(n),
-      mark(h('h3', 'verdict', tick(pick === x[1]), h('span', '', t(pick === x[1]
+      mark(h('h3', 'verdict' + (pick === x[1] ? '' : ' is-no'), tick(pick === x[1]), h('span', '', t(pick === x[1]
         ? (good ? 'Right. It’s good news.' : 'Right. It’s bad news.')
         : (good ? 'Not quite. It’s good news.' : 'Not quite. It’s bad news.'))))),
       h('p', '', t(x[2])),
@@ -503,7 +503,7 @@
     function (n, p) {
       var w = WORDS[n];
       return h('div', 'is-ans', h('blockquote', 'game__line', t(w[3])),
-        mark(h('h3', 'verdict', tick(p === n), sentence(p === n ? 'Right. It’s “{x}.”' : 'Not quite. It’s “{x}.”', english(w[0].toLowerCase())))),
+        mark(h('h3', 'verdict' + (p === n ? '' : ' is-no'), tick(p === n), sentence(p === n ? 'Right. It’s “{x}.”' : 'Not quite. It’s “{x}.”', english(w[0].toLowerCase())))),
         h('p', '', sentence('You say it {x}.', english(w[1])), ' ', t(w[4])));
     },
     function (n, p) { return p === n; },
@@ -526,7 +526,10 @@
     info.appendChild(track);
     info.appendChild(say);
     function part(k) { return paper.parts.filter(function (p) { return p[0] === k; })[0]; }
-    function tell(head, body) { fill(say, h('h3', '', head), h('p', '', body)); }
+    function tell(head, body, ok) {
+      fill(say, ok === undefined ? h('h3', '', head)
+        : h('h3', 'verdict' + (ok ? '' : ' is-no'), tick(ok), h('span', '', head)), h('p', '', body));
+    }
 
     var btns = {};
     paper.rows.forEach(function (r) {
@@ -574,7 +577,7 @@
       var p = sel && part(sel);
       if (!asks) {
         var all = paper.parts.length, n = Object.keys(seen).length, bar = pips(all, []);
-        for (var i = 0; i < n; i++) bar.children[i].className = 'is-ok';
+        for (var i = 0; i < n; i++) bar.children[i].className = 'is-seen';
         fill(track, h('p', 'game__count', t('{a} of {b}', { a: n, b: all })), bar);
         if (p) tell(t(p[2]), t(p[3]));
         else tell(t('Start anywhere'), t('Tap a part to see what it means.'));
@@ -590,8 +593,8 @@
         return;
       }
       if (!p) tell(t('Question {a} of {b}', { a: at + 1, b: asks.length }), t(asks[at][0]) + ' ' + t('Tap it.'));
-      else if (won) tell(t(last ? 'You found all four' : 'That’s it'), t(p[2]) + '. ' + t(p[3]));
-      else tell(t('Not that one'), t('You tapped “{x}.”', { x: t(p[2]) }) + ' ' + t(asks[at][0]) + ' ' + t('Tap it.'));
+      else if (won) tell(t(last ? 'You found all four' : 'That’s it'), t(p[2]) + '. ' + t(p[3]), true);
+      else tell(t('Not that one'), t('You tapped “{x}.”', { x: t(p[2]) }) + ' ' + t(asks[at][0]) + ' ' + t('Tap it.'), false);
     }
     fill(box, sheet, info);
     live(draw);
