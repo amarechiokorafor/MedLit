@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on every page when styles.css or any script changes. -->
-  <link rel="stylesheet" href="styles.css?v=53">
+  <link rel="stylesheet" href="styles.css?v=54">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -85,7 +85,7 @@
     <!-- For the QR code on our guides. Left out of the menu on purpose. -->
     <!-- DID OUR GUIDE MAKE SENSE? The same boxes are on both guide pages and on
          feedback.html. Change one, change all. -->
-    <section class="sense" id="feedback" aria-labelledby="sense-h">
+    <section class="sense sense--mid" id="feedback" aria-labelledby="sense-h">
       <div class="wide" data-reveal>
         <h1 id="sense-h">Did our guide make sense?</h1>
         <p class="sense__lede">Test yourself, or tell us what you think. We don&rsquo;t ask for your name or email.</p>
@@ -103,6 +103,7 @@
             <p>What confused you? What should we explain next?</p>
             <p>There are five short questions, and they take about a minute.</p>
             <p class="only-other">This form is only in English for now.</p>
+            <svg class="art art--faces" viewBox="0 0 260 88" aria-hidden="true" focusable="false"><g class="bob b1"><circle cx="44" cy="44" r="34" fill="#f4a838"/><g fill="none" stroke="#062563" stroke-width="4.5" stroke-linecap="round"><path d="M32 35v3M56 35v3"/><path d="M30 52q14 15 28 0"/></g></g><g class="bob b2"><circle cx="130" cy="44" r="34" fill="#ffe0a8"/><g fill="none" stroke="#062563" stroke-width="4.5" stroke-linecap="round"><path d="M118 35v3M142 35v3"/><path d="M118 57h24"/></g></g><g class="bob b3"><circle cx="216" cy="44" r="34" fill="#c9d4ec"/><g fill="none" stroke="#062563" stroke-width="4.5" stroke-linecap="round"><path d="M204 35v3M228 35v3"/><path d="M202 60q7-9 14-2t14-4"/></g></g></svg>
             <a class="action action--solid" href="https://docs.google.com/forms/d/e/1FAIpQLSeJ3K9s1WKp4OYqo2eKWYq9R_4z9Ah15-h5_TPtrVNxWVrQag/viewform" target="_blank" rel="noopener" data-goatcounter-click="feedback-qr">Give feedback</a>
           </li>
         </ul>
@@ -124,6 +125,21 @@
         <p class="foot__tagline">health made understandable.</p>
         <p class="foot__founders">Founded in May 2026 by four students: Amarechi Okorafor, Jefferson Le, Prachi Padhy, and Jayden Lin.</p>
       </div>
+
+      <!-- The same pages as the menu at the top. Change both. -->
+      <nav class="foot__links" aria-label="More pages">
+        <h2>Menu</h2>
+        <ul role="list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="chapter.html">Start a chapter</a></li>
+          <li><a href="contact.html#volunteer">Volunteer</a></li>
+        </ul>
+      </nav>
 
       <div class="foot__contact">
         <h2>Contact</h2>
@@ -177,8 +193,8 @@
     </div>
   </footer>
 
-  <script src="lang.js?v=53"></script>
-  <script src="site.js?v=53" onerror="document.documentElement.className=''"></script>
+  <script src="lang.js?v=54"></script>
+  <script src="site.js?v=54" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->

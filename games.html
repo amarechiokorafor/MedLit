@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on every page when styles.css or any script changes. -->
-  <link rel="stylesheet" href="styles.css?v=53">
+  <link rel="stylesheet" href="styles.css?v=54">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -84,33 +84,40 @@
 
     <!-- GAMES. The words, lines and label parts are in games.js. -->
     <section class="chead">
-      <div class="wide chead__inner" data-reveal>
-        <h1>Games</h1>
-        <p class="chead__lede">
-          Practice reading medical paperwork before you need to. Play as many times as you want. Nothing here is saved or graded.
-        </p>
-        <ul class="jump" role="list">
-          <li><a class="chip" href="#find-label">Find it on the label</a></li>
-          <li><a class="chip" href="#find-lab">Find it on the lab report</a></li>
-          <li><a class="chip" href="#news">Good news or bad news?</a></li>
-          <li><a class="chip" href="#name">Name that word</a></li>
-        </ul>
-        <noscript><p>These games need JavaScript turned on.</p></noscript>
+      <div class="wide duo" data-reveal>
+        <div class="chead__inner">
+          <h1>Games</h1>
+          <p class="chead__lede">
+            Practice reading medical paperwork before you need to. Play as many times as you want. Nothing here is saved or graded.
+          </p>
+          <ul class="jump" role="list">
+            <li><a class="chip" href="#find-label">Find it on the label</a></li>
+            <li><a class="chip" href="#find-lab">Find it on the lab report</a></li>
+            <li><a class="chip" href="#news">Good news or bad news?</a></li>
+            <li><a class="chip" href="#name">Name that word</a></li>
+          </ul>
+          <noscript><p>These games need JavaScript turned on.</p></noscript>
+        </div>
+        <svg class="art" viewBox="0 0 520 300" aria-hidden="true" focusable="false"><g class="bob b2"><g transform="translate(86 96) rotate(-8)"><rect x="-68" y="-48" width="136" height="96" rx="12" fill="#fff" stroke="#0b3ea0" stroke-width="3"/><path d="M-46-22h78M-46-4h52" stroke="#c9d4ec" stroke-width="8" stroke-linecap="round"/><circle cx="-36" cy="24" r="14" fill="#17784a"/><path d="M-6 0l4.5 5 8-10" transform="translate(-36 24)" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-12 24h44" stroke="#17784a" stroke-width="8" stroke-linecap="round" opacity=".35"/></g></g><g class="bob b3"><g transform="translate(436 204) rotate(7)"><rect x="-68" y="-48" width="136" height="96" rx="12" fill="#fff" stroke="#0b3ea0" stroke-width="3"/><path d="M-46-22h78M-46-4h52" stroke="#c9d4ec" stroke-width="8" stroke-linecap="round"/><circle cx="-36" cy="24" r="14" fill="#c02b2b"/><path d="M-5-5l10 10M5-5l-10 10" transform="translate(-36 24)" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-12 24h44" stroke="#c02b2b" stroke-width="8" stroke-linecap="round" opacity=".35"/></g></g><circle cx="260" cy="150" r="98" fill="#fff"/><circle cx="260" cy="150" r="78" fill="none" stroke="#17784a" stroke-width="18" stroke-dasharray="41.0 490.1" transform="rotate(-90 260 150)"/><circle cx="260" cy="150" r="78" fill="none" stroke="#17784a" stroke-width="18" stroke-dasharray="41.0 490.1" transform="rotate(-54 260 150)"/><circle cx="260" cy="150" r="78" fill="none" stroke="#c02b2b" stroke-width="18" stroke-dasharray="41.0 490.1" transform="rotate(-18 260 150)"/><circle cx="260" cy="150" r="78" fill="none" stroke="#17784a" stroke-width="18" stroke-dasharray="41.0 490.1" transform="rotate(18 260 150)"/><circle cx="260" cy="150" r="78" fill="none" stroke="#17784a" stroke-width="18" stroke-dasharray="41.0 490.1" transform="rotate(54 260 150)"/><circle cx="260" cy="150" r="78" fill="none" stroke="#17784a" stroke-width="18" stroke-dasharray="41.0 490.1" transform="rotate(90 260 150)"/><circle cx="260" cy="150" r="78" fill="none" stroke="#c02b2b" stroke-width="18" stroke-dasharray="41.0 490.1" transform="rotate(126 260 150)"/><circle cx="260" cy="150" r="78" fill="none" stroke="#17784a" stroke-width="18" stroke-dasharray="41.0 490.1" transform="rotate(162 260 150)"/><circle cx="260" cy="150" r="78" fill="none" stroke="#17784a" stroke-width="18" stroke-dasharray="41.0 490.1" transform="rotate(198 260 150)"/><circle cx="260" cy="150" r="78" fill="none" stroke="#c9d4ec" stroke-width="18" stroke-dasharray="41.0 490.1" transform="rotate(234 260 150)"/><text x="260" y="177" text-anchor="middle" font-size="76" font-weight="700" fill="#0b3ea0">?</text><g fill="#f4a838"><circle cx="412" cy="70" r="9"/><circle cx="104" cy="226" r="9"/><circle cx="450" cy="106" r="5"/><circle cx="66" cy="200" r="5"/></g></svg>
       </div>
     </section>
 
     <section class="tap" id="find-label" aria-labelledby="find-label-h">
       <div class="wide" data-reveal>
+        <div class="headrow">
         <h2 id="find-label-h">Find it on the label</h2>
         <p class="tap__lede">This label is made up. Yours may look different.</p>
+        </div>
         <div class="papers" data-paper="label" data-find></div>
       </div>
     </section>
 
     <section class="tap tap--white" id="find-lab" aria-labelledby="find-lab-h">
       <div class="wide" data-reveal>
+        <div class="headrow">
         <h2 id="find-lab-h">Find it on the lab report</h2>
         <p class="tap__lede">This report is made up. Ask your doctor or nurse what your own results mean.</p>
+        </div>
         <div class="papers" data-paper="lab" data-find></div>
       </div>
     </section>
@@ -146,6 +153,21 @@
         <p class="foot__tagline">health made understandable.</p>
         <p class="foot__founders">Founded in May 2026 by four students: Amarechi Okorafor, Jefferson Le, Prachi Padhy, and Jayden Lin.</p>
       </div>
+
+      <!-- The same pages as the menu at the top. Change both. -->
+      <nav class="foot__links" aria-label="More pages">
+        <h2>Menu</h2>
+        <ul role="list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="chapter.html">Start a chapter</a></li>
+          <li><a href="contact.html#volunteer">Volunteer</a></li>
+        </ul>
+      </nav>
 
       <div class="foot__contact">
         <h2>Contact</h2>
@@ -199,9 +221,9 @@
     </div>
   </footer>
 
-  <script src="lang.js?v=53"></script>
-  <script src="games.js?v=53"></script>
-  <script src="site.js?v=53" onerror="document.documentElement.className=''"></script>
+  <script src="lang.js?v=54"></script>
+  <script src="games.js?v=54"></script>
+  <script src="site.js?v=54" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->
