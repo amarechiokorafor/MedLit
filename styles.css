@@ -1373,7 +1373,7 @@ a:hover { color: var(--navy-deep); }
 }
 .volunteer__grid {
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
 }
 .volunteer__lede { font-size: var(--t3); color: var(--ink-2); }
 
@@ -1411,7 +1411,7 @@ a:hover { color: var(--navy-deep); }
 @supports selector(:has(*)) {
   @media (min-width: 62rem) {
     .workshops__grid:has(.shot) { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1fr); }
-    .host__grid:has(.shot) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .9fr); }
+    .host__grid:has(.shot) > .art { display: none; }   /* the photograph takes the drawing's place */
   }
 }
 
@@ -1717,15 +1717,18 @@ a:hover { color: var(--navy-deep); }
 .host .chead__fine { color: var(--on-navy-dim); }
 .host .chead__fine a { color: var(--amber); }
 
-/* What a chapter does. Same two-column split as .workshops__grid, so the
-   rhythm down this page matches the rhythm down the front one. */
+/* What a chapter does. The heading and its drawing on top, the facts in two
+   columns under both (section 36), so nothing sits empty under the title. */
 .cwhat__grid {
   display: grid; gap: clamp(1.75rem, 4vw, 3.25rem);
   grid-template-columns: minmax(0, 1fr);
 }
 .cwhat__lede { font-size: var(--t3); color: var(--ink-2); }
 @media (min-width: 60rem) {
-  .cwhat__grid { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); align-items: start; }
+  .cwhat__grid { gap: 2rem; }
+  .facts--two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 4.5rem); border-top: 0; }
+  .facts--two > div { grid-template-columns: 10rem minmax(0, 1fr); }
+  .facts--two > div:nth-child(-n+2) { border-top: 1px solid var(--rule); }
 }
 
 /* The four steps. .checks already draws the numbered rows; this only adds the
@@ -1868,7 +1871,7 @@ main h2 { margin-bottom: 1.75rem; }
 
 /* ---------- 27. Partner map ---------------------------------------------- */
 .map { margin-top: clamp(3rem, 5vw, 4rem); }
-.map__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.map__grid { display: grid; grid-template-columns: minmax(0, var(--split, 1.15fr)) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .map__svg { display: block; width: 100%; height: auto; background: var(--stock-2); border: 1px solid var(--rule); border-radius: var(--r); }
 .map__land { fill: #eef3fc; stroke: #b9c7e4; stroke-width: 1.5; }
 .map__road { fill: none; stroke: #cfd3dc; stroke-width: 2; stroke-linejoin: round; }
@@ -2054,7 +2057,7 @@ body.is-held { position: fixed; left: 0; right: 0; width: 100%; overflow: hidden
 }
 
 .sent {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem;
   margin-top: clamp(3rem, 5vw, 4rem);
 }
 .sent h2 { margin-bottom: 1rem; }
@@ -2079,7 +2082,14 @@ body.is-held { position: fixed; left: 0; right: 0; width: 100%; overflow: hidden
   background: var(--stock); border: 2px solid var(--navy); border-radius: var(--r); cursor: pointer;
 }
 .sent__more:hover { background: var(--navy); color: var(--stock); }
-@media (max-width: 60rem) { .sent { grid-template-columns: minmax(0, 1fr); } }
+/* The heading beside its chart, the rows full width under both: the list more
+   than doubles when it is opened, and would leave a hole under the title. */
+@media (min-width: 60rem) {
+  .sent__say { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(1.75rem, 4vw, 3.5rem); }
+  .sent__say > h2 { align-self: end; }
+  .sent__say > .climb { grid-area: 1 / 2 / span 2; margin-top: 0; max-width: none; }
+  .sent__row { grid-template-columns: 6rem minmax(0, 1.2fr) minmax(3rem, 1fr) 5rem 9rem; }
+}
 @media (max-width: 40rem) {
   .sent__row { grid-template-columns: minmax(0, 1fr) auto; padding-block: .8rem; }
   .sent__name { grid-area: 1 / 1; }
@@ -2667,9 +2677,14 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
 [dir="rtl"] .climb svg { transform: scaleX(-1); }
 
 /* Drawings that sit under or inside words. */
-.workshops__say > .art--work { margin-top: 2rem; max-width: 32rem; }
-.cwhat__say > .art--kit { margin-top: 1.5rem; max-width: 20rem; }
+.workshops__say > .art--work { margin-block: auto; padding-top: 2rem; max-width: 32rem; }
+@media (min-width: 60rem) { .workshops__say { display: flex; flex-direction: column; align-self: stretch; } }
+.cwhat__say > .art--kit { max-width: 20rem; justify-self: center; }
+.host__grid > .art--host { max-width: 26rem; justify-self: center; }
+@media (min-width: 60rem) and (max-width: 80rem) { .map { --split: 1.35fr; } }
+@media (min-width: 80.01rem) { :is(.map__list a, .map__phx) { min-height: 4.4rem; } }   /* so the list ends level with the map */
 .csteps__list .art--mail { grid-column: 2; margin-top: 1.5rem; max-width: 20rem; }
+@media (min-width: 60rem) { .csteps__list > li:has(> .art) { grid-template-rows: auto auto auto 1fr; align-content: stretch; } .csteps__list .art--mail { align-self: center; } }
 .sense .art--faces { max-width: 15rem; }
 .sense__list > li > .art--faces { margin: .4rem auto 1.4rem; }
 .duo .art--faces { margin-top: 2rem; }
@@ -2679,7 +2694,7 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
 .sense--mid :is(#sense-h, .sense__lede, .sense__fine) { text-align: center; margin-inline: auto; }
 .sense__list > li { max-width: none; }
 .player { max-width: none; }
-@media (min-width: 60rem) { .host__grid { align-items: center; } .host h2 { margin-bottom: 0; } }
+@media (min-width: 60rem) { .host__grid { align-items: center; } }
 
 /* The footer: who we are, the pages, how to reach us. */
 .foot__links h2 { font-size: var(--body); font-weight: 600; color: var(--amber); margin: 0 0 .8rem; }
@@ -2687,6 +2702,15 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
 .foot__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--stock); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); }
 .foot__links a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 .foot__note { max-width: none; }
+/* Never one column dropped to its own line with a hole beside it. */
+@media (min-width: 40rem) {
+  .foot__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem clamp(2rem, 5vw, 6rem); }
+  .foot__brand { grid-column: 1 / -1; }
+}
+@media (min-width: 60rem) {
+  .foot__inner { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .foot__brand { grid-column: auto; }
+}
 @media print { .foot__links { display: none; } }
 
 @media screen and (prefers-reduced-motion: no-preference) {
