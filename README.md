@@ -197,8 +197,7 @@ For the next event:
 
 ## The home page tools
 
-- **The counts** link to the pages behind them. Change the "Last updated" date
-  whenever a number changes.
+- **The counts** link to the pages behind them.
 - **The guide picker** is a plain list of links (`.picker__all`) that the script
   turns into buttons. To add a guide, copy one `<li>`.
 - **Today's games** come from `games.js`. See "The games".
@@ -711,9 +710,6 @@ map says how to turn a latitude and longitude into a position.
 The partner count on the home page is the number of cards. For a confirmed
 partner with no card yet, put `data-more="1"` on `<ul class="partners">`.
 
-**The "What's new" line** is under the counts in `index.html`. Change the month
-and the sentence every month.
-
 ## The ribbon
 
 **It is a scroll container the script nudges, not a CSS animation.** That one
@@ -797,6 +793,8 @@ other (section 36 of `styles.css`):
 - `.art`: a drawing. Hidden under 60rem, where there is no gap to fill, and
   always `aria-hidden`. Anything people need to read goes in the words.
 - The two articles are centered instead.
+- A title with no line beside it, over a full-width block: `class="mid"`, so it
+  is centered over the block on a wide screen.
 - Never put a title alone on one side of a long list or a paragraph: the space
   under it stays empty. Put the title, words and button together with a drawing
   beside them (`.host__grid`), or put the title and drawing on top and the list
