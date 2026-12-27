@@ -765,8 +765,9 @@ markup change with no CSS to write.
 | Two | inside `.host__grid` | The room. Wide, from the back, mid-session. |
 
 Each of those sections is a two-column grid today. **Uncomment a `.shot` and it
-becomes three columns on its own** — the `:has()` rules in section 20 of
-`styles.css` do that, so there is nothing to edit. Verified by dropping a
+makes room on its own**: slot one becomes three columns, and slot two takes the
+drawing's place. The `:has()` rules in section 19 of `styles.css` do that, so
+there is nothing to edit. Verified by dropping a
 stand-in image in and measuring: three columns at 1440px, one column at 768 and
 390, no overflow at any of them. A browser without `:has()` keeps two columns
 and stacks the figure, which is a perfectly good outcome.
@@ -796,6 +797,10 @@ other (section 36 of `styles.css`):
 - `.art`: a drawing. Hidden under 60rem, where there is no gap to fill, and
   always `aria-hidden`. Anything people need to read goes in the words.
 - The two articles are centered instead.
+- Never put a title alone on one side of a long list or a paragraph: the space
+  under it stays empty. Put the title, words and button together with a drawing
+  beside them (`.host__grid`), or put the title and drawing on top and the list
+  full width under both (`.facts--two`, `.sent`).
 
 The picture beside the home page picker, the score ring on the Games page and
 the growth chart on the partners page are drawn by the scripts from what is

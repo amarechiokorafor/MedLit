@@ -691,7 +691,7 @@ function medlitChip(text, onPress) {
     var climb = box.querySelector('.climb'), old = rows.slice().reverse();
     if (!climb || old.length < 3) return;
     function day(r) { return Date.parse(r.date) / 864e5; }
-    var W = 320, H = 150, from = day(old[0]), long = day(old[old.length - 1]) - from || 1;
+    var W = 560, H = 170, from = day(old[0]), long = day(old[old.length - 1]) - from || 1;
     var x = 8, y = H, line = 'M8 ' + H;
     old.forEach(function (r) {
       x = 8 + (day(r) - from) / long * (W - 20);
