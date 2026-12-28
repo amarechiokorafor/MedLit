@@ -283,9 +283,12 @@ branch and the `/ (root)` folder. Live in a minute or two.
 **Netlify** — drag the folder onto the Netlify dashboard, or connect the repo
 and leave the build command empty with the publish directory set to `/`.
 
-To preview locally, run `python3 -m http.server` in this folder and open
-<http://localhost:8000>. Opening `index.html` straight off disk mostly works,
-but the browser blocks the font preload over `file://`.
+**Links leave off `.html`**: write `href="guides"`, and `href="./"` for the home
+page. The files keep their `.html` names, and old `.html` addresses still work.
+
+To preview locally, run `python3 tools/preview.py` in this folder and open
+<http://localhost:8000>. Do not open `index.html` straight off disk: the links
+need a server to find the pages.
 
 ## Design notes
 
