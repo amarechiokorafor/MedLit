@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on every page when styles.css or any script changes. -->
-  <link rel="stylesheet" href="styles.css?v=57">
+  <link rel="stylesheet" href="styles.css?v=58">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -46,12 +46,12 @@
     (function () {
       var h = location.hash.slice(1);
       var to = {
-        why: 'about.html', review: 'about.html#review', team: 'about.html',
-        guides: 'guides.html', partners: 'partners.html',
-        'become-a-partner': 'partners.html#become-a-partner',
-        workshops: 'workshops.html', host: 'workshops.html#host',
-        volunteer: 'contact.html#volunteer'
-      }[h] || (/^p-[a-z]+$/.test(h) ? 'partners.html#' + h : '');
+        why: 'about', review: 'about#review', team: 'about',
+        guides: 'guides', partners: 'partners',
+        'become-a-partner': 'partners#become-a-partner',
+        workshops: 'workshops', host: 'workshops#host',
+        volunteer: 'contact#volunteer'
+      }[h] || (/^p-[a-z]+$/.test(h) ? 'partners#' + h : '');
       if (to) location.replace(to);
     })();
   </script>
@@ -99,18 +99,18 @@
         <span class="brand__tagline">health made understandable.</span>
       </a>
 
-      <a class="getguide" href="guides.html">Get a guide</a>
+      <a class="getguide" href="guides">Get a guide</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
 
       <nav class="topnav" id="topnav" aria-label="Pages">
         <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="guides.html">Guides</a></li>
-          <li><a href="games.html">Games</a></li>
-          <li><a href="partners.html">Partners</a></li>
-          <li><a href="workshops.html">Workshops</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="chapter.html">Start a chapter</a></li>
+          <li><a href="about">About</a></li>
+          <li><a href="guides">Guides</a></li>
+          <li><a href="games">Games</a></li>
+          <li><a href="partners">Partners</a></li>
+          <li><a href="workshops">Workshops</a></li>
+          <li><a href="contact">Contact</a></li>
+          <li><a href="chapter">Start a chapter</a></li>
         </ul>
       </nav>
 
@@ -136,9 +136,9 @@
              unbreakable run wider than a 375px phone could hold. -->
         <h1>Understanding your own health shouldn&rsquo;t be&nbsp;a <em>privilege</em>.</h1>
         <p class="hero__acts">
-          <a class="action action--amber" href="guides.html">Get a guide</a>
-          <a class="action action--ghost" href="partners.html#become-a-partner">Become a partner</a>
-          <a class="action action--ghost" href="contact.html#volunteer">Volunteer</a>
+          <a class="action action--amber" href="guides">Get a guide</a>
+          <a class="action action--ghost" href="partners#become-a-partner">Become a partner</a>
+          <a class="action action--ghost" href="contact#volunteer">Volunteer</a>
         </p>
       </div>
     </section>
@@ -148,19 +148,19 @@
     <section class="counts" aria-label="Our work so far">
       <div class="wide">
         <ul class="where__stats" role="list">
-          <li><a class="count" href="partners.html#deliveries">
+          <li><a class="count" href="partners#deliveries">
             <p class="where__n" data-count="guides">2,098</p>
             <p class="where__label">Free guides delivered</p>
           </a></li>
-          <li><a class="count" href="partners.html">
+          <li><a class="count" href="partners">
             <p class="where__n" data-count="partners">12</p>
             <p class="where__label">Partner organizations</p>
           </a></li>
-          <li><a class="count" href="guides.html">
+          <li><a class="count" href="guides">
             <p class="where__n" data-count="languages">5</p>
             <p class="where__label">Languages</p>
           </a></li>
-          <li><a class="count" href="workshops.html">
+          <li><a class="count" href="workshops">
             <p class="where__n" data-count="workshops">1</p>
             <p class="where__label">Workshop held</p>
           </a></li>
@@ -219,9 +219,9 @@
         </p>
         <p class="intro__text">
           We started in Greater Houston. Now we have a chapter in
-          <a href="chapter.html">Phoenix, Arizona</a>, too.
+          <a href="chapter">Phoenix, Arizona</a>, too.
         </p>
-        <a class="action action--solid intro__action" href="about.html">Why we do it</a>
+        <a class="action action--solid intro__action" href="about">Why we do it</a>
       </div>
     </section>
 
@@ -238,21 +238,21 @@
             <p>
               We visit senior communities, libraries, and food pantries for 30 to 45 minutes. We bring the materials and teach. You bring the group.
             </p>
-            <p class="does__more"><a href="workshops.html">See the workshops <span aria-hidden="true">&rarr;</span></a></p>
+            <p class="does__more"><a href="workshops">See the workshops <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li>
             <h3>Free guides</h3>
             <p>
               Every guide is one page. Read it on your phone, print it, or hand it out at your front desk.
             </p>
-            <p class="does__more"><a href="guides.html">See the guides <span aria-hidden="true">&rarr;</span></a></p>
+            <p class="does__more"><a href="guides">See the guides <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li>
             <h3>Free. Always.</h3>
             <p>
               Everything we make is free. We never charge readers, partners, or workshop hosts.
             </p>
-            <p class="does__more"><a href="partners.html">See who we work with <span aria-hidden="true">&rarr;</span></a></p>
+            <p class="does__more"><a href="partners">See who we work with <span aria-hidden="true">&rarr;</span></a></p>
           </li>
         </ul>
       </div>
@@ -427,7 +427,7 @@
           <p class="game__fine">Study numbers come from a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9713608" target="_blank" rel="noopener">2022 study of 215 adults</a>. If you&rsquo;re not sure what your doctor means, ask.</p>
         </div>
 
-        <p class="today__more"><a class="action action--solid" href="games.html">Play more games</a></p>
+        <p class="today__more"><a class="action action--solid" href="games">Play more games</a></p>
       </div>
     </section>
 
@@ -450,14 +450,14 @@
       <nav class="foot__links" aria-label="More pages">
         <h2>Menu</h2>
         <ul role="list">
-          <li><a href="about.html">About</a></li>
-          <li><a href="guides.html">Guides</a></li>
-          <li><a href="games.html">Games</a></li>
-          <li><a href="partners.html">Partners</a></li>
-          <li><a href="workshops.html">Workshops</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="chapter.html">Start a chapter</a></li>
-          <li><a href="contact.html#volunteer">Volunteer</a></li>
+          <li><a href="about">About</a></li>
+          <li><a href="guides">Guides</a></li>
+          <li><a href="games">Games</a></li>
+          <li><a href="partners">Partners</a></li>
+          <li><a href="workshops">Workshops</a></li>
+          <li><a href="contact">Contact</a></li>
+          <li><a href="chapter">Start a chapter</a></li>
+          <li><a href="contact#volunteer">Volunteer</a></li>
         </ul>
       </nav>
 
@@ -513,9 +513,9 @@
     </div>
   </footer>
 
-  <script src="lang.js?v=57"></script>
-  <script src="games.js?v=57"></script>
-  <script src="site.js?v=57" onerror="document.documentElement.className=''"></script>
+  <script src="lang.js?v=58"></script>
+  <script src="games.js?v=58"></script>
+  <script src="site.js?v=58" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->

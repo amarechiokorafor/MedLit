@@ -1918,12 +1918,12 @@ html { scroll-padding-top: 6rem; }
 }
 @media (max-width: 40rem) { .js .brand__tagline { display: none; } }
 @media (min-width: 75.01rem) {
-  .topnav a[href="guides.html"] {
+  .topnav a[href="guides"] {
     padding-inline: 1.1rem; background: var(--amber); color: var(--ink);
     border-radius: var(--r); border-bottom: 0;
   }
-  .topnav a[href="guides.html"]:hover, .topnav a[href="guides.html"]:focus-visible { background: var(--amber-lt); }
-  .topnav a[href="guides.html"][aria-current="page"] { box-shadow: inset 0 -3px 0 var(--navy); }
+  .topnav a[href="guides"]:hover, .topnav a[href="guides"]:focus-visible { background: var(--amber-lt); }
+  .topnav a[href="guides"][aria-current="page"] { box-shadow: inset 0 -3px 0 var(--navy); }
 }
 @media print { .masthead { position: static; } .notice, .getguide { display: none !important; } }
 
@@ -2186,7 +2186,7 @@ button.action::after { display: none; }
 @media (min-width: 75.01rem) and (max-width: 110rem) { .has-langs .brand__tagline { display: none; } }
 @media (min-width: 75.01rem) and (max-width: 86rem) {
   .has-langs .topnav a { font-size: .9rem; }
-  .has-langs .topnav a[href="guides.html"] { padding-inline: .8rem; }
+  .has-langs .topnav a[href="guides"] { padding-inline: .8rem; }
 }
 @media (max-width: 34rem) {
   .has-langs .masthead__inner { column-gap: .45rem; flex-wrap: wrap; }
@@ -2559,10 +2559,14 @@ html[dir="rtl"] .hero__photo { transform: scaleX(-1); }
 }
 .guides__head, .where__head { max-width: none; }
 main h2.mid { max-width: none; }
+@media (min-width: 72rem) { .quotes { grid-auto-columns: calc((100% - 2 * 1.25rem) / 3); } }   /* three quotes fit, none cut off */
+.guide { grid-template-rows: 1fr; }   /* so the buttons on two cards line up */
+.guide .send .send__said { margin-bottom: -1.2rem; }   /* the room kept for "Copied" */
 /* Centered on a wide screen. On a phone everything starts at the same edge. */
 @media (min-width: 60.01rem) {
   main h2.mid { text-align: center; }
   .where__stats, .join, .sense .duo, .sense__list { text-align: center; }
+  :is(.join, .sense) p { text-wrap: balance; }
   .join__icon { margin-inline: auto; }
   .join .act, .today__more { justify-content: center; text-align: center; }
   .sense__list > li { align-items: center; }
@@ -2676,7 +2680,15 @@ main h2.mid { max-width: none; }
 .cwhat__say > .art--kit { max-width: 20rem; justify-self: center; }
 .host__grid > .art--host { max-width: 26rem; justify-self: center; }
 @media (min-width: 60rem) and (max-width: 80rem) { .map { --split: 1.35fr; } }
-@media (min-width: 80.01rem) { :is(.map__list a, .map__phx) { min-height: 4.4rem; } }   /* so the list ends level with the map */
+/* The partner list ends level with the map. A filtered list has fewer rows, so
+   a row may only stretch so far. */
+@media (min-width: 60.01rem) {
+  .map__grid { align-items: stretch; }
+  .map__grid > div:last-child { display: flex; flex-direction: column; }
+  .map__list { flex: 1; display: flex; flex-direction: column; }
+  .map__list:has(> li[hidden]) { flex: none; }
+  .map__list > li:not([hidden]) { flex: 1 0 auto; max-height: 5.5rem; display: grid; }
+}
 .csteps__list .art--mail { grid-column: 2; margin-top: 1.5rem; max-width: 20rem; }
 @media (min-width: 60rem) { .csteps__list > li:has(> .art) { grid-template-rows: auto auto auto 1fr; align-content: stretch; } .csteps__list .art--mail { place-self: center; } }
 .sense .art--faces { max-width: 15rem; }

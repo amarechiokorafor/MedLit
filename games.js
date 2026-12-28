@@ -590,7 +590,7 @@
       row.appendChild(next);
     } else {
       var go = h('a', 'action action--solid');
-      go.href = 'games.html#find-' + kind;
+      go.href = 'games#find-' + kind;
       live(function () { go.textContent = t('Test yourself on the Games page'); });
       row.appendChild(go);
     }
