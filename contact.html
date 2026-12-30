@@ -24,7 +24,7 @@
 
   <link rel="preload" href="assets/fonts/schibsted-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on every page when styles.css or any script changes. -->
-  <link rel="stylesheet" href="styles.css?v=58">
+  <link rel="stylesheet" href="styles.css?v=59">
   <script>
     if ('IntersectionObserver' in window) document.documentElement.className += ' js';
   </script>
@@ -87,13 +87,43 @@
         <div>
           <p class="kicker">Contact</p>
           <h1>Get in touch.</h1>
-          <p class="chead__lede">Email is the best way to reach us.</p>
+          <p class="chead__lede">Email us or send a message below.</p>
           <p class="act">
             <a class="action action--solid" href="mailto:medliterateofficial@gmail.com"
                data-goatcounter-click="contact-email">Email MedLit</a>
             <span class="act__fine">medliterateofficial@gmail.com</span>
           </p>
         </div>
+        <!-- THE MESSAGE FORM. Web3Forms emails each message to MedLit. The key is
+             meant to be public. site.js sends it without leaving the page;
+             "botcheck" is hidden from people, so only a spam bot ticks it. -->
+        <form class="msg" id="message" action="https://api.web3forms.com/submit" method="POST" aria-label="Send us a message">
+          <input type="hidden" name="access_key" value="f91e2065-b441-42db-99c9-de3f8f2cc140">
+          <input type="hidden" name="subject" value="New message from medliterate.org">
+          <input type="checkbox" name="botcheck" style="display: none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="msg__f"><label for="msg-name">Name</label>
+            <input id="msg-name" name="name" type="text" autocomplete="name" maxlength="100" required></p>
+          <p class="msg__f"><label for="msg-email">Email</label>
+            <input id="msg-email" name="email" type="email" autocomplete="email" maxlength="200" required></p>
+          <p class="msg__f"><label for="msg-org">Organization (optional)</label>
+            <input id="msg-org" name="organization" type="text" autocomplete="organization" maxlength="200"></p>
+          <p class="msg__f"><label for="msg-topic">What is this about?</label>
+            <select id="msg-topic" name="topic" required>
+              <option value="">Choose one</option>
+              <option value="Get guides">Get guides</option>
+              <option value="Become a partner">Become a partner</option>
+              <option value="Host a workshop">Host a workshop</option>
+              <option value="Start a chapter">Start a chapter</option>
+              <option value="Press">Press</option>
+              <option value="Something else">Something else</option>
+            </select></p>
+          <p class="msg__f msg__f--long"><label for="msg-text">Message</label>
+            <textarea id="msg-text" name="message" rows="6" maxlength="5000" required></textarea></p>
+          <div class="msg__end">
+            <button class="action action--solid" type="submit" data-goatcounter-click="contact-message">Send message</button>
+            <div class="msg__said" role="status"></div>
+          </div>
+        </form>
         <dl class="facts">
           <div><dt>Get guides for your group</dt><dd><a href="mailto:medliterateofficial@gmail.com?subject=Becoming%20a%20MedLit%20partner">Become a partner</a></dd></div>
           <div><dt>Host a workshop</dt><dd><a href="mailto:medliterateofficial@gmail.com?subject=Hosting%20a%20free%20MedLit%20workshop">Email us about hosting</a></dd></div>
@@ -231,8 +261,8 @@
     </div>
   </footer>
 
-  <script src="lang.js?v=58"></script>
-  <script src="site.js?v=58" onerror="document.documentElement.className=''"></script>
+  <script src="lang.js?v=59"></script>
+  <script src="site.js?v=59" onerror="document.documentElement.className=''"></script>
 
   <!-- Visit and download counts through GoatCounter: no cookies, no personal
        data. To count a link, add data-goatcounter-click="some-name". -->

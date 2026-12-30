@@ -84,6 +84,13 @@ untouched.
 `apple-touch-icon.png` is flattened onto opaque white outright, because iOS
 composites a transparent home-screen icon onto **black**.
 
+## The message form
+
+The form on the Contact page is ours, not a Google Form. Web3Forms emails each
+message to the address its key was set up with. The key is in `contact.html`
+and is meant to be public. The sending is at the end of `site.js`. To test it,
+send a real message from the live page.
+
 ## The volunteer form
 
 The button in the Volunteer section links to a Google Form.
@@ -639,6 +646,10 @@ pop-up with the partner's details; the running counts live at the top of it.
 1. Copy one `<li class="partner">` with its `.pcard`, and one matching
    `.pdetail` panel in `.pdetails` below. **They share an `id`** — the card's
    `href="#p-x"` and `data-opens="p-x"` both point at the panel's `id="p-x"`.
+   The street address links to Google Maps: put the partner's name before the
+   address in the link so it opens the right building, then click it to
+   check (TEAM in Tomball has no name, because the name opens their shop). A PO
+   box stays plain.
 2. Add the name to **both** `<ul class="ribbon__set">` lists above, in the
    same order. The ribbon is one list printed twice — the second copy only
    exists so the loop's seam lands off-screen, and a name missing from one of
