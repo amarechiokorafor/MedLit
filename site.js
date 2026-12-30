@@ -1180,3 +1180,56 @@ function medlitChip(text, onPress) {
     });
   });
 })();
+
+// THE MESSAGE FORM on the Contact page. Sends without leaving the page. What
+// someone typed is only cleared once it has really been sent.
+(function () {
+  var form = document.querySelector('.msg');
+  if (!form || !window.fetch || !window.FormData) return;
+  var btn = form.querySelector('button'), said = form.querySelector('.msg__said');
+  var MAIL = 'medliterateofficial@gmail.com', busy = false;
+
+  function say(good) {
+    var p = document.createElement('p');
+    if (good) p.textContent = 'Thanks! We got your message and will email you back.';
+    else {
+      var a = document.createElement('a');
+      a.href = 'mailto:' + MAIL;
+      a.textContent = MAIL;
+      p.append('That didn\u2019t go through. Please email us at ', a, '.');
+    }
+    said.classList.toggle('is-bad', !good);
+    said.textContent = '';
+    said.appendChild(p);
+  }
+  function wait(on) {
+    busy = on;
+    btn.setAttribute('aria-disabled', on);   // not disabled: that would drop the keyboard focus
+    btn.textContent = on ? 'Sending\u2026' : 'Send message';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    data.subject = 'MedLit website: ' + data.topic;
+    said.textContent = '';
+    wait(true);
+    var stop = window.AbortController && new AbortController();
+    var late = setTimeout(function () { if (stop) stop.abort(); }, 20000);
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data),
+      signal: stop ? stop.signal : undefined
+    }).then(function (r) {
+      return r.json().then(function (j) { return r.ok && j.success === true; });
+    }).catch(function () { return false; }).then(function (good) {
+      clearTimeout(late);
+      wait(false);
+      if (good) form.reset();
+      say(good);
+    });
+  });
+})();
